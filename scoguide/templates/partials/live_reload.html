@@ -7,15 +7,17 @@
 
       function hotSwapCss(version) {
         if (swappingCss) return;
-        const oldLink = document.getElementById("app-stylesheet");
+        const oldLink = document.getElementById("theme-stylesheet") || document.getElementById("app-stylesheet");
         if (!oldLink) return;
         swappingCss = true;
+        const targetId = oldLink.id;
+        const file = targetId === "theme-stylesheet" ? "scoguide-theme.css" : "style.css";
         const nextLink = document.createElement("link");
         nextLink.rel = "stylesheet";
-        nextLink.href = `/static/style.css?v=${version}`;
+        nextLink.href = `/static/${file}?v=${version}`;
         nextLink.onload = () => {
           oldLink.remove();
-          nextLink.id = "app-stylesheet";
+          nextLink.id = targetId;
           swappingCss = false;
         };
         nextLink.onerror = () => {

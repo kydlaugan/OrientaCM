@@ -1,0 +1,202 @@
+[
+  {
+    "id": "fr_software_douala_bts",
+    "category": "filiere_ville_diplome",
+    "query": "Quelles IPES proposent Génie Logiciel en BTS à Douala ?",
+    "filters": {"ville": "Douala", "diplome": "BTS"},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["genie logiciel", "informatique", "douala"],
+    "strict_region": null,
+    "min_hits": 3
+  },
+  {
+    "id": "fr_sante_yaounde_bac_d",
+    "category": "sante_orientation",
+    "query": "Je sors de Terminale D et je veux faire Sciences Infirmières ou Sage-femme à Yaoundé",
+    "filters": {"ville": "Yaoundé"},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["infirmier", "sage-femme", "medico-sanitaires", "yaounde"],
+    "strict_region": null,
+    "min_hits": 3
+  },
+  {
+    "id": "fr_colloquial_apps_dev",
+    "category": "langage_courant",
+    "query": "Je veux apprendre à créer des applications mobiles et des sites web au Cameroun",
+    "filters": {},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["genie logiciel", "informatique", "developpement", "software"],
+    "strict_region": null,
+    "min_hits": 3
+  },
+  {
+    "id": "fr_colloquial_soigner",
+    "category": "langage_courant",
+    "query": "J'aime soigner les malades et travailler à l'hôpital sans faire 7 ans de médecine",
+    "filters": {},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["infirmier", "sante", "biomedical", "nursing", "laboratoire"],
+    "strict_region": null,
+    "min_hits": 3
+  },
+  {
+    "id": "en_hnd_nursing_buea",
+    "category": "anglophone_hnd",
+    "query": "I have GCE A-Level and want to study Nursing HND in Buea",
+    "filters": {"ville": "Buea", "diplome": "HND"},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["nursing", "buea", "hnd"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "en_hnd_accounting_bamenda",
+    "category": "anglophone_hnd",
+    "query": "Authorized IPES offering Accountancy or Banking and Finance HND in Bamenda",
+    "filters": {"ville": "Bamenda", "diplome": "HND"},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["accountancy", "banking", "finance", "bamenda"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "legal_cpge_admission",
+    "category": "reglementation",
+    "query": "Quelles sont les conditions d'admission et l'organisation des Classes Préparatoires aux Grandes Écoles CPGE ?",
+    "filters": {"doc_type": "legal_text"},
+    "expected_doc_types": ["legal_text"],
+    "expected_keywords_any": ["preparatoires", "cpge", "grandes ecoles", "concours"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "legal_tutelle_academique",
+    "category": "reglementation",
+    "query": "Quelles sont les modalités de la tutelle académique d'une Université d'État sur un IPES ?",
+    "filters": {"doc_type": "legal_text"},
+    "expected_doc_types": ["legal_text"],
+    "expected_keywords_any": ["tutelle", "universite", "convention", "minesup"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "legal_master_pro",
+    "category": "reglementation",
+    "query": "Conditions d'inscription et crédits LMD pour obtenir un Master Professionnel au Cameroun",
+    "filters": {"doc_type": "legal_text"},
+    "expected_doc_types": ["legal_text"],
+    "expected_keywords_any": ["master", "credits", "professionnel", "licence"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "entity_iuc_douala",
+    "category": "fiche_ipes",
+    "query": "Institut Universitaire de la Côte IUC Douala formations diplômes",
+    "filters": {},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["institut universitaire de la cote", "iuc", "douala"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "entity_jfn_hui",
+    "category": "fiche_ipes",
+    "query": "JFN Hightech University Institute Douala filières",
+    "filters": {},
+    "expected_doc_types": ["ipes_profile", "ipes_program", "insertion_complementaire"],
+    "expected_keywords_any": ["jfn", "hightech", "douala"],
+    "strict_region": null,
+    "min_hits": 1
+  },
+  {
+    "id": "region_disambig_ouest",
+    "category": "filtre_region_strict",
+    "query": "Formations en génie civil ou informatique à Bafoussam ou Dschang",
+    "filters": {"region": "Ouest"},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["ouest", "bafoussam", "dschang", "genie", "informatique"],
+    "strict_region": "Ouest",
+    "min_hits": 2
+  },
+  {
+    "id": "region_disambig_nord",
+    "category": "filtre_region_strict",
+    "query": "Quels IPES existent dans la région du Nord à Garoua ?",
+    "filters": {"region": "Nord"},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["garoua", "nord"],
+    "strict_region": "Nord",
+    "min_hits": 1
+  },
+  {
+    "id": "region_small_adamaoua",
+    "category": "petite_region",
+    "query": "IPES autorisés dans l'Adamaoua à Ngaoundéré",
+    "filters": {"region": "Adamaoua"},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["ngaoundere", "adamaoua"],
+    "strict_region": "Adamaoua",
+    "min_hits": 1
+  },
+  {
+    "id": "domain_btp_genie_civil",
+    "category": "synonyme_metier",
+    "query": "Je veux devenir ingénieur BTP travaux publics et bâtiment",
+    "filters": {},
+    "expected_doc_types": ["ipes_profile", "ipes_program"],
+    "expected_keywords_any": ["genie civil", "batiment", "travaux publics", "topographie"],
+    "strict_region": null,
+    "min_hits": 3
+  },
+  {
+    "id": "stats_repartition_nationale",
+    "category": "statistiques",
+    "query": "Répartition statistique et évolution historique des IPES par région au Cameroun",
+    "filters": {"doc_type": "statistics"},
+    "expected_doc_types": ["statistics"],
+    "expected_keywords_any": ["region", "ipes", "autorisation", "pourcentage"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "tuition_iuc_and_bts_prices",
+    "category": "tarifs_scolarite",
+    "query": "Quel est le prix et la pension annuelle en FCFA pour faire un BTS ou cycle ingénieur à l'IUC Douala ?",
+    "filters": {},
+    "expected_doc_types": ["tuition_and_rankings"],
+    "expected_keywords_any": ["fcfa", "350 000", "600 000", "pension", "iuc"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "ranking_minesup_groupes",
+    "category": "classement_ecoles",
+    "query": "Quel est le classement des meilleures IPES au Cameroun par le MINESUP et comment fonctionnent les groupes BTS ?",
+    "filters": {},
+    "expected_doc_types": ["tuition_and_rankings"],
+    "expected_keywords_any": ["groupe i", "palmes", "minesup", "iuc", "classement"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "market_salaries_tech_cm",
+    "category": "marche_emploi_salaires",
+    "query": "Quel est le marché de l'emploi et le salaire mensuel en FCFA d'un développeur ou expert cybersécurité au Cameroun ?",
+    "filters": {},
+    "expected_doc_types": ["market_career"],
+    "expected_keywords_any": ["fcfa", "developpeur", "cybersecurite", "250 000", "700 000"],
+    "strict_region": null,
+    "min_hits": 2
+  },
+  {
+    "id": "minesup_reforme_cnesp_2026",
+    "category": "actualites_minesup",
+    "query": "Quelles sont les nouvelles règles du MINESUP et de la CNESP 2023-2026 sur l'assainissement des IPES au Cameroun ?",
+    "filters": {},
+    "expected_doc_types": ["minesup_update", "tuition_and_rankings"],
+    "expected_keywords_any": ["cnesp", "2023", "minesup.gov.cm", "assainissement"],
+    "strict_region": null,
+    "min_hits": 1
+  }
+]

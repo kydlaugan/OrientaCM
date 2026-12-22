@@ -1,0 +1,1 @@
+"""Application Django principale ScoGuide."""

@@ -1,0 +1,24 @@
+# Secrets & local venv (jamais copiés dans l'image Docker)
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.git/
+.gitignore
+
+# PDF source brut & docs internes (déjà extraits dans rag_data/)
+*.pdf
+docs/
+
+# Données générées / montées en volume
+chroma_ipes_db/
+.cache/
+staticfiles/
+data/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store

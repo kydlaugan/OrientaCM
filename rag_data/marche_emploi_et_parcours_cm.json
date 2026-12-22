@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "source": "Synthèse marché de l'emploi Cameroun 2025-2026 (sources publiques RH, salaires et éducation Cameroun)",
+    "devise": "FCFA",
+    "smig_formel_mensuel_fcfa": 60000,
+    "bonus_bilinguisme_fr_en": "+30% à +40% dans le secteur formel et les multinationales",
+    "derniere_mise_a_jour": "2026"
+  },
+  "comparatif_parcours_post_bac": [
+    {
+      "cycle": "BTS / HND (Bac +2)",
+      "duree": "2 ans",
+      "acces": "Baccalauréat ou GCE A-Level (toutes séries selon la filière)",
+      "cout_annuel_indicatif_fcfa": "250 000 à 450 000 FCFA/an (+ 30 000 à 50 000 FCFA d'inscription)",
+      "avantages": "Insertion professionnelle rapide, forte demande en techniciens supérieurs, passerelle directe vers Licence Pro (L3) ou Cycle Ingénieur.",
+      "examen_national": "Examen national organisé par le MINESUP (listes sur minesup.gov.cm / examensdauq.com)."
+    },
+    {
+      "cycle": "Licence Professionnelle / Bachelor (Bac +3)",
+      "duree": "1 an après BTS/HND/DUT ou 3 ans post-Bac (180 crédits LMD)",
+      "acces": "Bac/GCE A-Level (L1) ou BTS/HND/DUT validé (L3)",
+      "cout_annuel_indicatif_fcfa": "400 000 à 750 000 FCFA/an (jusqu'à 1 200 000+ FCFA dans les écoles internationales)",
+      "avantages": "Diplôme LMD reconnu internationalement sous tutelle d'une Université d'État, ouvre l'accès aux postes de cadres intermédiaires et au Master."
+    },
+    {
+      "cycle": "Master Professionnel / MBA (Bac +5)",
+      "duree": "2 ans après Licence/Bachelor (120 crédits LMD, total 300 crédits)",
+      "acces": "Licence/Bachelor (M1) ou Master 1 validé (M2)",
+      "cout_annuel_indicatif_fcfa": "550 000 à 1 500 000+ FCFA/an",
+      "avantages": "Postes de cadres, managers, chefs de projet, consultants, accès aux directions techniques et cabinets internationaux."
+    },
+    {
+      "cycle": "CPGE & Cycle Ingénieur (Bac +5)",
+      "duree": "2 ans CPGE (MPSI, PCSI, TSI, BCPST, ECS) + 3 ans École d'Ingénieurs (ou 5 ans cycle intégré)",
+      "acces": "Concours / étude de dossier (Bac C, D, E, F, TI ou GCE A-Level scientifique)",
+      "cout_annuel_indicatif_fcfa": "1 200 000 à 2 500 000 FCFA/an (PrépaVogt, Institut Saint Jean, UCAC-ICAM, PKFokam, IUC 3IL)",
+      "avantages": "Formation d'excellence très sélective, doubles diplômes et mobilités internationales (France, Europe, Amérique du Nord), plus forts salaires d'entrée."
+    }
+  ],
+  "secteurs": [
+    {
+      "id": "tech_informatique",
+      "domaine": "Informatique, Génie Logiciel, Cybersécurité & Data",
+      "demande_marche": "Très élevée (secteur le plus dynamique, pénurie de profils qualifiés au Cameroun et en télétravail international)",
+      "series_bac_recommandees": ["Bac C", "Bac D", "Bac E", "Bac TI", "GCE A-Level Sciences"],
+      "parcours_types": [
+        "BTS/HND Génie Logiciel ou Réseaux & Sécurité (2 ans) → Licence Pro Développement / Cybersécurité (1 an) → Master / Ingénieur (2 ans)",
+        "Cycle Ingénieur direct ou CPGE scientifique (Institut Saint Jean, IUC 3IL, UCAC-ICAM, IAI-Cameroun, JFN-HUI, ICT University)"
+      ],
+      "metiers_porteurs": [
+        "Développeur Web & Mobile (Full-Stack, Flutter, React, Python/Java)",
+        "Ingénieur / Analyste Cybersécurité",
+        "Data Analyst / Data Scientist / Ingénieur IA",
+        "Administrateur Systèmes, Cloud & Réseaux",
+        "Chef de Projet Digital / Product Manager"
+      ],
+      "salaires_mensuels_fcfa": {
+        "junior_technicien": "150 000 à 250 000 FCFA",
+        "confirme_developpeur_cyber": "250 000 à 700 000 FCFA",
+        "senior_international_remote": "700 000 à 1 800 000+ FCFA"
+      },
+      "employeurs_types": "Banques, opérateurs télécoms (MTN, Orange, Camtel), fintechs, ESN, startups locales, administrations en digitalisation, clients étrangers en télétravail.",
+      "competences_cles": "Maîtrise de Git, bases de données SQL/NoSQL, cloud, sécurité réseau, portfolio de projets concrets et anglais technique."
+    },
+    {
+      "id": "sante_paramedical",
+      "domaine": "Santé, Sciences Infirmières, Sage-Femme, Laboratoire & Pharmacie",
+      "demande_marche": "Très élevée et stable (besoins constants des hôpitaux publics, cliniques privées, ONG et recrutement international)",
+      "series_bac_recommandees": ["Bac D", "Bac C", "GCE A-Level Biology/Chemistry"],
+      "parcours_types": [
+        "BTS/HND Sciences Infirmières, Sage-Femme, Techniques de Laboratoire, Pharmacie ou Kinésithérapie (2-3 ans)",
+        "Licence Pro / Bachelor en Nursing, Biomedical Sciences ou Imagerie Médicale (3 ans) → Master Santé Publique / Spécialisation",
+        "Médecine / Pharmacie / Odontostomatologie sur concours national (ex. Université des Montagnes UdM)"
+      ],
+      "metiers_porteurs": [
+        "Infirmier(ère) Diplômé(e) d'État (IDE) / Registered Nurse",
+        "Sage-femme / Maïeuticien(ne)",
+        "Technicien supérieur de Laboratoire d'Analyses Médicales",
+        "Technicien en Radiologie et Imagerie Médicale",
+        "Technicien en Pharmacie / Kinésithérapeute / Opticien-lunetier"
+      ],
+      "salaires_mensuels_fcfa": {
+        "agent_sante_technicien_labo": "80 000 à 200 000 FCFA",
+        "infirmier_sage_femme_prive": "120 000 à 400 000 FCFA",
+        "medecin_cadre_clinique_ong": "500 000 à 1 500 000 FCFA"
+      },
+      "employeurs_types": "Cliniques privées de référence, hôpitaux confessionnels, laboratoires biomédicaux, ONG internationales (MSF, OMS, UNICEF), fonction publique (MINSANTE), mobilité Canada/Europe.",
+      "competences_cles": "Stages cliniques rigoureux, déontologie, maîtrise des protocoles d'hygiène et d'analyses biomédicales, bilinguisme très apprécié."
+    },
+    {
+      "id": "genie_civil_btp",
+      "domaine": "Génie Civil, BTP, Architecture & Topographie",
+      "demande_marche": "Élevée (grands chantiers routiers, ponts, barrages, immobilier urbain à Douala, Yaoundé et Kribi)",
+      "series_bac_recommandees": ["Bac C", "Bac E", "Bac F4", "Bac D", "GCE A-Level Math/Physics"],
+      "parcours_types": [
+        "BTS/HND Bâtiment, Travaux Publics ou Géomètre-Topographe (2 ans) → Licence Pro Génie Civil (1 an) → Master / Ingénieur BTP",
+        "Cycle Ingénieur Génie Civil (IUC, UCAC-ICAM, PrépaVogt, Institut Saint Jean, UdM, ISFPI pour l'immobilier)"
+      ],
+      "metiers_porteurs": [
+        "Ingénieur en Génie Civil / Structures",
+        "Conducteur de Travaux",
+        "Chef de Chantier BTP",
+        "Géomètre-Topographe / Projeteur BIM & AutoCAD",
+        "Expert Immobilier & Aménagement Foncier"
+      ],
+      "salaires_mensuels_fcfa": {
+        "technicien_chef_chantier": "150 000 à 350 000 FCFA",
+        "ingenieur_junior_confirme": "250 000 à 800 000 FCFA",
+        "directeur_travaux_grands_projets": "800 000 à 1 800 000+ FCFA"
+      },
+      "employeurs_types": "Entreprises de BTP nationales et internationales, bureaux d'études techniques, promoteurs immobiliers, collectivités territoriales décentralisées (CTD).",
+      "competences_cles": "AutoCAD, Revit/BIM, Robot Structural Analysis, gestion de chantier, métré et devis, normes de sécurité."
+    },
+    {
+      "id": "finance_comptabilite_banque",
+      "domaine": "Finance, Comptabilité, Audit, Banque & Contrôle de Gestion",
+      "demande_marche": "Élevée et constante (toute entreprise formelle a besoin de comptables, auditeurs et gestionnaires financiers)",
+      "series_bac_recommandees": ["Bac G2/CG", "Bac C", "Bac D", "Bac A", "GCE A-Level Accounting/Economics"],
+      "parcours_types": [
+        "BTS/HND Comptabilité & Gestion des Entreprises ou Banque-Finance (2 ans) → Licence Pro CCA / Audit (1 an) → Master CCA / Finance (2 ans)",
+        "Bachelor / Programme Grande École (UCAC, SUP DE CO Yaoundé, PKFokam, IUG/ESG, IUC, YIBS)"
+      ],
+      "metiers_porteurs": [
+        "Comptable / Chef Comptable OHADA",
+        "Auditeur Financier & Commissaire aux Comptes",
+        "Contrôleur de Gestion",
+        "Analyste Crédit / Conseiller Bancaire / Microfinance",
+        "Fiscaliste d'entreprise"
+      ],
+      "salaires_mensuels_fcfa": {
+        "assistant_comptable_junior": "120 000 à 200 000 FCFA",
+        "comptable_confirme_controleur": "200 000 à 500 000 FCFA",
+        "cadre_audit_daf_grandes_entreprises": "600 000 à 1 500 000+ FCFA"
+      },
+      "employeurs_types": "Banques commerciales, établissements de microfinance, cabinets d'audit (Big Four et cabinets agréés CEMAC), PME/PMI, compagnies d'assurance.",
+      "competences_cles": "Système comptable OHADA révisé, Sage Saari, Excel avancé / Power BI, fiscalité camerounaise, rigueur analytique."
+    },
+    {
+      "id": "logistique_douane_transit",
+      "domaine": "Transport, Logistique, Supply Chain & Douane-Transit",
+      "demande_marche": "Très dynamique (pôles portuaires de Douala et Kribi, corridors de transit vers le Tchad et la RCA)",
+      "series_bac_recommandees": ["Bac G", "Bac A", "Bac C", "Bac D", "GCE A-Level"],
+      "parcours_types": [
+        "BTS/HND Gestion Logistique & Transport ou Douane & Transit (2 ans) → Licence Pro Supply Chain / Maritime (1 an) → Master Logistique Internationale"
+      ],
+      "metiers_porteurs": [
+        "Déclarant en Douane",
+        "Agent de Transit / Commissionnaire agréé",
+        "Responsable Logistique / Supply Chain Manager",
+        "Gestionnaire de Stock & Entrepôt",
+        "Agent Maritime / Consignataire Portuaire"
+      ],
+      "salaires_mensuels_fcfa": {
+        "agent_transit_assistant_logistique": "100 000 à 250 000 FCFA",
+        "declarant_douane_confirme": "200 000 à 450 000 FCFA (jusqu'à 700 000 FCFA avec agrément)",
+        "supply_chain_manager": "350 000 à 800 000+ FCFA"
+      },
+      "employeurs_types": "Ports autonomes (Douala, Kribi), transitaires internationaux (AGL/Bolloré, Maersk, MSC, DHL), sociétés d'import-export, industries agroalimentaires.",
+      "competences_cles": "Procédures douanières CEMAC (CAMCIS), Incoterms, gestion de flotte et ERP logistique, bilinguisme."
+    },
+    {
+      "id": "petrole_mines_energie",
+      "domaine": "Pétrole, Mines, Énergie & Électromécanique",
+      "demande_marche": "Sélective mais la plus rémunératrice du marché camerounais (hydrocarbures, projets miniers, barrages et solaire)",
+      "series_bac_recommandees": ["Bac C", "Bac E", "Bac F", "Bac D", "GCE A-Level Physics/Chemistry/Math"],
+      "parcours_types": [
+        "BTS/HND Génie Pétrolier, Mines, Énergies Renouvelables ou Électrotechnique (2 ans) → Licence Pro → Cycle Ingénieur"
+      ],
+      "metiers_porteurs": [
+        "Ingénieur Pétrolier / Forage & Production",
+        "Ingénieur Minier / Géologue d'exploration",
+        "Ingénieur Énergies Renouvelables & Solaire",
+        "Technicien / Superviseur HSE (Hygiène, Sécurité, Environnement)",
+        "Électromécanicien / Instrumentiste Industriel"
+      ],
+      "salaires_mensuels_fcfa": {
+        "technicien_operateur_specialise": "150 000 à 350 000 FCFA",
+        "ingenieur_junior": "400 000 à 800 000 FCFA",
+        "ingenieur_confirme_senior": "800 000 à 2 000 000 FCFA (jusqu'à 5 000 000 FCFA pour cadres supérieurs)"
+      },
+      "employeurs_types": "SNH, Perenco, TotalEnergies, Tradex, Eneo, Sonara, sociétés minières et projets d'énergie solaire/hydroélectrique.",
+      "competences_cles": "Certifications HSE, maintenance industrielle lourde, anglais professionnel indispensable, mobilité géographique."
+    },
+    {
+      "id": "agronomie_agroindustrie",
+      "domaine": "Agronomie, Élevage, Agro-industrie & Agritech",
+      "demande_marche": "Forte croissance (Cameroun grenier de la zone CEMAC, politique d'import-substitution, transformation locale)",
+      "series_bac_recommandees": ["Bac D", "Bac C", "GCE A-Level Biology/Agriculture"],
+      "parcours_types": [
+        "BTS/HND Production Végétale, Production Animale, Agro-alimentaire ou Entrepreneuriat Agropastoral (2 ans) → Licence Pro → Ingénieur Agronome"
+      ],
+      "metiers_porteurs": [
+        "Ingénieur Agronome / Conseiller Agropastoral",
+        "Technicien en Agro-transformation & Qualité Alimentaire",
+        "Responsable d'Exploitation Agricole / Entrepreneur Agri-business",
+        "Géomaticien / Spécialiste Agriculture de Précision (Agritech)",
+        "Spécialiste Eau, Forêts & Environnement"
+      ],
+      "salaires_mensuels_fcfa": {
+        "technicien_agricole": "100 000 à 200 000 FCFA",
+        "ingenieur_agronome_agroindustrie": "200 000 à 600 000 FCFA",
+        "chef_projet_international_multinationale": "600 000 à 1 200 000+ FCFA"
+      },
+      "employeurs_types": "Agro-industries (SABC, Olam, Socapalm, PHP, CDC, Sosucam), coopératives cacao/café, projets FAO/Banque Mondiale/GIZ, entrepreneuriat agricole.",
+      "competences_cles": "Gestion de filières agricoles, normes HACCP/qualité, montage de projets agropastoraux, gestion de coopératives."
+    },
+    {
+      "id": "droit_juridique_fiscalite",
+      "domaine": "Droit, Fiscalité & Carrières Juridiques",
+      "demande_marche": "Stable dans le secteur formel (conformité OHADA, contrats d'affaires, foncier, fiscalité)",
+      "series_bac_recommandees": ["Bac A", "Bac G", "GCE A-Level Arts/History/Law"],
+      "parcours_types": [
+        "BTS/HND Carrières Juridiques (Assistanat Judiciaire, Droit des Affaires, Droit Foncier, Gestion Fiscale) → Licence Droit/Juridique → Master Droit des Affaires OHADA / Fiscalité"
+      ],
+      "metiers_porteurs": [
+        "Juriste d'Entreprise / Juriste Banque & Assurance",
+        "Conseil Fiscal / Fiscaliste",
+        "Clerc de Notaire / Assistant Juridique",
+        "Spécialiste Droit Foncier & Immobilier",
+        "Avocat / Magistrat (via concours / barreau après Licence/Master)"
+      ],
+      "salaires_mensuels_fcfa": {
+        "juriste_junior": "250 000 à 350 000 FCFA",
+        "juriste_confirme": "450 000 à 750 000 FCFA",
+        "juriste_senior_directeur_juridique": "900 000 à 1 500 000+ FCFA"
+      },
+      "employeurs_types": "Banques, assurances, cabinets d'avocats et de notaires, grands groupes commerciaux, sociétés immobilières, cabinets de conseil fiscal.",
+      "competences_cles": "Droit des affaires OHADA, rédaction contractuelle, fiscalité CEMAC, expression écrite et orale irréprochable."
+    },
+    {
+      "id": "marketing_digital_communication",
+      "domaine": "Marketing Digital, Communication & Commerce-Vente",
+      "demande_marche": "En plein essor (digitalisation des marques, e-commerce, télécoms, banques et agences créatives)",
+      "series_bac_recommandees": ["Bac A", "Bac G", "Bac D", "Bac C", "GCE A-Level"],
+      "parcours_types": [
+        "BTS/HND Marketing-Commerce-Vente, Communication des Organisations ou Journalisme → Licence Pro Marketing Digital / E-commerce → Master Communication & Stratégie"
+      ],
+      "metiers_porteurs": [
+        "Community Manager / Social Media Manager",
+        "Responsable Marketing Digital / Traffic Manager",
+        "Commercial B2B / Ingénieur d'Affaires",
+        "Chargé de Communication / Relations Publiques",
+        "Infographiste / Créateur de Contenu Audiovisuel"
+      ],
+      "salaires_mensuels_fcfa": {
+        "junior_community_manager": "150 000 à 250 000 FCFA",
+        "digital_marketeur_confirme": "300 000 à 600 000 FCFA",
+        "directeur_marketing_communication": "700 000 à 1 500 000 FCFA"
+      },
+      "employeurs_types": "Agences digitales, opérateurs télécoms, banques, brasseries et FMCG, médias, e-commerce, freelancing.",
+      "competences_cles": "Publicité Meta/Google Ads, SEO, création visuelle/vidéo, CRM, analyse de données marketing, négociation commerciale."
+    },
+    {
+      "id": "genie_electrique_mecanique_industrie",
+      "domaine": "Génie Électrique, Mécanique, Maintenance Industrielle & Automobile",
+      "demande_marche": "Constante et pratique (usines de Douala/Bassa/Bonabéri, énergie, ateliers automobiles modernes, froid et climatisation)",
+      "series_bac_recommandees": ["Bac E", "Bac F2/F3", "Bac C", "GCE A-Level Physics"],
+      "parcours_types": [
+        "BTS/HND Électrotechnique, Maintenance Industrielle, Mécatronique Automobile ou Froid & Climatisation (2 ans) → Licence Pro → Ingénieur Industriel"
+      ],
+      "metiers_porteurs": [
+        "Technicien / Ingénieur en Électrotechnique",
+        "Technicien de Maintenance Industrielle & Automatismes",
+        "Mécatronicien Automobile",
+        "Technicien Froid & Climatisation",
+        "Superviseur d'Atelier / Chef d'Équipe Technique"
+      ],
+      "salaires_mensuels_fcfa": {
+        "technicien_debutant": "80 000 à 150 000 FCFA",
+        "electricien_mecanicien_confirme": "150 000 à 300 000 FCFA",
+        "chef_equipe_superviseur_atelier": "350 000 à 600 000 FCFA"
+      },
+      "employeurs_types": "Industries manufacturières (brasseries, cimenteries, agroalimentaire), concessionnaires automobiles (CFAO, Tractafric), sociétés d'installation électrique/solaire.",
+      "competences_cles": "Automates programmables (PLC), diagnostic électronique, lecture de schémas, sécurité électrique."
+    },
+    {
+      "id": "hotellerie_tourisme",
+      "domaine": "Hôtellerie, Restauration & Tourisme",
+      "demande_marche": "Contrastée mais attractive dans l'hôtellerie internationale (4-5 étoiles à Douala, Yaoundé, Kribi, Limbé)",
+      "series_bac_recommandees": ["Bac A", "Bac G", "Bac STT", "GCE A-Level"],
+      "parcours_types": [
+        "BTS/HND Hôtellerie-Restauration ou Tourisme & Loisirs (2 ans) → Licence Pro Management Hôtelier → Master Tourisme International"
+      ],
+      "metiers_porteurs": [
+        "Réceptionniste / Chef de Réception",
+        "Gouvernant(e) / Responsable d'Hébergement",
+        "Chef de Cuisine / Gestionnaire de Restauration",
+        "Agent de Voyage / Guide Touristique",
+        "Directeur d'Hôtel"
+      ],
+      "salaires_mensuels_fcfa": {
+        "employe_receptionniste_serveur": "60 000 à 120 000 FCFA",
+        "chef_reception_gouvernant": "130 000 à 250 000 FCFA",
+        "directeur_hotel_grandes_structures": "400 000 à 900 000 FCFA (+ avantages)"
+      },
+      "employeurs_types": "Hôtels internationaux (Hilton, Pullman, Krystal Palace, Star Land, Sawa), agences de voyages, compagnies aériennes, restauration événementielle.",
+      "competences_cles": "Bilinguisme FR/EN incontournable, sens du service client, logiciels hôteliers (PMS), gestion des coûts et hygiène."
+    },
+    {
+      "id": "cpge_ingenieur_excellence",
+      "domaine": "Classes Préparatoires aux Grandes Écoles (CPGE) & Cycles Ingénieurs",
+      "demande_marche": "Excellente insertion (accès aux grandes écoles d'ingénieurs et de commerce au Cameroun, en France et à l'international)",
+      "series_bac_recommandees": ["Bac C", "Bac D", "Bac E", "Bac F", "Bac TI", "Bac A/G pour ECS/ECE", "GCE A-Level"],
+      "parcours_types": [
+        "CPGE Scientifique (MPSI, PCSI, TSI, BCPST) ou Économique (ECS/ECE) pendant 2 ans → Concours / Intégration en 3e année d'École d'Ingénieurs ou Grande École de Commerce",
+        "Principaux pôles privés : PrépaVogt, Prépa Saint Jean / Institut Saint Jean, IUC (3IL / prépas intégrées), UCAC-ICAM, PKFokam"
+      ],
+      "metiers_porteurs": [
+        "Ingénieur Généraliste / Industriel / Procédés",
+        "Ingénieur Informatique, IA & Télécommunications",
+        "Ingénieur Génie Civil, Énergie & Géosciences",
+        "Consultant en Stratégie / Finance de Marché / Management"
+      ],
+      "salaires_mensuels_fcfa": {
+        "ingenieur_debutant_cameroun": "350 000 à 700 000 FCFA",
+        "ingenieur_confirme_cameroun": "700 000 à 1 800 000 FCFA",
+        "mobilite_internationale_europe": "Équivalent 2 000 000 à 3 500 000+ FCFA/mois (selon pays)"
+      },
+      "employeurs_types": "Grands groupes industriels, cabinets de conseil, banques d'investissement, énergie, télécoms, entreprises tech en Afrique et en Europe.",
+      "competences_cles": "Excellence en mathématiques/physique, méthode de travail intensive, anglais, projets d'ingénierie et stages en entreprise."
+    }
+  ]
+}

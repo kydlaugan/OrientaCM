@@ -1,0 +1,32 @@
+services:
+  orientacm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: orientacm:latest
+    container_name: orientacm-app
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: "scoguide_project.settings"
+      DJANGO_DEBUG: "true"
+      FLASK_HOST: "0.0.0.0"
+      FLASK_PORT: "5000"
+      GUNICORN_RELOAD: "true"
+      LIVE_RELOAD: "true"
+      USE_CHROMADB: "true"
+      CHROMA_PERSIST_DIR: "/app/chroma_ipes_db"
+      FASTEMBED_CACHE_PATH: "/app/.cache/fastembed"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./:/app
+      - ./chroma_ipes_db:/app/chroma_ipes_db
+      - ./.cache/fastembed:/app/.cache/fastembed
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 300s

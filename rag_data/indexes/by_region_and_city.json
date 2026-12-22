@@ -1,0 +1,7430 @@
+{
+  "Adamaoua": {
+    "Ngaoundéré": [
+      {
+        "id": "IPES-ADM-001",
+        "denomination": "INSTITUT D'EMERGENCE DE LA SANTÉ ET DES SCIENCES BIOMÉDICALES DE NGAOUNDÉRÉ (INESSBIN)",
+        "sigle": "INESSBIN",
+        "ville": "Ngaoundéré",
+        "region": "Adamaoua",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "698 200 444",
+          "650 368 664"
+        ]
+      },
+      {
+        "id": "IPES-ADM-002",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES, DE TECHNOLOGIE, DE MANAGEMENT ET DÉVELOPPEMENT DURABLE (ISSTMADD)",
+        "sigle": "ISSTMADD",
+        "ville": "Ngaoundéré",
+        "region": "Adamaoua",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "698 200 444",
+          "650 368 664"
+        ]
+      },
+      {
+        "id": "IPES-ADM-003",
+        "denomination": "SANDA INSTITUT SUPÉRIEUR DE MANAGEMENT (SISMA)",
+        "sigle": "SISMA",
+        "ville": "Ngaoundéré",
+        "region": "Adamaoua",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 708 012"
+        ]
+      },
+      {
+        "id": "IPES-ADM-004",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES DE LA SANTÉ, DE GESTION ET DE L'EDUCATION ABBOU (ISSSGEDA)",
+        "sigle": "ISSSGEDA",
+        "ville": "Ngaoundéré",
+        "region": "Adamaoua",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 477 099"
+        ]
+      }
+    ]
+  },
+  "Centre": {
+    "Yaoundé": [
+      {
+        "id": "IPES-CEN-001",
+        "denomination": "AMERICAN DITEK INSTITUTE (ADI)",
+        "sigle": "ADI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-002",
+        "denomination": "CAMEROON BILINGUAL HIGHER INSTITUTE (CBHI)",
+        "sigle": "CBHI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 702 495"
+        ]
+      },
+      {
+        "id": "IPES-CEN-004",
+        "denomination": "CITEC HIGHER INSTITUTE OF TECHNOLOGY AND MANAGEMENT",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 173 528",
+          "675 378 461",
+          "675 622 097"
+        ]
+      },
+      {
+        "id": "IPES-CEN-005",
+        "denomination": "ECOLE INTERNATIONALE DU MANAGEMENT ET DE L'ENTREPRENEURIAT (EIME)",
+        "sigle": "EIME",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Bachelor"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "25 71 22 52"
+        ]
+      },
+      {
+        "id": "IPES-CEN-006",
+        "denomination": "ECONOMICS AND MANAGEMENT SCHOOL OF YAOUNDÉ (EMAS-YDÉ)",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Classes Préparatoires (CPGE)"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 151 050"
+        ]
+      },
+      {
+        "id": "IPES-CEN-007",
+        "denomination": "ÉCOLE SUP PRÉPA",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Cycle Ingénieur",
+          "Classes Préparatoires (CPGE)"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 598 070"
+        ]
+      },
+      {
+        "id": "IPES-CEN-008",
+        "denomination": "ECOLE SUPÉRIEURE D'ADMINISTRATION ET DES AFFAIRES (ESAA)",
+        "sigle": "ESAA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 762 771"
+        ]
+      },
+      {
+        "id": "IPES-CEN-009",
+        "denomination": "ECOLE SUPÉRIEURE DE COMMERCE ET DE GESTION DES ENTREPRISES (SUP DE CO)",
+        "sigle": "SUP DE CO",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Master",
+          "MBA",
+          "Bachelor"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 762 771",
+          "699 532 433",
+          "677 755 404"
+        ]
+      },
+      {
+        "id": "IPES-CEN-010",
+        "denomination": "ECOLE SUPÉRIEURE DE COMMERCE ET DE MANAGEMENT (PIGIER CAMEROUN)",
+        "sigle": "PIGIER CAMEROUN",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "MBA"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "694 230 604"
+        ]
+      },
+      {
+        "id": "IPES-CEN-011",
+        "denomination": "ECOLE SUPÉRIEURE DE COMMERCE ET DE GESTION DE YAOUNDÉ (ESGY)",
+        "sigle": "ESGY",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Bachelor",
+          "MBA"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "222 219 292",
+          "651 443 055"
+        ]
+      },
+      {
+        "id": "IPES-CEN-012",
+        "denomination": "ECOLE SUPÉRIEURE DE MANAGEMENT ET DES TECHNOLOGIES APPLIQUÉES (ESMATA)",
+        "sigle": "ESMATA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 535 380",
+          "699 909 124"
+        ]
+      },
+      {
+        "id": "IPES-CEN-013",
+        "denomination": "ECOLE SUPÉRIEURE DES SCIENCES DE LA FINANCE, DE L'ASSURANCE ET DES RISQUES DE YAOUNDÉ (ESSFAR)",
+        "sigle": "ESSFAR",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "693 447 019"
+        ]
+      },
+      {
+        "id": "IPES-CEN-014",
+        "denomination": "ECOLE SUPÉRIEURE DES SCIENCES DE MANAGEMENT (ESSM)",
+        "sigle": "ESSM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "697 200 896"
+        ]
+      },
+      {
+        "id": "IPES-CEN-015",
+        "denomination": "ECOLE SUPÉRIEURE DES SCIENCES DE LA SANTÉ DU CAMEROUN (ESSSAC)",
+        "sigle": "ESSSAC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 447 733"
+        ]
+      },
+      {
+        "id": "IPES-CEN-016",
+        "denomination": "ECOLE SUPÉRIEURE DES TECHNIQUES AVANCÉES POUR LE DÉVELOPPEMENT (ESTAD)",
+        "sigle": "ESTAD",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "679 811 424"
+        ]
+      },
+      {
+        "id": "IPES-CEN-017",
+        "denomination": "ECOLE SUPÉRIEURE SPÉCIALE D'ARCHITECTURE DU CAMEROUN (ESSACA)",
+        "sigle": "ESSACA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence",
+          "Master",
+          "Doctorat / PhD"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 708 201"
+        ]
+      },
+      {
+        "id": "IPES-CEN-018",
+        "denomination": "EXPERIMENTAL HIGHER INSTITUTE OF SCIENCE AND TECHNOLOGY (EXHIST)",
+        "sigle": "EXHIST",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "679 367 914",
+          "660 665 475"
+        ]
+      },
+      {
+        "id": "IPES-CEN-019",
+        "denomination": "FOBANG INSTITUTE FOR INNOVATIONS IN SCIENCES AND TECHNOLOGY (FINISTECH)",
+        "sigle": "FINISTECH",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 579 180"
+        ]
+      },
+      {
+        "id": "IPES-CEN-020",
+        "denomination": "(SAINT LOUIS UNIVERSITY INSTITUTE (SLUI) / GHANDY HIGHER INSTITUTE OF SCIENCE AND TECHNOLOGY (GHISTY)",
+        "sigle": "GHISTY",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 764 674"
+        ]
+      },
+      {
+        "id": "IPES-CEN-021",
+        "denomination": "GLOBAL POLYTECHNIC HIGHER INSTITUTE (GPHI)",
+        "sigle": "GPHI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 451 922",
+          "670 115 521"
+        ]
+      },
+      {
+        "id": "IPES-CEN-022",
+        "denomination": "GLODNAS HIGHER INSTITUTE (GHI)",
+        "sigle": "GHI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 103 675"
+        ]
+      },
+      {
+        "id": "IPES-CEN-023",
+        "denomination": "HAVARD HIGHER INSTITUTE OF SCIENCE AND TECHNOLOGY (HHIST)",
+        "sigle": "HHIST",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "683 447 595",
+          "677 776 962"
+        ]
+      },
+      {
+        "id": "IPES-CEN-024",
+        "denomination": "HIGHER INSTITUTE OF HEAITH AND EMMANCIPATION (HIHE)",
+        "sigle": "HIHE",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "697 096 802"
+        ]
+      },
+      {
+        "id": "IPES-CEN-025",
+        "denomination": "HIGH INSTITUTE OF SCIENCE AND MANAGEMENT (HISMA)",
+        "sigle": "HISMA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "656 858 739"
+        ]
+      },
+      {
+        "id": "IPES-CEN-026",
+        "denomination": "HERITAGE HIGHER INSTITUTE OF PEACE DEVELOPMENT STUDIES (HEHIPEDS)",
+        "sigle": "HEHIPEDS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "671 173 767",
+          "695 313 192"
+        ]
+      },
+      {
+        "id": "IPES-CEN-027",
+        "denomination": "HIGHER INSTITUTE OF MANAGEMENT AND ENTREPRENEURSHIP (HIME)",
+        "sigle": "HIME",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 261 190"
+        ]
+      },
+      {
+        "id": "IPES-CEN-028",
+        "denomination": "HIGHER INSTITUTE OF SPECIAL EDUCATION NEEDS (HISEN)",
+        "sigle": "HISEN",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 028 823"
+        ]
+      },
+      {
+        "id": "IPES-CEN-029",
+        "denomination": "HIGHER INSTITUTE FOR PROFESSIONALISM AND EXCELLENCE (HIPEX)",
+        "sigle": "HIPEX",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "672 778 731"
+        ]
+      },
+      {
+        "id": "IPES-CEN-030",
+        "denomination": "HIGHER INSTITUTE OF TECHNOLOGY, BUSINESS AND MANAGEMENT SCIENCES (HITBAMAS)",
+        "sigle": "HITBAMAS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 710 760",
+          "694 357 626"
+        ]
+      },
+      {
+        "id": "IPES-CEN-031",
+        "denomination": "HOLY FAMILY INSTITUTE OF BUSINESS AND HEALTH (HOBISH)",
+        "sigle": "HOBISH",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "670 326 075"
+        ]
+      },
+      {
+        "id": "IPES-CEN-032",
+        "denomination": "HOLY INFANT HIGHER INSTITUTE OF HEALTH SCIENCES (HIHIHS)",
+        "sigle": "HIHIHS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 561 137",
+          "670 241 804"
+        ]
+      },
+      {
+        "id": "IPES-CEN-033",
+        "denomination": "HUMANITY HIGHER INSTITUTE OF HEALTH SCIENCES (HHIHS",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "674 199 796"
+        ]
+      },
+      {
+        "id": "IPES-CEN-034",
+        "denomination": "INFORMATION AND COMMUNICATION TECHNOLOGY UNIVERSITY INSTITUTE (ICTU) SCHOOL OF PROFESSIONAL STUDIES AND ICT APPLICATION (ICT AND PROFESSION)",
+        "sigle": "ICT AND PROFESSION",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Bachelor",
+          "Master",
+          "Doctorat / PhD"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 753 222"
+        ]
+      },
+      {
+        "id": "IPES-CEN-035",
+        "denomination": "INTERNATIONAL BILINGUAL INSTITUTE OF SCIENCE AND MANAGEMENT (IBISMA)",
+        "sigle": "IBISMA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 339 811"
+        ]
+      },
+      {
+        "id": "IPES-CEN-036",
+        "denomination": "INSTITUT CATHOLIQUE DE YAOUNDÉ",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence",
+          "DEUG",
+          "Master Professionnel",
+          "Master",
+          "Licence Professionnelle",
+          "DUT",
+          "Classes Préparatoires (CPGE)",
+          "Doctorat / PhD"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 23 74 00",
+          "22 23 74 01",
+          "22 30 74 02"
+        ]
+      },
+      {
+        "id": "IPES-CEN-037",
+        "denomination": "INSTITUT CAMEROUNAIS DES ETUDES DIPLOMATIQUES ET STRATÉGIQUES (ICEDIS)",
+        "sigle": "ICEDIS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "693 670 163"
+        ]
+      },
+      {
+        "id": "IPES-CEN-038",
+        "denomination": "INSTITUT DES HAUTES ETUDES SUR LA GOUVERNANCE TERRITORIALE ET LA DÉCENTRALISATION (IHE-GTD)",
+        "sigle": "IHE-GTD",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 271 515",
+          "696 848 312"
+        ]
+      },
+      {
+        "id": "IPES-CEN-039",
+        "denomination": "INSTITUT DE HAUTE TECHNOLOGIE ET MANAGEMENT (IHTM)",
+        "sigle": "IHTM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 114 756",
+          "699 523 134"
+        ]
+      },
+      {
+        "id": "IPES-CEN-040",
+        "denomination": "INSTITUT INTERNATIONAL D'AFRIQUE CENTRAL (IIAC)",
+        "sigle": "IIAC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence",
+          "Cycle Ingénieur"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "651 788 181",
+          "690 483 535"
+        ]
+      },
+      {
+        "id": "IPES-CEN-041",
+        "denomination": "INSTITUT DE MANAGEMENT DE MARKETING SUPÉRIEUR DE COMMERCE (I2M SUP DE CO CAMEROUN)",
+        "sigle": "I2M SUP DE CO CAMEROUN",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "696 223 742",
+          "678 797 925"
+        ]
+      },
+      {
+        "id": "IPES-CEN-042",
+        "denomination": "INSTITUT DES BEAUX-ARTS CHEIKH ANTA DIOP (ISBAC)",
+        "sigle": "ISBAC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "675 313 273",
+          "696 524 092"
+        ]
+      },
+      {
+        "id": "IPES-CEN-043",
+        "denomination": "INSTITUT DES SCIENCES ECONOMIQUES ET INFORMATIQUE DE GESTION (ISEIG)",
+        "sigle": "ISEIG",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Bachelor",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "242 003 838",
+          "677 474 933",
+          "698 857 885"
+        ]
+      },
+      {
+        "id": "IPES-CEN-044",
+        "denomination": "INSTITUT DES SCIENCES ET TECHNIQUES APPLIQUÉES À LA SANTÉ (ISTAS)",
+        "sigle": "ISTAS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "676 379 974"
+        ]
+      },
+      {
+        "id": "IPES-CEN-045",
+        "denomination": "INSTITUT DU MANAGEMENT ET DE LA FINANCE (IMF)",
+        "sigle": "IMF",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 721 303"
+        ]
+      },
+      {
+        "id": "IPES-CEN-047",
+        "denomination": "INSTITUT SUPÉRIEUR EN ADMINISTRATION DES AFFAIRES PUBLIQUES ET DES INNOVATIONS ENTREPRENEURIALES (ISAAPE)",
+        "sigle": "ISAAPE",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 909 886"
+        ]
+      },
+      {
+        "id": "IPES-CEN-050",
+        "denomination": "INSTITUT SUPÉRIEUR BLESSING DE YAOUNDÉ (ISBY)",
+        "sigle": "ISBY",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-051",
+        "denomination": "INSTITUT SUPÉRIEUR BILINGUE MAENDELEO",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 650 094",
+          "677 341 003"
+        ]
+      },
+      {
+        "id": "IPES-CEN-052",
+        "denomination": "INSTITUT SUPÉRIEUR DE COMMERCE ET D'ADMINISTRATION (ISCA)",
+        "sigle": "ISCA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 334 431"
+        ]
+      },
+      {
+        "id": "IPES-CEN-053",
+        "denomination": "INSTITUT SUPÉRIEUR D'ENSEIGNEMENT MANAGÉRIAL ET TECHNOLOGIQUE (ISEMT)",
+        "sigle": "ISEMT",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "679 270 960",
+          "655 266 681"
+        ]
+      },
+      {
+        "id": "IPES-CEN-054",
+        "denomination": "INSTITUT SUPÉRIEUR D'ETUDES SCIENTIFIQUES, TECHNOLOGIQUES ET MANAGÉRIALES (ISESTMA)",
+        "sigle": "ISESTMA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 847 069"
+        ]
+      },
+      {
+        "id": "IPES-CEN-055",
+        "denomination": "INSTITUT SUPÉRIEUR DE CHIMIE ET DE GESTION (ISCG)",
+        "sigle": "ISCG",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "679 470 051",
+          "695 028 522"
+        ]
+      },
+      {
+        "id": "IPES-CEN-056",
+        "denomination": "INSTITUT DES SPORT ET DE L'EDUCATION PHYSIQUE FRANCOISE MBANGO (ISEP-FM)",
+        "sigle": "ISEP-FM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "691 468 715"
+        ]
+      },
+      {
+        "id": "IPES-CEN-057",
+        "denomination": "INSTITUT SUPÉRIEUR DE FORMATION AUX MÉTIERS DU CINÉMA ET DE L'AUDIOVISUEL DE L'AFRIQUE CENTRALE (ISFMCAAC)",
+        "sigle": "ISFMCAAC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "670 140 000",
+          "699 539 238"
+        ]
+      },
+      {
+        "id": "IPES-CEN-059",
+        "denomination": "INSTITUT SUPÉRIEUR DE FORMATION DES PERSONNELS DE SANTÉ « ISFOPS",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-060",
+        "denomination": "INSTITUT SUPÉRIEUR DE FORMATION AUX MÉTIERS DE TÉLÉCOMMUNICATIONS, DE L'INNOVATION TECHNOLOGIQUE, DE COMMERCE ET DE GESTION (IFTIC- SUP)",
+        "sigle": "IFTIC- SUP",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "243 013 233"
+        ]
+      },
+      {
+        "id": "IPES-CEN-061",
+        "denomination": "INSTITUT SUPÉRIEUR DE FORMATION AUX PROFESSIONS DE L'IMMOBILIER (ISFPI)",
+        "sigle": "ISFPI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 713 556"
+        ]
+      },
+      {
+        "id": "IPES-CEN-062",
+        "denomination": "INSTITUT SUPÉRIEUR DE GESTION ET D'HÔTELLERIE (ISGHO)",
+        "sigle": "ISGHO",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 923 172",
+          "699 541 160"
+        ]
+      },
+      {
+        "id": "IPES-CEN-063",
+        "denomination": "INSTITUT SUPÉRIEUR DE L'EMERGENCE (ISE)",
+        "sigle": "ISE",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "MBA",
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-064",
+        "denomination": "INSTITUT SUPÉRIEUR DU GÉNIE CIVIL (ISGEC)",
+        "sigle": "ISGEC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "694 236 362"
+        ]
+      },
+      {
+        "id": "IPES-CEN-065",
+        "denomination": "INSTITUT SUPÉRIEUR DE GESTION DE YAOUNDÉ (ISGY)",
+        "sigle": "ISGY",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "690 909 164"
+        ]
+      },
+      {
+        "id": "IPES-CEN-066",
+        "denomination": "INSTITUT SUPÉRIEUR D'INGÉNIERIE JURIDICO-FINANCIÈRE COPETENCE (ISIJ-FC)",
+        "sigle": "ISIJ-FC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "694 446 060",
+          "620 225 147",
+          "675 241 923"
+        ]
+      },
+      {
+        "id": "IPES-CEN-067",
+        "denomination": "INSTITUT SUPÉRIEUR KEYCE INFORMATIQUE ET MANAGEMENT CAMEROUN (ISKIMC)",
+        "sigle": "ISKIMC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Bachelor",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 551 782"
+        ]
+      },
+      {
+        "id": "IPES-CEN-068",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT ET DES SCIENCES APPLIQUÉES (ISMASA)",
+        "sigle": "ISMASA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "675 241 923"
+        ]
+      },
+      {
+        "id": "IPES-CEN-069",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT, LOGISTIQUE ET TRANSPORT DE YAOUNDÉ (ISMALOT)",
+        "sigle": "ISMALOT",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 519 403"
+        ]
+      },
+      {
+        "id": "IPES-CEN-070",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT ET DES TECHNOLOGIES INDUSTRIELLES (ISMTI)",
+        "sigle": "ISMTI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 006 008",
+          "674 747 414"
+        ]
+      },
+      {
+        "id": "IPES-CEN-071",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT INTERNATIONAL (ISMI)",
+        "sigle": "ISMI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "697 566 888"
+        ]
+      },
+      {
+        "id": "IPES-CEN-072",
+        "denomination": "INSTITUT SUPÉRIEUR DU MANAGEMENT DE L'INFORMATIQUE ET DU DIGITAL (ISMID)",
+        "sigle": "ISMID",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 454 039"
+        ]
+      },
+      {
+        "id": "IPES-CEN-073",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES AGRICOLES, HALIEUTIQUES ET ENVIRONNEMENTALES (ISSAHE)",
+        "sigle": "ISSAHE",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 271 515",
+          "696 848 312"
+        ]
+      },
+      {
+        "id": "IPES-CEN-074",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNOLOGIE ET DE COMMERCE (ISTC)",
+        "sigle": "ISTC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 701 280",
+          "699 505 783"
+        ]
+      },
+      {
+        "id": "IPES-CEN-075",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET TECHNOLOGIES KOUAM (ISSTEK)",
+        "sigle": "ISSTEK",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 699 402"
+        ]
+      },
+      {
+        "id": "IPES-CEN-076",
+        "denomination": "INSTITUT SUPÉRIEUR DE PÉTROCHIMIE ET D'INGÉNIERIE MATHÉMATIQUE (ISPIM)",
+        "sigle": "ISPIM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 974 883"
+        ]
+      },
+      {
+        "id": "IPES-CEN-078",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE LE BON BERGER (ISTB)",
+        "sigle": "ISTB",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "MBA",
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-079",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE MÉDICALE DE NKOLODOM (ISTM)",
+        "sigle": "ISTM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Master Professionnel",
+          "Licence Professionnelle",
+          "Doctorat / PhD"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "675 549 589"
+        ]
+      },
+      {
+        "id": "IPES-CEN-080",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE MÉDICO-SANITAIRE (ISTEMS)",
+        "sigle": "ISTEMS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "670 957 152"
+        ]
+      },
+      {
+        "id": "IPES-CEN-081",
+        "denomination": "INSTITUT UNIVERSITAIRE D'AFRIQUE (IUA) / INSTITUT SUPÉRIEUR DE TRADUCTION, D'INTERPRÉTARIAT ET DE COMMUNICATION (ISTIC)",
+        "sigle": "ISTIC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 564 098",
+          "676 925 532",
+          "656 638 634"
+        ]
+      },
+      {
+        "id": "IPES-CEN-082",
+        "denomination": "INSTITUT SUPÉRIEUR DES AFFAIRES (ISA)",
+        "sigle": "ISA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "697 143 287"
+        ]
+      },
+      {
+        "id": "IPES-CEN-083",
+        "denomination": "INSTITUT SUPÉRIEUR DES MÉTIERS NOTRE DAME FAMILLE DES BÉATITUDES",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-085",
+        "denomination": "INSTITUT DES SCIENCES APPLIQUÉES AUX PROFESSIONS DE L'ENVIRONNEMENT ET DE LA SANTÉ (ISAPES)",
+        "sigle": "ISAPES",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "691 483 591",
+          "673 780 753"
+        ]
+      },
+      {
+        "id": "IPES-CEN-086",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES BIOLOGIQUES ET APPLIQUÉES (ISSBA)",
+        "sigle": "ISSBA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "22 21 05 32",
+          "697 303 065",
+          "677 510 071"
+        ]
+      },
+      {
+        "id": "IPES-CEN-087",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES DE L'EDUCATION (ISSED)",
+        "sigle": "ISSED",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 716 219",
+          "690 884 259"
+        ]
+      },
+      {
+        "id": "IPES-CEN-088",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES DE L'ENTREPRISE (ISSE)",
+        "sigle": "ISSE",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Classes Préparatoires (CPGE)",
+          "Bachelor",
+          "MBA"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "693 525 252"
+        ]
+      },
+      {
+        "id": "IPES-CEN-089",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET DE MANAGEMENT (I2SM)",
+        "sigle": "I2SM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "656 047 309"
+        ]
+      },
+      {
+        "id": "IPES-CEN-090",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES DE LA SANTÉ LE MILLENIUM (ISSSM)",
+        "sigle": "ISSSM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "695 495 225"
+        ]
+      },
+      {
+        "id": "IPES-CEN-092",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET DES FORMATIONS INNOVANTES (ISSFI)",
+        "sigle": "ISSFI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-093",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET TECHNOLOGIES DE LA SANTÉ (ISSTS)",
+        "sigle": "ISSTS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "685 690 700",
+          "677 750 836"
+        ]
+      },
+      {
+        "id": "IPES-CEN-094",
+        "denomination": "INSTITUT SUPÉRIEUR DES ETUDES PARAMÉDICALE (ISEP-CRC)",
+        "sigle": "ISEP-CRC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "222 224 177"
+        ]
+      },
+      {
+        "id": "IPES-CEN-095",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET TECHNOLOGIES LA SAPIENCE (I2STS)",
+        "sigle": "I2STS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "695 022 461",
+          "677 701 980"
+        ]
+      },
+      {
+        "id": "IPES-CEN-096",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES, ARTS ET MÉTIERS (ISSAM)",
+        "sigle": "ISSAM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 857 783",
+          "699 675 333",
+          "694 321 667"
+        ]
+      },
+      {
+        "id": "IPES-CEN-098",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNOLOGIES ET DE L'INNOVATION",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 955 037",
+          "699 908 654"
+        ]
+      },
+      {
+        "id": "IPES-CEN-099",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNOLOGIES, DES ARTS ET DES MÉTIERS (ISTAM)",
+        "sigle": "ISTAM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 271 515",
+          "696 848 312"
+        ]
+      },
+      {
+        "id": "IPES-CEN-100",
+        "denomination": "INSTITUT SUPÉRIEUR DU PERSONNEL MÉDICO- SANITAIRE (ISPM)",
+        "sigle": "ISPM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 30 63 44",
+          "677 731 012"
+        ]
+      },
+      {
+        "id": "IPES-CEN-101",
+        "denomination": "INSTITUT SUPÉRIEUR HINTEL (ISH)",
+        "sigle": "ISH",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 616 719",
+          "683 252 783"
+        ]
+      },
+      {
+        "id": "IPES-CEN-102",
+        "denomination": "INSTITUT SUPÉRIEUR D'INNOVATION ET DE TECHNOLOGIE (INSITEC)",
+        "sigle": "INSITEC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 811 729",
+          "674 446 007"
+        ]
+      },
+      {
+        "id": "IPES-CEN-103",
+        "denomination": "INSTITUT SUPÉRIEUR JIMIT (ISJ)",
+        "sigle": "ISJ",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "678 872 570"
+        ]
+      },
+      {
+        "id": "IPES-CEN-104",
+        "denomination": "INSTITUT SUPÉRIEUR KALATA (ISKA)",
+        "sigle": "ISKA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 154 157",
+          "654 286 912"
+        ]
+      },
+      {
+        "id": "IPES-CEN-105",
+        "denomination": "INSTITUT SUPÉRIEUR LA ROSIÈRE",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Capacité",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 872 164"
+        ]
+      },
+      {
+        "id": "IPES-CEN-106",
+        "denomination": "INSTITUT SUPÉRIEUR LEAD (ISL)",
+        "sigle": "ISL",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 570 226",
+          "677 107 352",
+          "677 612 598",
+          "677 836 148"
+        ]
+      },
+      {
+        "id": "IPES-CEN-107",
+        "denomination": "INSTITUT SUPÉRIEUR MARITME ET DE GESTION (ISUMAG)",
+        "sigle": "ISUMAG",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 968 683"
+        ]
+      },
+      {
+        "id": "IPES-CEN-109",
+        "denomination": "INSTITUT SUPÉRIEUR POLYTECHNIQUE",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 702 162"
+        ]
+      },
+      {
+        "id": "IPES-CEN-110",
+        "denomination": "INSTITUT SUPÉRIEUR POLYTECHNIQUE LES ARMANDINS (ISPA)",
+        "sigle": "ISPA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 688 000",
+          "699 838 342"
+        ]
+      },
+      {
+        "id": "IPES-CEN-111",
+        "denomination": "INSTITUT SUPÉRIEUR PROFESSIONNEL (ISP)",
+        "sigle": "ISP",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 702 162",
+          "694 353 189"
+        ]
+      },
+      {
+        "id": "IPES-CEN-112",
+        "denomination": "INSTITUT SUPÉRIEUR ROYAL DEUMAGA (ISRD)",
+        "sigle": "ISRD",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-113",
+        "denomination": "INSTITUT SUPÉRIEUR SAINT JEAN-PAUL II (ISJP) FONDATION CHRÉTIENNE MANRESS - YAOUNDÉ MVOLYÉ",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND",
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "672 777 220",
+          "22 06 23 37"
+        ]
+      },
+      {
+        "id": "IPES-CEN-114",
+        "denomination": "INSTITUT SUPÉRIEUR SIMON DE CYRÈNE (ISSC)",
+        "sigle": "ISSC",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 539 358"
+        ]
+      },
+      {
+        "id": "IPES-CEN-115",
+        "denomination": "INSTITUT SUPÉRIEUR TECHNOLOGIQUE",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 911 856"
+        ]
+      },
+      {
+        "id": "IPES-CEN-116",
+        "denomination": "INSTITUT UNIVERSITAIRE AGRICOLE DE MANAGEMENT DES MÉTIERS DE LA PRODUCTION (IUAMMP)",
+        "sigle": "IUAMMP",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 981 352"
+        ]
+      },
+      {
+        "id": "IPES-CEN-117",
+        "denomination": "INSTITUT UNIVERSITAIRE CATHOLIQUE SAINTE THÉRÈSE DE YAOUNDÉ (INUCASTY) ARCHIDIOCÈSE DE YAOUNDÉ",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Cycle Ingénieur"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "242 011 048"
+        ]
+      },
+      {
+        "id": "IPES-CEN-119",
+        "denomination": "INSTITUT UNIVERSITAIRE DE L'EXCELLENCE (INUNEX)",
+        "sigle": "INUNEX",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "657 077 130"
+        ]
+      },
+      {
+        "id": "IPES-CEN-120",
+        "denomination": "INSTITUT UNIVERSITAIRE SAINT JEAN DU CAMEROUN (IUSJC) CONGRÉGATION SAINT JEAN",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Cycle Ingénieur",
+          "Classes Préparatoires (CPGE)",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "690 274 974",
+          "699 685 856"
+        ]
+      },
+      {
+        "id": "IPES-CEN-121",
+        "denomination": "INSTITUT UNIVERSITAIRE DES SCIENCES ET DE MANAGEMENT (IUSM) BUSINESS SCHOOL CORPORATION",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 75 85 85",
+          "676 458 484",
+          "698 027 890"
+        ]
+      },
+      {
+        "id": "IPES-CEN-122",
+        "denomination": "INSTITUT UNIVERSITAIRE DES SCIENCES ET DES TECHNOLOGIES D'AFRIQUE EQUATORIALE (IUSTAE)",
+        "sigle": "IUSTAE",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "698 045 261",
+          "678 123 287"
+        ]
+      },
+      {
+        "id": "IPES-CEN-123",
+        "denomination": "INSTITUT UNIVERSITAIRE DES SCIENCES ET TECHNIQUES DE YAOUNDÉ (IUSTY)",
+        "sigle": "IUSTY",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "Capacité"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 669 624"
+        ]
+      },
+      {
+        "id": "IPES-CEN-124",
+        "denomination": "INSTITUT UNIVERSITAIRE DES SCIENCES PÉTROLIÈRES ET DE MAGEMENT (IUSPM)",
+        "sigle": "IUSPM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 00 64 70",
+          "677 685 373"
+        ]
+      },
+      {
+        "id": "IPES-CEN-125",
+        "denomination": "INSTITUT UNIVERSITAIRE DES SCIENCES, DES TECHNOLOGIES ET DE L'ETHIQUE (IUSTE)",
+        "sigle": "IUSTE",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Cycle Ingénieur",
+          "Capacité",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "222 317 066",
+          "677 363 640",
+          "696 264 849"
+        ]
+      },
+      {
+        "id": "IPES-CEN-126",
+        "denomination": "INSTITUT UNIVERSITAIRE DES TROPIQUES (IU-TROPIQUES)",
+        "sigle": "IU-TROPIQUES",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Bachelor",
+          "Master Professionnel",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 682 660"
+        ]
+      },
+      {
+        "id": "IPES-CEN-127",
+        "denomination": "INSTITUT UNIVERSITAIRE INTERNATIONAL DIRECT SERVICES MANAGEMENT",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 485 304",
+          "696 112 711",
+          "675 484 346"
+        ]
+      },
+      {
+        "id": "IPES-CEN-128",
+        "denomination": "INSTITUT UNIVERSITAIRE J. NDI SAMBA",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Capacité"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "243 805 074",
+          "699 943 505"
+        ]
+      },
+      {
+        "id": "IPES-CEN-129",
+        "denomination": "INSTITUT UNIVERSITAIRE LA FRATERNITÉ DE YAOUNDÉ",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "694 799 418",
+          "677 867 695"
+        ]
+      },
+      {
+        "id": "IPES-CEN-131",
+        "denomination": "INSTITUT UNIVERSITAIRE MATAMFEN (IUMAT)",
+        "sigle": "IUMAT",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Capacité",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 823 359"
+        ]
+      },
+      {
+        "id": "IPES-CEN-132",
+        "denomination": "INSTITUT UNIVERSITAIRE PROTESTANT DE YAOUNDÉ QUATORZE EGLISES PROTESTANTES D'AFRIQUE CENTRALE ET DE L'OUEST",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Licence",
+          "Master",
+          "Doctorat / PhD",
+          "Cycle Ingénieur",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 745 446",
+          "675 331 996"
+        ]
+      },
+      {
+        "id": "IPES-CEN-133",
+        "denomination": "INSTITUT UNIVERSITAIRE SIANTOU GROUPE SIANTOU (GRO.SIA)",
+        "sigle": "GRO.SIA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND",
+          "BTS",
+          "Licence Professionnelle",
+          "Bachelor",
+          "Master Professionnel",
+          "Doctorat / PhD"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 913 642",
+          "699 607 160"
+        ]
+      },
+      {
+        "id": "IPES-CEN-134",
+        "denomination": "INSTITUT UNIVERSITAIRE SOUS-RÉGIONAL BILINGUE AGENLA ACADEMY (IUSBAA)",
+        "sigle": "IUSBAA",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 931 086"
+        ]
+      },
+      {
+        "id": "IPES-CEN-135",
+        "denomination": "Mount and Primary Zion Nursery School INTERNATIONAL BILINGUAL ACADEMY YAOUNDÉ (IBAY-SUP)",
+        "sigle": "IBAY-SUP",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 707 582",
+          "678 081 810"
+        ]
+      },
+      {
+        "id": "IPES-CEN-136",
+        "denomination": "INTERNATIONAL INSTITUTE OF ENGINEERING, SCIENCE, ARTS & TECHNOLOGY (INIESAT)",
+        "sigle": "INIESAT",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "682 348 347",
+          "658 783 623"
+        ]
+      },
+      {
+        "id": "IPES-CEN-137",
+        "denomination": "KELDEN BILINGUAL HIGHER INSTITUTE OF PROFESSIONAL STUDIES (KEBHIPS)",
+        "sigle": "KEBHIPS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "695 556 294",
+          "677 378 901"
+        ]
+      },
+      {
+        "id": "IPES-CEN-138",
+        "denomination": "MEBOUGOU INSTITUTE OF TECHNOLOGY (MIT)",
+        "sigle": "MIT",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 271 515",
+          "696 848 312"
+        ]
+      },
+      {
+        "id": "IPES-CEN-139",
+        "denomination": "MILLENIUM POLYTECHNIC HIGHER INSTITUTE (MPHI)",
+        "sigle": "MPHI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 948 714"
+        ]
+      },
+      {
+        "id": "IPES-CEN-140",
+        "denomination": "NEXGEN HIGHER INSTITUTE OF TECHNOLOGY (NHIT)",
+        "sigle": "NHIT",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "672 778 731"
+        ]
+      },
+      {
+        "id": "IPES-CEN-141",
+        "denomination": "NFONAP EDUCATIONAL AND PROFESSIONAL STUDIES (NHIEPS)",
+        "sigle": "NHIEPS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 550 570"
+        ]
+      },
+      {
+        "id": "IPES-CEN-142",
+        "denomination": "PK FOKAM HIGHER INSTITUTE APPROPRIATE DEVELOPMENT FOR AFRICA FOUNDATION",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Bachelor",
+          "Master",
+          "Classes Préparatoires (CPGE)"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 419 339",
+          "677 713 101",
+          "677 626 183"
+        ]
+      },
+      {
+        "id": "IPES-CEN-144",
+        "denomination": "SAINT AUSTIN'S MEDICAL BILINGUAL HIGHER INSTITUTE (SAMBHI)",
+        "sigle": "SAMBHI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "682 386 359",
+          "680 168 251"
+        ]
+      },
+      {
+        "id": "IPES-CEN-145",
+        "denomination": "STANDARD BILINGUAL ACADEMY OF HEALTH SCIENCES (SBHS)",
+        "sigle": "SBHS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-146",
+        "denomination": "SUBLIME INTERNATIONAL HIGHER INSTITUTE OF PROFESSIONAL EDUCATION",
+        "sigle": "",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 515 474",
+          "693 041 882"
+        ]
+      },
+      {
+        "id": "IPES-CEN-147",
+        "denomination": "PREPAS INTERNATIONALES (PI)",
+        "sigle": "PI",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "Classes Préparatoires (CPGE)"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 164 686"
+        ]
+      },
+      {
+        "id": "IPES-CEN-148",
+        "denomination": "INTERNATIONAL BUSINESS SCHOOL (YIBS)",
+        "sigle": "YIBS",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-CEN-149",
+        "denomination": "YAOUNDE HIGHER SCHOOL OF ECONOMICS AND MANAGEMENT (YSEM)",
+        "sigle": "YSEM",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 201 868",
+          "699 638 244"
+        ]
+      },
+      {
+        "id": "IPES-CEN-150",
+        "denomination": "YOUNG WOMEN'S CHRISTIAN ASSOCIATION HIGHER INSTITUTE OF LEARNING (YWCAHIL)",
+        "sigle": "YWCAHIL",
+        "ville": "Yaoundé",
+        "region": "Centre",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "671 589 006"
+        ]
+      }
+    ],
+    "Obala": [
+      {
+        "id": "IPES-CEN-003",
+        "denomination": "CENTRE INTERNATIONAL DES ETUDES POLYTECHNIQUES D'OBALA",
+        "sigle": "",
+        "ville": "Obala",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 752 036"
+        ]
+      },
+      {
+        "id": "IPES-CEN-049",
+        "denomination": "INSTITUT SUPÉRIEUR D'AGRICULTURE ET DE GESTION (ISAGO)",
+        "sigle": "ISAGO",
+        "ville": "Obala",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 872 437",
+          "677 548 299",
+          "677 150 711"
+        ]
+      },
+      {
+        "id": "IPES-CEN-084",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES AGRONOMIQUES, DE L'ENVIRONNEMENT ET DE L'ENTREPRENEURIAT RURAL (ISSAEER)",
+        "sigle": "ISSAEER",
+        "ville": "Obala",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 18 43 62",
+          "676 534 124"
+        ]
+      }
+    ],
+    "Monatélé": [
+      {
+        "id": "IPES-CEN-046",
+        "denomination": "INSTITUT MBASSI SUPÉRIEUR (IMS)",
+        "sigle": "IMS",
+        "ville": "Monatélé",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 402 671",
+          "696 261 683",
+          "677 268 203"
+        ]
+      }
+    ],
+    "Soa": [
+      {
+        "id": "IPES-CEN-048",
+        "denomination": "INSTITUT SUPÉRIEUR AZIMUT DE COMMERCE, DE TECHNOLOGIE ET DE SANTÉ (INSA)",
+        "sigle": "INSA",
+        "ville": "Soa",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "696 459 283"
+        ]
+      }
+    ],
+    "Mfou": [
+      {
+        "id": "IPES-CEN-058",
+        "denomination": "INSTITUT SUPÉRIEUR DE FORMATION DES PERSONNELS SPÉCIALISÉS EN SANTÉ (IFOPESS)",
+        "sigle": "IFOPESS",
+        "ville": "Mfou",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "243 013 233"
+        ]
+      },
+      {
+        "id": "IPES-CEN-130",
+        "denomination": "INSTITUT UNIVERSITAIRE LA VISION",
+        "sigle": "",
+        "ville": "Mfou",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 002 902",
+          "699 104 042",
+          "678 774 412"
+        ]
+      }
+    ],
+    "Batchenga": [
+      {
+        "id": "IPES-CEN-077",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE DE BATCHENGA (ISTB)",
+        "sigle": "ISTB",
+        "ville": "Batchenga",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "690 437 578",
+          "650 822 220"
+        ]
+      }
+    ],
+    "Mbalmayo": [
+      {
+        "id": "IPES-CEN-091",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET DES TECHNOLOGIES SAINTE MARIA",
+        "sigle": "",
+        "ville": "Mbalmayo",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "679 206 763",
+          "697 969 750",
+          "675 079 895",
+          "696 209 960"
+        ]
+      }
+    ],
+    "Ombessa": [
+      {
+        "id": "IPES-CEN-097",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNIQUES AGRICOLES D'OMBESSA",
+        "sigle": "",
+        "ville": "Ombessa",
+        "region": "Centre",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "695 582 202",
+          "677 788 308"
+        ]
+      }
+    ],
+    "Boumnyébel": [
+      {
+        "id": "IPES-CEN-108",
+        "denomination": "INSTITUT SUPÉRIEUR NYONG ET SANAGA (ISNS) ASSOCIATION POUR LA CULTURE ET LE DÉVELOPPEMENT ;",
+        "sigle": "",
+        "ville": "Boumnyébel",
+        "region": "Centre",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 806 192",
+          "699 859 149",
+          "22 23 74 75"
+        ]
+      }
+    ],
+    "Eséka": [
+      {
+        "id": "IPES-CEN-118",
+        "denomination": "INSTITUT UNIVERSITAIRE D'ESÉKA (IUE)",
+        "sigle": "IUE",
+        "ville": "Eséka",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      }
+    ],
+    "Nanga-Eboko": [
+      {
+        "id": "IPES-CEN-143",
+        "denomination": "UNIVERSITÉ ADVENTISTE COSENDAI CONFÉRENCE GÉNÉRALE DES EGLISES ADVENTISTES DU 7ÈME JOUR139-",
+        "sigle": "",
+        "ville": "Nanga-Eboko",
+        "region": "Centre",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master",
+          "Capacité"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 559 554",
+          "679 490 929"
+        ]
+      }
+    ]
+  },
+  "Est": {
+    "Bertoua": [
+      {
+        "id": "IPES-EST-001",
+        "denomination": "ECOLE SUPÉRIEURE DES SCIENCES APPLIQUÉES DE BERTOUA (ESSAB)",
+        "sigle": "ESSAB",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 517 734",
+          "699 368 185"
+        ]
+      },
+      {
+        "id": "IPES-EST-002",
+        "denomination": "INSTITUT SUPÉRIEUR D'AGRONOMIE (ISA)",
+        "sigle": "ISA",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "691 474 796",
+          "652 056 795"
+        ]
+      },
+      {
+        "id": "IPES-EST-004",
+        "denomination": "INSTITUT SUPÉRIEUR DE L'INDUSTRIE ET DU MANAGEMENT (ISIM)",
+        "sigle": "ISIM",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 468 729"
+        ]
+      },
+      {
+        "id": "IPES-EST-005",
+        "denomination": "INSTITUT SUPÉRIEUR DES MÉTIERS DE TECHNOLOGIES ET D'INFORMATIQUE D'AFRIQUE CENTRALE (IMETIAC-SUP)",
+        "sigle": "IMETIAC-SUP",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 874 205"
+        ]
+      },
+      {
+        "id": "IPES-EST-006",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNIQUES INDUSTRIELLES ET DU TERTIAIRE (ISTIT)",
+        "sigle": "ISTIT",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 597 607",
+          "679 761 356"
+        ]
+      },
+      {
+        "id": "IPES-EST-007",
+        "denomination": "INSTITUT SUPÉRIEUR PROFESSIONNEL CATHOLIQUE (ISPCB)",
+        "sigle": "ISPCB",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "651 002 989",
+          "699 892 054"
+        ]
+      },
+      {
+        "id": "IPES-EST-008",
+        "denomination": "L'INSTITUT SUPÉRIEUR DES SCIENCES, DE MANAGEMENT, DE TECHNOLOGIE ET D'AGRICULTURE (ISSMATA)",
+        "sigle": "ISSMATA",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "690 986 595",
+          "699 301 171"
+        ]
+      },
+      {
+        "id": "IPES-EST-009",
+        "denomination": "INSTITUT PRIVÉ DES SCIENCES DE LA SANTÉ DE L'EST (IPSSE)",
+        "sigle": "IPSSE",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 963 620"
+        ]
+      },
+      {
+        "id": "IPES-EST-010",
+        "denomination": "INSTITUT UNIVERSITAIRE CATHOLIQUE DE BERTOUA (IUCAB) Conférence des Evêques de la Province Ecclésiastique de Bertoua",
+        "sigle": "",
+        "ville": "Bertoua",
+        "region": "Est",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 24 17 48",
+          "694 237 171",
+          "22 24 25 85"
+        ]
+      }
+    ],
+    "Garoua": [
+      {
+        "id": "IPES-EST-003",
+        "denomination": "INSTITUT SUPÉRIEUR DOUBLA AVALY (ISDA)",
+        "sigle": "ISDA",
+        "ville": "Garoua",
+        "region": "Est",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "675 655 329"
+        ]
+      }
+    ]
+  },
+  "Extrême-Nord": {
+    "Maroua": [
+      {
+        "id": "IPES-EXN-001",
+        "denomination": "IMPACT HIGHER INSTITUTE OF LEADERSHIP AND INTERNATIONAL DEVELOPMENT (IHLEAD)",
+        "sigle": "IHLEAD",
+        "ville": "Maroua",
+        "region": "Extrême-Nord",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 989 827",
+          "655 037 203"
+        ]
+      },
+      {
+        "id": "IPES-EXN-002",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNIQUES APPLIQUÉES ET DE MANAGEMENT",
+        "sigle": "",
+        "ville": "Maroua",
+        "region": "Extrême-Nord",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 479 723",
+          "699 113 253"
+        ]
+      },
+      {
+        "id": "IPES-EXN-004",
+        "denomination": "INSTITUT SUPÉRIEUR « LE DIAMARE »",
+        "sigle": "",
+        "ville": "Maroua",
+        "region": "Extrême-Nord",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "656 530 384",
+          "696 897 912"
+        ]
+      }
+    ],
+    "Yagoua": [
+      {
+        "id": "IPES-EXN-003",
+        "denomination": "L'INSTITUT SUPÉRIEUR WALYA (WALYASUP) FONDATION WALYA",
+        "sigle": "",
+        "ville": "Yagoua",
+        "region": "Extrême-Nord",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 524 991",
+          "696 047 700"
+        ]
+      }
+    ]
+  },
+  "Littoral": {
+    "Douala": [
+      {
+        "id": "IPES-LIT-001",
+        "denomination": "ACCESS HIGHER INSTITUTE OF PROFESSIONAL STUDIES (ACCESS-HIPS)",
+        "sigle": "ACCESS-HIPS",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "699 947 193",
+          "679 441 072"
+        ]
+      },
+      {
+        "id": "IPES-LIT-002",
+        "denomination": "ADVANCED SCIENCES AND TECHNOLOGIES ACADEMY (ASTA)",
+        "sigle": "ASTA",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "654 375 576"
+        ]
+      },
+      {
+        "id": "IPES-LIT-003",
+        "denomination": "ALPHA HIGHER INSTITUTE OF BIOMEDICAL AND TECHNOLOGICAL SCIENCES",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "33 11 52 24"
+        ]
+      },
+      {
+        "id": "IPES-LIT-004",
+        "denomination": "BRITISH HIGHER INSTITUTE OF SCIENCE AND TECHNOLOGY (BHIST)",
+        "sigle": "BHIST",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "694 374 994"
+        ]
+      },
+      {
+        "id": "IPES-LIT-005",
+        "denomination": "CANADIAN HIGHER INSTITUTE OF TECHNOLOGY (CHIT)",
+        "sigle": "CHIT",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 367 143"
+        ]
+      },
+      {
+        "id": "IPES-LIT-006",
+        "denomination": "DOUALA HIGHER INSTITUTE OF TECHNOLOGY (DIT)",
+        "sigle": "DIT",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "691 249 557",
+          "33 47 59 74",
+          "677 977 902",
+          "33 47 59 75"
+        ]
+      },
+      {
+        "id": "IPES-LIT-007",
+        "denomination": "ECOLE SUPÉRIEURE D'INGÉNIEUR D'AFRIQUE CENTRALE (ESIAC)",
+        "sigle": "ESIAC",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Cycle Ingénieur"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 295 327"
+        ]
+      },
+      {
+        "id": "IPES-LIT-008",
+        "denomination": "ECOLE SUPÉRIEURE DE COMMERCE ET DE MANAGEMENT PIGIER CAMEROUN - EFFICA CAMEROUN",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 703 976"
+        ]
+      },
+      {
+        "id": "IPES-LIT-009",
+        "denomination": "ECOLE SUPÉRIEURE DES SCIENCES ET TECHNIQUES (ESSET)",
+        "sigle": "ESSET",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 00 87 90"
+        ]
+      },
+      {
+        "id": "IPES-LIT-010",
+        "denomination": "ECOLE SUPÉRIEURE TECHNIQUE LA SALLE (EST)",
+        "sigle": "EST",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "698 047 167"
+        ]
+      },
+      {
+        "id": "IPES-LIT-011",
+        "denomination": "FUNIC CAMEROON HIGHER INSTITUTE OF ENTREPRENEURSHIP AND TECHNOLOGY (FUNIC CAMEROON)",
+        "sigle": "FUNIC CAMEROON",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "679 735 200",
+          "670 791 007"
+        ]
+      },
+      {
+        "id": "IPES-LIT-012",
+        "denomination": "GUIDING HANDS HIGHER INSTITUTE OF NURSING AND BIOMEDICAL SCIENCES (GHINBS)",
+        "sigle": "GHINBS",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "680 583 477"
+        ]
+      },
+      {
+        "id": "IPES-LIT-013",
+        "denomination": "HANSEATIC INSTITUTE OF TECHNOLOGY AND APPLIED SCIENCES (HITAS)",
+        "sigle": "HITAS",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-LIT-014",
+        "denomination": "HIGHER INSTITUTE FOR NURSES AND TECHNICO-SANITARY PERSONNELS (HINTP)",
+        "sigle": "HINTP",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND",
+          "BTS",
+          "Bachelor",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-LIT-015",
+        "denomination": "HIGHER INSTITUTE OF BUSINESS",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "33 03 14 79",
+          "33 03 14 58"
+        ]
+      },
+      {
+        "id": "IPES-LIT-016",
+        "denomination": "HIBMAT UNIVERSITY INSTITUTE DE BUEA (HUIB) HIGHER INSTITUTE OF BUSINESS MANAGEMENT AND TECHNOLOGY (HIBMAT)",
+        "sigle": "HIBMAT",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 402 368",
+          "237 330 311"
+        ]
+      },
+      {
+        "id": "IPES-LIT-017",
+        "denomination": "HIGHER INSTITUTE OF PROFESSIONAL EXCELLENCE (HIPE)",
+        "sigle": "HIPE",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 778 055",
+          "655 652 373"
+        ]
+      },
+      {
+        "id": "IPES-LIT-018",
+        "denomination": "HIGHER INSTITUTE OF SCIENCES AND TECHNOLOGY (HIST)",
+        "sigle": "HIST",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "699 968 683"
+        ]
+      },
+      {
+        "id": "IPES-LIT-019",
+        "denomination": "ICON HIGHER INSTITUTE OF HEALTH AND MANAGEMENT SCIENCES",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "674 196 799",
+          "678 161 788"
+        ]
+      },
+      {
+        "id": "IPES-LIT-020",
+        "denomination": "INSTITUT DES ETUDES SUPÉRIEURES DE SCIENCE, D'INDUSTRIE ET DES TECHNIQUES DE GESTION (IHES-SITG)",
+        "sigle": "IHES-SITG",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 613 380"
+        ]
+      },
+      {
+        "id": "IPES-LIT-021",
+        "denomination": "INSTITUT PRIVÉ D'ENSEIGNEMENT SUPÉRIEUR CISMED-SANTE",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 459 617",
+          "654 974 682"
+        ]
+      },
+      {
+        "id": "IPES-LIT-022",
+        "denomination": "INSTITUT PANAFRICAIN POUR LE DÉVELOPPEMENT (IPD) ASSOCIATION INTERNATIONALE INSTITUT PANAFRICAIN POUR LE DÉVELOPPEMENT",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "Master"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "222 208 235"
+        ]
+      },
+      {
+        "id": "IPES-LIT-023",
+        "denomination": "INSTITUT SUPÉRIEUR AFRICAIN D'ENSEIGNEMENT MANAGÉRIAL ET TECHNOLOGIQUE (ISA- EMT)",
+        "sigle": "ISA- EMT",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 925 213",
+          "679 111 123"
+        ]
+      },
+      {
+        "id": "IPES-LIT-024",
+        "denomination": "INSTITUT SUPÉRIEUR AFRICAIN DES TECHNOLOGIES DE L'INFORMATION ET DE LA CONNAISSANCE (ISATIC)",
+        "sigle": "ISATIC",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "691 530 591",
+          "699 965 866"
+        ]
+      },
+      {
+        "id": "IPES-LIT-025",
+        "denomination": "INSTITUT SUPÉRIEUR BILINGUE POLYTECHNIQUE (ISBIPO)",
+        "sigle": "ISBIPO",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 776 476"
+        ]
+      },
+      {
+        "id": "IPES-LIT-026",
+        "denomination": "INSTITUT SUPÉRIEUR D'ETUDES COMMERCIALES ET DE MANAGEMENT (ISECMA)",
+        "sigle": "ISECMA",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 637 837",
+          "677 705 624"
+        ]
+      },
+      {
+        "id": "IPES-LIT-027",
+        "denomination": "INSTITUT SUPÉRIEUR D'INFORMATIQUE ET DE LA COMMUNICATION (ISICOM)",
+        "sigle": "ISICOM",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 294 285"
+        ]
+      },
+      {
+        "id": "IPES-LIT-028",
+        "denomination": "INSTITUT SUPÉRIEUR DALE KIETZMAN",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "Bachelor",
+          "Master",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "674 350 493"
+        ]
+      },
+      {
+        "id": "IPES-LIT-029",
+        "denomination": "INSTITUT SUPÉRIEUR DE COMMERCE ET D'ADMINISTRATION DES COLLECTIVITÉS (ISCAC)",
+        "sigle": "ISCAC",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 927 461"
+        ]
+      },
+      {
+        "id": "IPES-LIT-030",
+        "denomination": "INSTITUT SUPÉRIEUR DE COMMERCE ET DE MANAGEMENT (ISCM)",
+        "sigle": "ISCM",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 955 037"
+        ]
+      },
+      {
+        "id": "IPES-LIT-031",
+        "denomination": "INSTITUT SUPÉRIEUR DE COMPTABILITÉ ET MANAGEMENT (ISCM)",
+        "sigle": "ISCM",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 43 67 93",
+          "677 731 012"
+        ]
+      },
+      {
+        "id": "IPES-LIT-032",
+        "denomination": "INSTITUT SUPÉRIEUR DE GESTION (ISG)",
+        "sigle": "ISG",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-LIT-033",
+        "denomination": "INSTITUT SUPÉRIEUR DE GESTION ET D'HÔTELLERIE KELLA GAMO SIDONIE (ISGH-KGS)",
+        "sigle": "ISGH-KGS",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 498 958"
+        ]
+      },
+      {
+        "id": "IPES-LIT-034",
+        "denomination": "INSTITUT SUPÉRIEUR DE GESTION ET DE MANAGEMENT (ISGEM)",
+        "sigle": "ISGEM",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 639 147",
+          "633 007 068"
+        ]
+      },
+      {
+        "id": "IPES-LIT-035",
+        "denomination": "INSTITUT SUPÉRIEUR DE GESTION ET DE TECHNOLOGIE (ISGET)",
+        "sigle": "ISGET",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "695 700 667"
+        ]
+      },
+      {
+        "id": "IPES-LIT-036",
+        "denomination": "INSTITUT SUPÉRIEUR DE GESTION ET DU DESIGN (ISGD)",
+        "sigle": "ISGD",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 131 320",
+          "695 362 028"
+        ]
+      },
+      {
+        "id": "IPES-LIT-037",
+        "denomination": "INSTITUT SUPÉRIEUR DE L'ENTREPRISE ET DU MANAGEMENT (ISEM)",
+        "sigle": "ISEM",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND",
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 968 683",
+          "699 429 143"
+        ]
+      },
+      {
+        "id": "IPES-LIT-039",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT (ISMA)",
+        "sigle": "ISMA",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "Licence",
+          "Master"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 43 12 51",
+          "33 47 33 55"
+        ]
+      },
+      {
+        "id": "IPES-LIT-040",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT ET DE L'ENTREPRENEURIAT",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 918 635",
+          "677 934 287"
+        ]
+      },
+      {
+        "id": "IPES-LIT-041",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT ET DE TECHNOLOGIES AVANCÉES (ISMT)",
+        "sigle": "ISMT",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 16 33 71",
+          "699 973 679"
+        ]
+      },
+      {
+        "id": "IPES-LIT-042",
+        "denomination": "INSTITUT SUPÉRIEUR DE PSYCHOPÉDAGOGIE APPLIQUÉE (ISPPA) ASSOCIATION ORCHIDÉE HOME",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 926 186"
+        ]
+      },
+      {
+        "id": "IPES-LIT-043",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE AVANCÉE ET DU MANAGEMENT DOUALA (ISTAMA)",
+        "sigle": "ISTAMA",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Capacité",
+          "Bachelor",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "33 42 16 98",
+          "33 42 73 30"
+        ]
+      },
+      {
+        "id": "IPES-LIT-045",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE ET DE GESTION D'AFRIQUE CENTRALE (ISTG-AC)",
+        "sigle": "ISTG-AC",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 39 47 08",
+          "33 39 47 09"
+        ]
+      },
+      {
+        "id": "IPES-LIT-046",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE ET DE MANAGEMENT (ISTM)",
+        "sigle": "ISTM",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 06 38 19",
+          "699 848 285"
+        ]
+      },
+      {
+        "id": "IPES-LIT-047",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE APPLIQUÉE (INSTAP)",
+        "sigle": "INSTAP",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "695 070 197"
+        ]
+      },
+      {
+        "id": "IPES-LIT-048",
+        "denomination": "INSTITUT SUPÉRIEUR DE TRANSPORT, DE TOURISME, DES AFFAIRES ET DE MANAGEMENT (ISTTAM)",
+        "sigle": "ISTTAM",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND",
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "674 767 676",
+          "33 42 20 62",
+          "697 252 525",
+          "33 42 65 20"
+        ]
+      },
+      {
+        "id": "IPES-LIT-049",
+        "denomination": "INSTITUT SUPÉRIEUR DES FORMATIONS APPLIQUÉES (ISFA)",
+        "sigle": "ISFA",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 973 795"
+        ]
+      },
+      {
+        "id": "IPES-LIT-050",
+        "denomination": "INSTITUT SUPÉRIEUR DES HAUTES ETUDES COMMERCIALES ET INDUSTRIELLES SIGMEN SOCIÉTÉ CIVILE NANF (SOCINAN) SARL",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 47 26 92",
+          "699 965 703"
+        ]
+      },
+      {
+        "id": "IPES-LIT-051",
+        "denomination": "INSTITUT SUPÉRIEUR DES MÉTIERS (ISMET)",
+        "sigle": "ISMET",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 905 131"
+        ]
+      },
+      {
+        "id": "IPES-LIT-052",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES APPLIQUÉES AU MANAGEMENT (ISSAM-ESSAMA)",
+        "sigle": "ISSAM-ESSAMA",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 763 637"
+        ]
+      },
+      {
+        "id": "IPES-LIT-053",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET DES ENERGIES RENOUVELABLES (ISSER)",
+        "sigle": "ISSER",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "676 817 999"
+        ]
+      },
+      {
+        "id": "IPES-LIT-054",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES, DE TECHNOLOGIE ET DE COMMERCE ASSOCIATION POUR LA PROMOTION DE L'EDUCATION ET LA CULTURE",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-LIT-055",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNIQUES ECONOMIQUES ET COMPTABLES",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 933 061",
+          "699 876 862"
+        ]
+      },
+      {
+        "id": "IPES-LIT-056",
+        "denomination": "INSTITUT SUPÉRIEUR DU DIGITAL, DU MANAGEMENT ET DE L'INFORMATIQUE (ISDMI)",
+        "sigle": "ISDMI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Bachelor",
+          "MBA"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "694 446 060"
+        ]
+      },
+      {
+        "id": "IPES-LIT-057",
+        "denomination": "INSTITUT SUPÉRIEUR DU GÉNIE THERMIQUE ET ÉNERGÉTIQUE",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 767 480"
+        ]
+      },
+      {
+        "id": "IPES-LIT-058",
+        "denomination": "INSTITUT SUPÉRIEUR DU TOURISME, DE L'HÔTELLERIE ET DES ARTS CULINAIRES (ISTHAC)",
+        "sigle": "ISTHAC",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "343 602 492",
+          "656 089 892",
+          "656 554 370"
+        ]
+      },
+      {
+        "id": "IPES-LIT-059",
+        "denomination": "INSTITUT SUPÉRIEUR EVANGÉLIQUE DES TECHNOLOGIES ET DE GESTION (ISETAG)",
+        "sigle": "ISETAG",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND",
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "697 409 017"
+        ]
+      },
+      {
+        "id": "IPES-LIT-060",
+        "denomination": "INSTITUT SUPÉRIEUR LA PERLE (ISLAPE)",
+        "sigle": "ISLAPE",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 737 734"
+        ]
+      },
+      {
+        "id": "IPES-LIT-061",
+        "denomination": "INSTITUT SUPÉRIEUR LUMIÈRE",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 229 269"
+        ]
+      },
+      {
+        "id": "IPES-LIT-062",
+        "denomination": "INSTITUT SUPÉRIEUR MINGOLE (ISM)",
+        "sigle": "ISM",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 40 35 35"
+        ]
+      },
+      {
+        "id": "IPES-LIT-063",
+        "denomination": "INSTITUT SUPÉRIEUR PROFESSEURS RÉUNIS (ISPR)",
+        "sigle": "ISPR",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 40 46 95"
+        ]
+      },
+      {
+        "id": "IPES-LIT-064",
+        "denomination": "INSTITUT SUPÉRIEUR D'INFORMATIQUE ET DE COMMERCE (ISICO)",
+        "sigle": "ISICO",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 40 55 96",
+          "695 541 475"
+        ]
+      },
+      {
+        "id": "IPES-LIT-065",
+        "denomination": "INSTITUT SUPERIEUR DE GESTION ET DE L'INFORMATIQUE (ISGY)",
+        "sigle": "ISGY",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "655 828 796"
+        ]
+      },
+      {
+        "id": "IPES-LIT-066",
+        "denomination": "INSTITUT SUPERIEUR D'INFORMATIQUE ET DE GESTION (ISIG)",
+        "sigle": "ISIG",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "695 831 523"
+        ]
+      },
+      {
+        "id": "IPES-LIT-068",
+        "denomination": "INSTITUT SUPERIEUR DU COMMERCE ET DE L'INDUSTRIE (ISCI)",
+        "sigle": "ISCI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "674 537 871",
+          "690 179 455"
+        ]
+      },
+      {
+        "id": "IPES-LIT-069",
+        "denomination": "INSTITUT SUPERIEUR KEYCE INFORMATIQUE ET INTELLIGENCE ARTIFICIELLE (ISKIAA)",
+        "sigle": "ISKIAA",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 551 782"
+        ]
+      },
+      {
+        "id": "IPES-LIT-070",
+        "denomination": "INSTITUT UNIVERSITAIRE D'AFRIQUE (IUA) / INSTITUT SUPERIEUR DES LANGUES, DE TRADUCTION, D'INTERPRETATION ET DE COMMUNICATION (ISLTIC)",
+        "sigle": "ISLTIC",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "654 562 626",
+          "656 868 670",
+          "650 771 433"
+        ]
+      },
+      {
+        "id": "IPES-LIT-071",
+        "denomination": "INSTITUT SUPERIEUR DES METIERS DE LA SANTÉ DEO GRACIAS (ISMSD)",
+        "sigle": "ISMSD",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "650 509 090",
+          "694 050 511"
+        ]
+      },
+      {
+        "id": "IPES-LIT-072",
+        "denomination": "INSTITUT SUPÉRIEUR D'OPTIQUE ET SCIENCES APPLIQUÉES (ISOSA)",
+        "sigle": "ISOSA",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 776 125"
+        ]
+      },
+      {
+        "id": "IPES-LIT-073",
+        "denomination": "INSTITUT SUPERIEUR DES SCIENCES DE L'INDUSTRIE (ISSI)",
+        "sigle": "ISSI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 776 125"
+        ]
+      },
+      {
+        "id": "IPES-LIT-074",
+        "denomination": "INSTITUT SUPERIEUR DES SCIENCES MEDICALES JEUGUEVOU (ISSMEJ)",
+        "sigle": "ISSMEJ",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "696 867 968"
+        ]
+      },
+      {
+        "id": "IPES-LIT-075",
+        "denomination": "INSTITUT SUPERIEUR DES SCIENCES ET TECHNIQUES AGRICOLES (ISSTAD)",
+        "sigle": "ISSTAD",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "694 811 750"
+        ]
+      },
+      {
+        "id": "IPES-LIT-076",
+        "denomination": "INSTITUT SUPERIEUR TECHNOLOGIQUE ET CULTUREL ROI BELL (ISTC-RB)",
+        "sigle": "ISTC-RB",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 994 964"
+        ]
+      },
+      {
+        "id": "IPES-LIT-077",
+        "denomination": "INSTITUT SUPERIEUR DE TECHNOLOGIE DU CINQUANTENAIRE (ISTEC)",
+        "sigle": "ISTEC",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 600 002",
+          "694 483 134"
+        ]
+      },
+      {
+        "id": "IPES-LIT-078",
+        "denomination": "INSTITUT SUPÉRIEUR SA'A DJAMEN (ISSD)",
+        "sigle": "ISSD",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 682 660"
+        ]
+      },
+      {
+        "id": "IPES-LIT-079",
+        "denomination": "INSTITUT UNIVERSITAIRE CATHOLIQUE SAINT JÉRÔME DE DOUALA ARCHIDIOCÈSE DE DOUALA",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "Capacité",
+          "MBA",
+          "Licence",
+          "Master",
+          "Cycle Ingénieur"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 42 37 14",
+          "695 539 629",
+          "33 43 18 37"
+        ]
+      },
+      {
+        "id": "IPES-LIT-080",
+        "denomination": "JACKY FELLY NAFACK HIGHTECH UNIVERSITY INSTITUTE (JFN-HUI)",
+        "sigle": "JFN-HUI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "DEUG",
+          "DUT",
+          "Licence",
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "Bachelor"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-LIT-081",
+        "denomination": "INSTITUT UNIVERSITAIRE DE LA CÔTE (IUC)",
+        "sigle": "IUC",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "Cycle Ingénieur",
+          "Classes Préparatoires (CPGE)",
+          "Licence"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-LIT-082",
+        "denomination": "INSTITUT UNIVERSITAIRE DES GRANDES ECOLES DES TROPIQUES (IUGET)",
+        "sigle": "IUGET",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Capacité",
+          "Bachelor",
+          "MBA",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-LIT-083",
+        "denomination": "INSTITUT UNIVERSITAIRE DU GOLFE DE GUINÉE (IUG)",
+        "sigle": "IUG",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Bachelor",
+          "Licence",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "33 37 50 59",
+          "33 42 89 02"
+        ]
+      },
+      {
+        "id": "IPES-LIT-084",
+        "denomination": "INSTITUT UNIVERSITAIRE DU GOLFE DE GUINÉE (IUG)",
+        "sigle": "IUG",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 503 255",
+          "33 40 68 03"
+        ]
+      },
+      {
+        "id": "IPES-LIT-086",
+        "denomination": "MAARON HIGHER INSTITUTE (MHI)",
+        "sigle": "MHI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "696 290 060"
+        ]
+      },
+      {
+        "id": "IPES-LIT-087",
+        "denomination": "OPEN KNOWLEDGE HIGHER INSTITUTE (OKHI)",
+        "sigle": "OKHI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "695 139 294",
+          "697 510 768"
+        ]
+      },
+      {
+        "id": "IPES-LIT-088",
+        "denomination": "PANAFRICAN INSTITUTE OF STRATEGY AND TECHNOLOGY (PIST)",
+        "sigle": "PIST",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 903 342",
+          "677 114 756"
+        ]
+      },
+      {
+        "id": "IPES-LIT-089",
+        "denomination": "PREPA SAINT JEAN",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Cycle Ingénieur"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "222 317 763"
+        ]
+      },
+      {
+        "id": "IPES-LIT-090",
+        "denomination": "PROFESSIONAL HIGHER INSTITUTE OF BUSINESS MANAGEMENT AND TECHNOLOGY (PHIBMAT)",
+        "sigle": "PHIBMAT",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "674 101 690"
+        ]
+      },
+      {
+        "id": "IPES-LIT-091",
+        "denomination": "RENAISSANCE HIGHER INSTITUTE (RHI)",
+        "sigle": "RHI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 550 570",
+          "672 914 291"
+        ]
+      },
+      {
+        "id": "IPES-LIT-092",
+        "denomination": "SABENA FLIGHT ACADEMY AFRICA",
+        "sigle": "",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 972 527",
+          "696 470 220"
+        ]
+      },
+      {
+        "id": "IPES-LIT-093",
+        "denomination": "SKY HIGH HIGHER INSTITUTE OF ENGINEERING AND BUSINESS (SHHIEB)",
+        "sigle": "SHHIEB",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 266 228"
+        ]
+      },
+      {
+        "id": "IPES-LIT-094",
+        "denomination": "STALWART HIGHER INSTITUTE (SHI)",
+        "sigle": "SHI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "659 294 020"
+        ]
+      },
+      {
+        "id": "IPES-LIT-095",
+        "denomination": "ST BERNARD HIGHER INSTITUTE (SBHI)",
+        "sigle": "SBHI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-LIT-096",
+        "denomination": "(SAINT LOUIS UNIVERSITY INSTITUTE (SLUI) / ST LOUIS HIGHER INSTITUTE OF MEDICAL STUDIES (SLHIMS)",
+        "sigle": "SLHIMS",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 764 674"
+        ]
+      },
+      {
+        "id": "IPES-LIT-097",
+        "denomination": "(SAINT LOUIS UNIVERSITY INSTITUTE (SLUI) / ST LOUIS HIGHER INSTITUTE OF ENGINEERING AND TECHNOLOGY (SLHIET)",
+        "sigle": "SLHIET",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 764 674"
+        ]
+      },
+      {
+        "id": "IPES-LIT-098",
+        "denomination": "THE VAAL INSTITUTE OF TECHNOLOGY (VIT)",
+        "sigle": "VIT",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 907 400"
+        ]
+      },
+      {
+        "id": "IPES-LIT-099",
+        "denomination": "UNIQUE BILINGUAL HIGHER INSTITUTE (UBHI)",
+        "sigle": "UBHI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "678 460 802"
+        ]
+      },
+      {
+        "id": "IPES-LIT-100",
+        "denomination": "VISHI HIGHER INSTITUTE (VHI)",
+        "sigle": "VHI",
+        "ville": "Douala",
+        "region": "Littoral",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 782 133",
+          "676 756 221"
+        ]
+      }
+    ],
+    "Nkongsamba": [
+      {
+        "id": "IPES-LIT-038",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT DE MANENGOUBA (ISMAM)",
+        "sigle": "ISMAM",
+        "ville": "Nkongsamba",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Capacité",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "696 200 986"
+        ]
+      }
+    ],
+    "Édéa": [
+      {
+        "id": "IPES-LIT-044",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE ET DE GESTION",
+        "sigle": "",
+        "ville": "Édéa",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 997 326"
+        ]
+      },
+      {
+        "id": "IPES-LIT-067",
+        "denomination": "INSTITUT SUPERIEUR CATHOLIQUE SAINT TARCISIUS",
+        "sigle": "",
+        "ville": "Édéa",
+        "region": "Littoral",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "659 441 874",
+          "691 770 877"
+        ]
+      }
+    ],
+    "Pouma": [
+      {
+        "id": "IPES-LIT-085",
+        "denomination": "INSTITUT UNIVERSITAIRE LOUIS YINDA (IULY)",
+        "sigle": "IULY",
+        "ville": "Pouma",
+        "region": "Littoral",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 801 993"
+        ]
+      }
+    ]
+  },
+  "Nord-Ouest": {
+    "Bamenda": [
+      {
+        "id": "IPES-NOU-001",
+        "denomination": "BAMENDA UNIVERSITY INSTITUTE OF SCIENCE AND TECHNOLOGY (BUIST) INDUSTRIAL AND EDUCATIONAL DEVELOPEMENT COMPANY LIMITED (INDECO",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND",
+          "Bachelor"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "33 36 17 74",
+          "677 261 789",
+          "22 31 13 96"
+        ]
+      },
+      {
+        "id": "IPES-NOU-002",
+        "denomination": "BAPTIST INSTITUTE OF HIGHER LEARNING (BIHL) CAMEROON BAPTIST CONVENTION (CBC)",
+        "sigle": "CBC",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "676 405 806",
+          "677 500 487"
+        ]
+      },
+      {
+        "id": "IPES-NOU-003",
+        "denomination": "CAPITOL HIGHER INSTITUTE OF HEALTH SCIENCES AND BEAUTY",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 659 952"
+        ]
+      },
+      {
+        "id": "IPES-NOU-005",
+        "denomination": "COVENANT INSTITUTE OF BUSINESS, SCIENCE AND TECHNOLOGY (CIBUST)",
+        "sigle": "CIBUST",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 932 327"
+        ]
+      },
+      {
+        "id": "IPES-NOU-006",
+        "denomination": "ATHOLIC UNIVERSITY INSTITUTE OF BAMENDA",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "Autre Formation Autorisée",
+          "Bachelor",
+          "Master",
+          "Doctorat / PhD",
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 678 426",
+          "691 627 387"
+        ]
+      },
+      {
+        "id": "IPES-NOU-007",
+        "denomination": "CENTRAL UNIVERSITY INSTITUTE (CUI)",
+        "sigle": "CUI",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 006 707"
+        ]
+      },
+      {
+        "id": "IPES-NOU-008",
+        "denomination": "CHRISTIAN UNIVERSITY INSTITUTE PRESBYTERIAN CHURCH IN CAMEROUN",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 405 642",
+          "677 500 434"
+        ]
+      },
+      {
+        "id": "IPES-NOU-010",
+        "denomination": "FLORENCE NIGTINGALE HIGHER INSTITUTE OF HEALTH AND BIOMEDICAL SCIENCES FLORENCE NIGTINGALE INSTITUTE OF HEALTH AND BIOMEDICAL SCIENCES (COMMON",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 674 232"
+        ]
+      },
+      {
+        "id": "IPES-NOU-011",
+        "denomination": "FONAB POLYTECHNIC",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle",
+          "Bachelor",
+          "Classes Préparatoires (CPGE)",
+          "Certificat / Diplôme d'Établissement"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "33 36 27 50",
+          "677 760 531",
+          "33 36 36 96"
+        ]
+      },
+      {
+        "id": "IPES-NOU-012",
+        "denomination": "SCIENCES (dénomination tronquée dans le répertoire MINESUP 2022, p. 212)",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 873 005",
+          "233 361 099"
+        ]
+      },
+      {
+        "id": "IPES-NOU-013",
+        "denomination": "HAVARD HIGHER INSTITUTE OF SCIENCE AND TECHNOLOGY",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 776 962",
+          "683 447 595"
+        ]
+      },
+      {
+        "id": "IPES-NOU-014",
+        "denomination": "HIGHER INSTITUTE FOR BUSINESS AND MANAGEMENT SCIENCES",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 589 061"
+        ]
+      },
+      {
+        "id": "IPES-NOU-015",
+        "denomination": "HIGHER INSTITUTE FOR PROFESSIONAL DEVELOPMENT AND TRAINING (HIPDET)",
+        "sigle": "HIPDET",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 063 967"
+        ]
+      },
+      {
+        "id": "IPES-NOU-016",
+        "denomination": "HIGHER INSTITUTE OF PROFESSIONAL AND MANAGEMENT STUDIES (HIPMS)",
+        "sigle": "HIPMS",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 680 266",
+          "697 502 369"
+        ]
+      },
+      {
+        "id": "IPES-NOU-017",
+        "denomination": "HIGHER INSTITUTE OF PETROLEUM AND LOGISTICS (HIPAL)",
+        "sigle": "HIPAL",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "670 191 902",
+          "672 140 376"
+        ]
+      },
+      {
+        "id": "IPES-NOU-019",
+        "denomination": "HIGHER INSTITUTE OF SCIENCE AND TECHNOLOGY (HIST)",
+        "sigle": "HIST",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 772 827"
+        ]
+      },
+      {
+        "id": "IPES-NOU-020",
+        "denomination": "HIGHER INSTITUTE OF TECHNOLOGY AND MANAGEMENT (HITAM)",
+        "sigle": "HITAM",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "691 030 278",
+          "661 476 834"
+        ]
+      },
+      {
+        "id": "IPES-NOU-022",
+        "denomination": "INTERNATIONAL UNIVERSITY OF BAMENDA",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 880 496",
+          "677 234 331"
+        ]
+      },
+      {
+        "id": "IPES-NOU-023",
+        "denomination": "JOMATT POLYTECHNIC INSTITUTE OF EDUCATION",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 631 114"
+        ]
+      },
+      {
+        "id": "IPES-NOU-024",
+        "denomination": "LAUREATE HIGHER INSTITUTE OF BUSINESS AND ADMINISTRATION (LAHIBA)",
+        "sigle": "LAHIBA",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "33 07 21 84"
+        ]
+      },
+      {
+        "id": "IPES-NOU-025",
+        "denomination": "NATIONAL POLYTECHNIC UNIVERSITY INSTITUTE (NPUI)",
+        "sigle": "NPUI",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "33 36 20 33",
+          "677 944 818"
+        ]
+      },
+      {
+        "id": "IPES-NOU-027",
+        "denomination": "PAULS'S COMPUTER HIGHER INSTITUTE OF TECHNOLOGY (PC-HITECH)",
+        "sigle": "PC-HITECH",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 264 780"
+        ]
+      },
+      {
+        "id": "IPES-NOU-028",
+        "denomination": "PYRAMID HIGHER INSTITUTE OF PROFESSIONAL STUDIES",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "697 131 437"
+        ]
+      },
+      {
+        "id": "IPES-NOU-029",
+        "denomination": "ST JUDE'S HIGHER INSTITUTE OF NURSING AND BIOMEDICAL STUDIES APPAWNAW OYEBOG",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 948 714",
+          "674 795 275"
+        ]
+      },
+      {
+        "id": "IPES-NOU-030",
+        "denomination": "SAINT LAURENCE HIGHER INSTITUTE (SLHI)",
+        "sigle": "SLHI",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 070 909"
+        ]
+      },
+      {
+        "id": "IPES-NOU-031",
+        "denomination": "(SAINT LOUIS UNIVERSITY INSTITUTE (SLUI) / SAINT LOUIS HIGHER INSTITUTE OF HEALTH AND BIOMEDICAL SCIENCES",
+        "sigle": "",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 764 674",
+          "677 814 827"
+        ]
+      },
+      {
+        "id": "IPES-NOU-032",
+        "denomination": "SAINT MICHAEL HIGHER INSTITUTE OF PROFESSIONAL STUDIES (SHIPS)",
+        "sigle": "SHIPS",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 063 967"
+        ]
+      },
+      {
+        "id": "IPES-NOU-033",
+        "denomination": "TANIFORM HIGHER INSTITUTE OF LEARNING(THIL)",
+        "sigle": "THIL",
+        "ville": "Bamenda",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 180 464"
+        ]
+      }
+    ],
+    "Kumbo": [
+      {
+        "id": "IPES-NOU-004",
+        "denomination": "CATHOLIC SCHOOL OF HEALTH SCIENCES SHISONG TERTIARY SISTERS OF ST. FRANCIS REPRÉSENTÉE PAR SISTER ILYN WIYSANYUY",
+        "sigle": "",
+        "ville": "Kumbo",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "676 406 976"
+        ]
+      },
+      {
+        "id": "IPES-NOU-009",
+        "denomination": "CONTINENTAL UNIVERSITY INSTITUTE OF SCIENCE AND TECHNOLOGY CUIST",
+        "sigle": "",
+        "ville": "Kumbo",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 263 620"
+        ]
+      },
+      {
+        "id": "IPES-NOU-018",
+        "denomination": "HIGHER INSTITUTE OF PROFESSIONALISM AND TECHNOLOGY (HIPT)",
+        "sigle": "HIPT",
+        "ville": "Kumbo",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 283 496",
+          "691 933 667"
+        ]
+      },
+      {
+        "id": "IPES-NOU-021",
+        "denomination": "IMPACT POLYTECHNIC",
+        "sigle": "",
+        "ville": "Kumbo",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "651 437 185",
+          "675 517 969",
+          "671 948 400"
+        ]
+      }
+    ],
+    "Njinikom": [
+      {
+        "id": "IPES-NOU-026",
+        "denomination": "PAUL NKWI HIGHER INSTITUTE OF MANAGEMENT, SCIENCE, ARTS AND TECHNOLOGY (PN-",
+        "sigle": "",
+        "ville": "Njinikom",
+        "region": "Nord-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 378 494",
+          "695 711 160"
+        ]
+      }
+    ]
+  },
+  "Nord": {
+    "Garoua": [
+      {
+        "id": "IPES-NRD-001",
+        "denomination": "INSTITUT SUPÉRIEUR PROFESSIONNEL DE SCIENCES ET TECHNOLOGIES (ISPST)",
+        "sigle": "ISPST",
+        "ville": "Garoua",
+        "region": "Nord",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 588 699"
+        ]
+      },
+      {
+        "id": "IPES-NRD-002",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET TECHNIQUES DE LA SANTÉ ET DE MANAGEMENT (ISSTSM)",
+        "sigle": "ISSTSM",
+        "ville": "Garoua",
+        "region": "Nord",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 947 246"
+        ]
+      },
+      {
+        "id": "IPES-NRD-003",
+        "denomination": "INSTITUT SUPÉRIEUR FONDATION MAMADOU BAKO",
+        "sigle": "",
+        "ville": "Garoua",
+        "region": "Nord",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-NRD-004",
+        "denomination": "INSTITUT SUPÉRIEUR INDUSTRIEL ET COMMERCIAL DE GAROUA (ISIC)",
+        "sigle": "ISIC",
+        "ville": "Garoua",
+        "region": "Nord",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 807 878"
+        ]
+      },
+      {
+        "id": "IPES-NRD-005",
+        "denomination": "INSTITUT SUPÉRIEUR SEPTENTRION INFORMATIQUE (ISSI) SEPTENTRION INFORMATIQUE S.A REPRÉSENTÉE PAR :",
+        "sigle": "",
+        "ville": "Garoua",
+        "region": "Nord",
+        "diplomes": [
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 27 13 33",
+          "699 904 418"
+        ]
+      },
+      {
+        "id": "IPES-NRD-006",
+        "denomination": "INSTITUT SUPÉRIEUR YÉRIMA DEWA (ISYD)",
+        "sigle": "ISYD",
+        "ville": "Garoua",
+        "region": "Nord",
+        "diplomes": [
+          "HND",
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "697 968 300"
+        ]
+      }
+    ]
+  },
+  "Ouest": {
+    "Bafoussam": [
+      {
+        "id": "IPES-OUE-001",
+        "denomination": "BILINGUAL INSTITUTE OF APPLIED SCIENCES AND TECHNOLOGY (BIAST)",
+        "sigle": "BIAST",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-OUE-002",
+        "denomination": "COMFORT HIHGER INSTITUTE OF HEALTH, MANAGEMENT AND EDUCATION (CHIHME)",
+        "sigle": "CHIHME",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-OUE-003",
+        "denomination": "ECOLE SUPÉRIEURE LA CANADIENNE (ESC)",
+        "sigle": "ESC",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-OUE-004",
+        "denomination": "GROUPE TANKOU ENSEIGNEMENT SUPÉRIEUR(GTES)",
+        "sigle": "GTES",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 44 13 26",
+          "699 559 141"
+        ]
+      },
+      {
+        "id": "IPES-OUE-005",
+        "denomination": "HEMS HIGHER INSTITUTE OF PROFESSIONNALISM AND TECHNOLOGY",
+        "sigle": "",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-OUE-006",
+        "denomination": "INTERNATIONAL POLYTECHNIC OF SCIENCE AND TECHNOLOGY (IPOSTEC)",
+        "sigle": "IPOSTEC",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-OUE-007",
+        "denomination": "INSTITUT CATHOLIQUE DE BAFOUSSAM (ICAB) DIOCÈSE DE BAFOUSSAM",
+        "sigle": "",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 003 139"
+        ]
+      },
+      {
+        "id": "IPES-OUE-009",
+        "denomination": "INSTITUT KAMGA ENSEIGNEMENT SUPÉRIEUR (IKES)",
+        "sigle": "IKES",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 125 303"
+        ]
+      },
+      {
+        "id": "IPES-OUE-011",
+        "denomination": "INSTITUTE OF MANAGEMENT AND ENTREPRENEURSHIP (IME)",
+        "sigle": "IME",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 918 635"
+        ]
+      },
+      {
+        "id": "IPES-OUE-013",
+        "denomination": "INSTITUT DE TECHNOLOGIE DE L'INDUSTRIE, DU MANAGEMENT ET DE L'ENTREPRENEURIAT(INTIME)",
+        "sigle": "INTIME",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 44 25 08",
+          "699 701 909"
+        ]
+      },
+      {
+        "id": "IPES-OUE-016",
+        "denomination": "INSTITUT SUPÉRIEUR DE BAFOUSSAM",
+        "sigle": "",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "694 953 776"
+        ]
+      },
+      {
+        "id": "IPES-OUE-019",
+        "denomination": "INSTITUT SUPÉRIEUR DE GESTION ET D'ÉCONOMIE APPLIQUÉE DE BAFOUSSAM (SUP GECO)",
+        "sigle": "SUP GECO",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "675 079 895",
+          "696 661 828"
+        ]
+      },
+      {
+        "id": "IPES-OUE-023",
+        "denomination": "INSTITUT SUPÉRIEUR DES ARTS ET DES MÉTIERS DE BAFOUSSAM (ISAMET)",
+        "sigle": "ISAMET",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 704 949"
+        ]
+      },
+      {
+        "id": "IPES-OUE-028",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES, DE TECHNOLOGIE, DE COMMERCE ET D'AGRICULTURE (ISSTECOA)",
+        "sigle": "ISSTECOA",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 575 655",
+          "699 301 171"
+        ]
+      },
+      {
+        "id": "IPES-OUE-032",
+        "denomination": "INSTITUT SUPÉRIEUR MONY KENG (IMK)",
+        "sigle": "IMK",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "233 441 561",
+          "233 442 084"
+        ]
+      },
+      {
+        "id": "IPES-OUE-034",
+        "denomination": "INSTITUT SUPÉRIEUR SAPIENTIAE DE BAFOUSSAM (ISSAB)",
+        "sigle": "ISSAB",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 954 432",
+          "696 791 976"
+        ]
+      },
+      {
+        "id": "IPES-OUE-036",
+        "denomination": "INSTITUT UNIVERSITAIRE DE LA POINTE (IUP)",
+        "sigle": "IUP",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "675 525 100",
+          "699 145 619"
+        ]
+      },
+      {
+        "id": "IPES-OUE-037",
+        "denomination": "INSTITUT SUPERIEUR POLYTECHNIQUE DE BANSOA (ISPB)",
+        "sigle": "ISPB",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-OUE-038",
+        "denomination": "INSTITUT UNIVERSITAIRE DE L'HORIZON (IUH)",
+        "sigle": "IUH",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-OUE-040",
+        "denomination": "ROTAS INSTITUT SUPÉRIEUR DE MANAGEMENT ET DE GESTION (ROTAS-ISMG)",
+        "sigle": "ROTAS-ISMG",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 936 355"
+        ]
+      },
+      {
+        "id": "IPES-OUE-041",
+        "denomination": "UNIVERSITÉ DES MONTAGNES (UDM)",
+        "sigle": "UDM",
+        "ville": "Bafoussam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "Master Professionnel",
+          "Licence Professionnelle",
+          "Master",
+          "Doctorat / PhD"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      }
+    ],
+    "Dschang": [
+      {
+        "id": "IPES-OUE-008",
+        "denomination": "INSTITUT D'ENSEIGNEMENT SUPÉRIEUR FOYAGUEM (IESF)",
+        "sigle": "IESF",
+        "ville": "Dschang",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 622 308",
+          "675 275 815"
+        ]
+      },
+      {
+        "id": "IPES-OUE-012",
+        "denomination": "INSTITUT PRIVÉ DE TECHNOLOGIE LA FALAISE (IPTF)",
+        "sigle": "IPTF",
+        "ville": "Dschang",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 763 079"
+        ]
+      },
+      {
+        "id": "IPES-OUE-021",
+        "denomination": "INSTITUT SUPÉRIEUR DE LA MENOUA (ISME)",
+        "sigle": "ISME",
+        "ville": "Dschang",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-OUE-027",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET TECHNOLOGIES NANFAH (ISSTN)",
+        "sigle": "ISSTN",
+        "ville": "Dschang",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 44 15 61",
+          "699 965 703"
+        ]
+      }
+    ],
+    "Mbouda": [
+      {
+        "id": "IPES-OUE-010",
+        "denomination": "INSTITUT SUPÉRIEUR ACREST POLYTECHNIQUE LÉONARDI DA VINCI (ISAP)",
+        "sigle": "ISAP",
+        "ville": "Mbouda",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 931 560"
+        ]
+      }
+    ],
+    "Bangangté": [
+      {
+        "id": "IPES-OUE-014",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES ET DE TECHNOLOGIE DE BANGANGTÉ (ISST)",
+        "sigle": "ISST",
+        "ville": "Bangangté",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 02 51 41",
+          "691 144 898"
+        ]
+      },
+      {
+        "id": "IPES-OUE-018",
+        "denomination": "INSTITUT SUPÉRIEUR BOUTANGA DE BANGANTÉ (ISBB)",
+        "sigle": "ISBB",
+        "ville": "Bangangté",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 974 093",
+          "675 241 008"
+        ]
+      },
+      {
+        "id": "IPES-OUE-022",
+        "denomination": "INSTITUT SUPÉRIEUR DE TECHNOLOGIE ET D'ETUDES COMMERCIALES (ISTEC)",
+        "sigle": "ISTEC",
+        "ville": "Bangangté",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 981 841",
+          "677 692 491"
+        ]
+      },
+      {
+        "id": "IPES-OUE-025",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES DE LA SANTÉ DE BANGANGTÉ (ISSS)",
+        "sigle": "ISSS",
+        "ville": "Bangangté",
+        "region": "Ouest",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master",
+          "Doctorat / PhD"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "33 02 51 41",
+          "22 23 98 02",
+          "677 745 411"
+        ]
+      },
+      {
+        "id": "IPES-OUE-029",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNIQUES INDUSTRIELLES ET COMMERCIALES",
+        "sigle": "",
+        "ville": "Bangangté",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "693 025 766"
+        ]
+      }
+    ],
+    "Bafang": [
+      {
+        "id": "IPES-OUE-015",
+        "denomination": "INSTITUT SUPÉRIEUR DE BAFANG (ISB) DIOCÈSE DE BAFANG",
+        "sigle": "",
+        "ville": "Bafang",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 659 685",
+          "677 773 167"
+        ]
+      },
+      {
+        "id": "IPES-OUE-017",
+        "denomination": "INSTITUT SUPÉRIEUR DE BANKA-BAFANG (ISB)",
+        "sigle": "ISB",
+        "ville": "Bafang",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "233 430 452",
+          "233 375 059"
+        ]
+      },
+      {
+        "id": "IPES-OUE-039",
+        "denomination": "INSTITUT UNIVERSITAIRE ROYAL BABOUTCHA-NINTCHEU (ISRB)",
+        "sigle": "ISRB",
+        "ville": "Bafang",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Capacité"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "696 202 997"
+        ]
+      }
+    ],
+    "Foumban": [
+      {
+        "id": "IPES-OUE-020",
+        "denomination": "INSTITUT SUPÉRIEUR DE MANAGEMENT ET DES TECHNOLOGIES APPLIQUÉES (ISMTA)",
+        "sigle": "ISMTA",
+        "ville": "Foumban",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 875 882"
+        ]
+      },
+      {
+        "id": "IPES-OUE-031",
+        "denomination": "INSTITUT SUPÉRIEUR ISLAMIQUE DE FOUMBAN (ISIF)",
+        "sigle": "ISIF",
+        "ville": "Foumban",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      }
+    ],
+    "Babadjou": [
+      {
+        "id": "IPES-OUE-024",
+        "denomination": "INSTITUT SUPÉRIEUR BILINGUE MÉDICAL PRESTIGE DE BABADJOU (ISBMPB)",
+        "sigle": "ISBMPB",
+        "ville": "Babadjou",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 560 723"
+        ]
+      }
+    ],
+    "Foumbot": [
+      {
+        "id": "IPES-OUE-026",
+        "denomination": "INSTITUT SUPÉRIEUR DES SCIENCES DE LA SANTÉ (ISSAFO)",
+        "sigle": "ISSAFO",
+        "ville": "Foumbot",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "694 890 074",
+          "678 279 128"
+        ]
+      }
+    ],
+    "Bayangam": [
+      {
+        "id": "IPES-OUE-030",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNOLOGIES, D'AGRICULTURE ET DE COMMERCE (ISTACO)",
+        "sigle": "ISTACO",
+        "ville": "Bayangam",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 933 061"
+        ]
+      }
+    ],
+    "Bansoa": [
+      {
+        "id": "IPES-OUE-033",
+        "denomination": "INSTITUT SUPÉRIEUR POLYTECHNIQUE DE BANSOA (ISPB)",
+        "sigle": "ISPB",
+        "ville": "Bansoa",
+        "region": "Ouest",
+        "diplomes": [
+          "BTS",
+          "HND",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 564 098"
+        ]
+      }
+    ],
+    "Bandjoun": [
+      {
+        "id": "IPES-OUE-035",
+        "denomination": "INSTITUT UNIVERSITAIRE EVANGÉLIQUE DU CAMEROUN EGLISE EVANGÉLIQUE DU CAMEROUN",
+        "sigle": "",
+        "ville": "Bandjoun",
+        "region": "Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle",
+          "BTS",
+          "Master Professionnel",
+          "Doctorat / PhD"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "33 06 64 79",
+          "33 44 66 68"
+        ]
+      }
+    ]
+  },
+  "Sud": {
+    "Kribi": [
+      {
+        "id": "IPES-SUD-001",
+        "denomination": "ATLANTIC INSTITUTE OF TECHNOLOGY (AIT) SHE ETOUNDI JOSEPH GUY BENJAMIN",
+        "sigle": "",
+        "ville": "Kribi",
+        "region": "Sud",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "677 366 816",
+          "696 608 184"
+        ]
+      },
+      {
+        "id": "IPES-SUD-007",
+        "denomination": "INSTITUT SUPÉRIEUR DE L'ENTREPRISE, DU MANAGEMENT, DE L'INDUSTRIE ET DES TECHNOLOGIES (ISEMIT)",
+        "sigle": "ISEMIT",
+        "ville": "Kribi",
+        "region": "Sud",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "699 968 683"
+        ]
+      },
+      {
+        "id": "IPES-SUD-013",
+        "denomination": "INSTITUT SUPÉRIEUR DE L'INDUSTRIE PORTUAIRE ET DU MANAGEMENT APPLIQUÉ (ISIMA)",
+        "sigle": "ISIMA",
+        "ville": "Kribi",
+        "region": "Sud",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "651 316 168",
+          "694 267 020"
+        ]
+      },
+      {
+        "id": "IPES-SUD-014",
+        "denomination": "INSTITUT SUPÉRIEUR AFRICAIN DE L'INNOVATION ET DU MANAGEMENT DES AFFAIRES (ISAIMA)",
+        "sigle": "ISAIMA",
+        "ville": "Kribi",
+        "region": "Sud",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      }
+    ],
+    "Ebolowa": [
+      {
+        "id": "IPES-SUD-002",
+        "denomination": "INSTITUT CATHOLIQUE BONNEAU D'EBOLOWA (ICABE)",
+        "sigle": "ICABE",
+        "ville": "Ebolowa",
+        "region": "Sud",
+        "diplomes": [
+          "HND",
+          "BTS",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "674 898 833"
+        ]
+      },
+      {
+        "id": "IPES-SUD-005",
+        "denomination": "INSTITUT DES SCIENCES ET TECHNOLOGIES DE L'OCÉAN (ISSTO)",
+        "sigle": "ISSTO",
+        "ville": "Ebolowa",
+        "region": "Sud",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SUD-008",
+        "denomination": "INSTITUT SUPÉRIEUR GOBIN PELBOIS DE L'OCÉAN (ISGPO)",
+        "sigle": "ISGPO",
+        "ville": "Ebolowa",
+        "region": "Sud",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SUD-010",
+        "denomination": "INSTITUT SUPÉRIEUR PROTESTANT DES SCIENCES ET DE TECHNOLOGIE D'ELAT EGLISE PRESBYTÉRIENNE CAMEROUNAISE",
+        "sigle": "",
+        "ville": "Ebolowa",
+        "region": "Sud",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 365 242",
+          "677 835 809"
+        ]
+      },
+      {
+        "id": "IPES-SUD-011",
+        "denomination": "INSTITUT UNIVERSITAIRE PRIVÉ LAÏC DE L'EQUATEUR",
+        "sigle": "",
+        "ville": "Ebolowa",
+        "region": "Sud",
+        "diplomes": [
+          "BTS",
+          "Licence",
+          "Master",
+          "Doctorat / PhD",
+          "Capacité"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 28 40 30"
+        ]
+      },
+      {
+        "id": "IPES-SUD-012",
+        "denomination": "INSTITUT UNIVERSITAIRE DU MIDI (I.U.M)",
+        "sigle": "I.U.M",
+        "ville": "Ebolowa",
+        "region": "Sud",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 679 563",
+          "222 238 715"
+        ]
+      }
+    ],
+    "Ambam": [
+      {
+        "id": "IPES-SUD-003",
+        "denomination": "INSTITUT PANAFRICAIN D'ADMINISTRATION ET DÉCENTRALISATION (IPAD)",
+        "sigle": "IPAD",
+        "ville": "Ambam",
+        "region": "Sud",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "677 363 640",
+          "696 264 849"
+        ]
+      }
+    ],
+    "Sangmélima": [
+      {
+        "id": "IPES-SUD-004",
+        "denomination": "INSTITUT PRIVÉ DES SCIENCES DE LA SANTÉ DE SANGMELIMA (IPSSSA)",
+        "sigle": "IPSSSA",
+        "ville": "Sangmélima",
+        "region": "Sud",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "242 733 310",
+          "242 668 152",
+          "699 957 354"
+        ]
+      },
+      {
+        "id": "IPES-SUD-006",
+        "denomination": "INSTITUT SUPÉRIEUR CAMILLE CHAZEAUD Eglise Presbytérienne Camerounaise",
+        "sigle": "",
+        "ville": "Sangmélima",
+        "region": "Sud",
+        "diplomes": [
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "699 549 698"
+        ]
+      }
+    ],
+    "Meyomessala": [
+      {
+        "id": "IPES-SUD-009",
+        "denomination": "INSTITUT SUPÉRIEUR DES TECHNOLOGIES DE L'INFORMATION ET DE LA COMMUNICATION",
+        "sigle": "",
+        "ville": "Meyomessala",
+        "region": "Sud",
+        "diplomes": [
+          "BTS",
+          "Licence Professionnelle",
+          "Master Professionnel"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": [
+          "22 28 93 25",
+          "22 73 33 10"
+        ]
+      }
+    ]
+  },
+  "Sud-Ouest": {
+    "Limbé": [
+      {
+        "id": "IPES-SOU-001",
+        "denomination": "A & H SCHOOL OF HEALTH CARE MANAGEMENT",
+        "sigle": "",
+        "ville": "Limbé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "652 019 676"
+        ]
+      },
+      {
+        "id": "IPES-SOU-004",
+        "denomination": "ALL AFRICA CHRISTIAN INSTITUTE (AACI)",
+        "sigle": "AACI",
+        "ville": "Limbé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 844 673",
+          "695 970 276"
+        ]
+      },
+      {
+        "id": "IPES-SOU-018",
+        "denomination": "GULF-FIELD HIGHER INSTITUTE OF PETROLEUM, MINING, BUSINESS AND MANAGEMENT SCIENCES (GFHIP)",
+        "sigle": "GFHIP",
+        "ville": "Limbé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "676 815 424"
+        ]
+      },
+      {
+        "id": "IPES-SOU-030",
+        "denomination": "H.O.P.E UNIVERSITY INSTITUTE (HUI)",
+        "sigle": "HUI",
+        "ville": "Limbé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "652 135 582"
+        ]
+      },
+      {
+        "id": "IPES-SOU-032",
+        "denomination": "ISEC HIGHER INSTITUTE OF HEALTH AND HUMAN SERVICES",
+        "sigle": "",
+        "ville": "Limbé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "657 439 552"
+        ]
+      },
+      {
+        "id": "IPES-SOU-037",
+        "denomination": "LITTLE ANGELS HIGHER INSTITUTE OF HEALTH, BUSINESS AND MANAGEMENT SCIENCES",
+        "sigle": "",
+        "ville": "Limbé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "679 659 694"
+        ]
+      },
+      {
+        "id": "IPES-SOU-041",
+        "denomination": "PAC-LAB HIGHER INSTITUTE OF TECHNOLOGY AND MANAGEMENT SCIENCES (PAC-LAB HITMS)",
+        "sigle": "PAC-LAB HITMS",
+        "ville": "Limbé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "676 607 406",
+          "691 834 805"
+        ]
+      },
+      {
+        "id": "IPES-SOU-048",
+        "denomination": "ST. DAVID'S HIGHER INSTITUTE OF NURSING AND BIOMEDICAL SCIENCES (ST-DHINBS)",
+        "sigle": "ST-DHINBS",
+        "ville": "Limbé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "679 407 954"
+        ]
+      }
+    ],
+    "Buea": [
+      {
+        "id": "IPES-SOU-002",
+        "denomination": "ACCESS HIGHER INSTITUTE OF PROFESSIONAL STUDIES (ACCESS-HIPS)",
+        "sigle": "ACCESS-HIPS",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-003",
+        "denomination": "ACHAS HIGHER INSTITUTE OF SUSTAINABLE TOURISM, HOSPITALITY AND BUSINESS MANAGEMENT",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "694 397 472"
+        ]
+      },
+      {
+        "id": "IPES-SOU-005",
+        "denomination": "ANDANGKENG HIGHER INSTITUTE OF PROFESSIONAL STUDIES (AHIPS)",
+        "sigle": "AHIPS",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 332 998"
+        ]
+      },
+      {
+        "id": "IPES-SOU-006",
+        "denomination": "BAPTIST SCHOOL OF PUBLIC HEALTH (BSPH)",
+        "sigle": "BSPH",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 527 515"
+        ]
+      },
+      {
+        "id": "IPES-SOU-007",
+        "denomination": "BIAKA UNIVERSITY INSTITUTE OF BUEA (BUIB)",
+        "sigle": "BUIB",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-008",
+        "denomination": "BUEA POLYTECHNIC",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "679 487 122"
+        ]
+      },
+      {
+        "id": "IPES-SOU-009",
+        "denomination": "CATHOLIC UNIVERSITY INSTITUTE OF BUEA DIOCESE DE BUEA",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "33 32 28 29",
+          "33 32 33 56"
+        ]
+      },
+      {
+        "id": "IPES-SOU-011",
+        "denomination": "CHARTERED HIGHER INSTITUTE OF CAMEROON (CHIC)",
+        "sigle": "CHIC",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 732 081"
+        ]
+      },
+      {
+        "id": "IPES-SOU-012",
+        "denomination": "CHARTERED HIGHER INSTITUTE OF TECHNOLOGY AND MANAGEMENT (CHITECHMA)",
+        "sigle": "CHITECHMA",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Bachelor"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "243 101 668",
+          "679 441 043"
+        ]
+      },
+      {
+        "id": "IPES-SOU-013",
+        "denomination": "COVENANT UNIVERSITY INSTITUTE (CUINS)",
+        "sigle": "CUINS",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "652 393 171",
+          "677 242 163"
+        ]
+      },
+      {
+        "id": "IPES-SOU-015",
+        "denomination": "FOMIC POLYTECHNIC",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 505 889"
+        ]
+      },
+      {
+        "id": "IPES-SOU-016",
+        "denomination": "FOTABE HIGHER INSTITUTE (FHI)",
+        "sigle": "FHI",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "695 934 168",
+          "679 735 200"
+        ]
+      },
+      {
+        "id": "IPES-SOU-017",
+        "denomination": "GRACIOUS HIGHER INSTITUTE OF EXCELLENCE (GRHIEX)",
+        "sigle": "GRHIEX",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 096 464",
+          "678 457 550"
+        ]
+      },
+      {
+        "id": "IPES-SOU-019",
+        "denomination": "HIBMAT UNIVERSITY INSTITUTE OF BUEA (HUIB)",
+        "sigle": "HUIB",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 402 368",
+          "237 330 311"
+        ]
+      },
+      {
+        "id": "IPES-SOU-020",
+        "denomination": "HIGHER INSTITUTE OF BUSINESS AND ENGINEERING SCIENCES (HIBES)",
+        "sigle": "HIBES",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-021",
+        "denomination": "APPLIED MEDICAL SCIENCES BUEA",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Bachelor"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "33 32 26 54",
+          "33 32 30 14"
+        ]
+      },
+      {
+        "id": "IPES-SOU-022",
+        "denomination": "HIGHER INSTITUTE OF BUSINESS AND MANAGEMENT STUDIES (HIBMS)",
+        "sigle": "HIBMS",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "675 584 390"
+        ]
+      },
+      {
+        "id": "IPES-SOU-023",
+        "denomination": "HIGHER INSTITUTE OF COMPUTER AND INFORMATION TECHNOLOGY (HICIT)",
+        "sigle": "HICIT",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "654 154 606",
+          "671 984 477"
+        ]
+      },
+      {
+        "id": "IPES-SOU-024",
+        "denomination": "HIGHER INSTITUTE OF MANAGEMENT STUDIES",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "696 368 834"
+        ]
+      },
+      {
+        "id": "IPES-SOU-025",
+        "denomination": "HIGHER INSTITUTE OF PETROLEUM AND LOGISTICS (HIPAL)",
+        "sigle": "HIPAL",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-026",
+        "denomination": "HIGHER INSTITUTE OF PROFESSIONAL STUDIES",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "679 647 761"
+        ]
+      },
+      {
+        "id": "IPES-SOU-028",
+        "denomination": "HIGHER INSTITUTE OF TECHNOLOGY",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-029",
+        "denomination": "HORTI-FLORALE INSTITUTE (HFI)",
+        "sigle": "HFI",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "679 403 970"
+        ]
+      },
+      {
+        "id": "IPES-SOU-033",
+        "denomination": "INSTITUT SUPÉRIEUR DE L'INDUSTRIE PORTUAIRE ET DU MANAGEMENT APPLIQUÉ (ISIMA)",
+        "sigle": "ISIMA",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "BTS"
+        ],
+        "langues": [
+          "français"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-036",
+        "denomination": "LANDMARK HIGHER INSTITUTE (LHI)",
+        "sigle": "LHI",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-038",
+        "denomination": "LYONGA INSTITUTE FOR SCIENCE AND TECHNOLOGY (LIST)",
+        "sigle": "LIST",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 666 473",
+          "674 301 635"
+        ]
+      },
+      {
+        "id": "IPES-SOU-040",
+        "denomination": "MOUNTAIN HIGHER INSTITUTE OF SUSTAINABLE STUDIES (MHISS)",
+        "sigle": "MHISS",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "670 027 659",
+          "677 842 668"
+        ]
+      },
+      {
+        "id": "IPES-SOU-042",
+        "denomination": "PANAFRICAN INSTITUTE FOR DEVELOPMENT (PAID)",
+        "sigle": "PAID",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "Bachelor",
+          "Master",
+          "MBA"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "222 208 235"
+        ]
+      },
+      {
+        "id": "IPES-SOU-044",
+        "denomination": "REDEMPTION HIGHER INSTITUTE OF BIOMEDICAL AND MANAGEMENT SCIENCES",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 214 242",
+          "677 665 707"
+        ]
+      },
+      {
+        "id": "IPES-SOU-046",
+        "denomination": "STANDARD BILINGUAL HIGHER INSTITUTE OF BUSINESS STUDIES (SBHIBS)",
+        "sigle": "SBHIBS",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "BTS"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "676 548 777"
+        ]
+      },
+      {
+        "id": "IPES-SOU-047",
+        "denomination": "SMU HIGHER INSTITUTE",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Bachelor",
+          "Master"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 648 687"
+        ]
+      },
+      {
+        "id": "IPES-SOU-049",
+        "denomination": "ST JOAN OF ARC HIGHER INSTITUTE OF MEDICAL AND MANAGEMENT SCIENCES",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "33 32 20 97",
+          "699 914 712"
+        ]
+      },
+      {
+        "id": "IPES-SOU-051",
+        "denomination": "TRUSTECH HIGHER INSTITUTE OF TECHNOLOGY AND PROFESSIONAL MANAGEMENT",
+        "sigle": "",
+        "ville": "Buea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      }
+    ],
+    "Mamfé": [
+      {
+        "id": "IPES-SOU-010",
+        "denomination": "CATHOLIC UNIVERSITY INSTITUTE OF MAMFE",
+        "sigle": "",
+        "ville": "Mamfé",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Bachelor"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 841 138",
+          "695 418 845"
+        ]
+      }
+    ],
+    "Kumba": [
+      {
+        "id": "IPES-SOU-014",
+        "denomination": "EJED HIGHER INSTITUTE OF MANAGEMENT AND BIOMEDICAL SCIENCES (EHIMBS)",
+        "sigle": "EHIMBS",
+        "ville": "Kumba",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 753 570"
+        ]
+      },
+      {
+        "id": "IPES-SOU-027",
+        "denomination": "HIGHER INSTITUTE OF PROFESSIONAL STUDIES AND CAREER DEVELOPMENT",
+        "sigle": "",
+        "ville": "Kumba",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-031",
+        "denomination": "INSTITUTE OF PROFESSIONAL STUDIES (IPS)",
+        "sigle": "IPS",
+        "ville": "Kumba",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "669 999 800"
+        ]
+      },
+      {
+        "id": "IPES-SOU-043",
+        "denomination": "RAPHA HIGHER INSTITUTE OF HEALTH AND BIOMEDICAL SCIENCES KUMBA (RAPHIHK)",
+        "sigle": "RAPHIHK",
+        "ville": "Kumba",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": []
+      },
+      {
+        "id": "IPES-SOU-050",
+        "denomination": "SWISSLINK HIGHER INSTITUTE OF BUSINESS AND TECHNOLOGY (SHIBAT)",
+        "sigle": "SHIBAT",
+        "ville": "Kumba",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "677 625 658"
+        ]
+      }
+    ],
+    "Kribi": [
+      {
+        "id": "IPES-SOU-034",
+        "denomination": "INSTITUT SUPÉRIEUR AFRICAIN DE L'INNOVATION ET DU MANAGEMENT DES AFFAIRES (ISAIMA)",
+        "sigle": "ISAIMA",
+        "ville": "Kribi",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": []
+      }
+    ],
+    "Muea": [
+      {
+        "id": "IPES-SOU-035",
+        "denomination": "JSF POLYTECHNIC",
+        "sigle": "",
+        "ville": "Muea",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND"
+        ],
+        "langues": [
+          "anglais"
+        ],
+        "telephones": [
+          "676 240 064",
+          "696 194 268"
+        ]
+      }
+    ],
+    "Tiko": [
+      {
+        "id": "IPES-SOU-039",
+        "denomination": "MAFLEKUMEN HIGHER INSTITUTE OF HEALTH SCIENCES BUEA",
+        "sigle": "",
+        "ville": "Tiko",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "HND",
+          "Licence Professionnelle"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "696 506 623",
+          "33 35 12 73"
+        ]
+      },
+      {
+        "id": "IPES-SOU-045",
+        "denomination": "SELF-RELIANCE FOR BUSINESS, SCIENCE AND TECHNOLOGY",
+        "sigle": "",
+        "ville": "Tiko",
+        "region": "Sud-Ouest",
+        "diplomes": [
+          "BTS",
+          "HND"
+        ],
+        "langues": [
+          "français",
+          "anglais"
+        ],
+        "telephones": [
+          "675 959 695",
+          "650 368 664"
+        ]
+      }
+    ]
+  }
+}

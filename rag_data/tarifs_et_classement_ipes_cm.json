@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "source": "Synthèse publique actualisée 2024-2026 (portails IPES, MINESUP, examensdauq.com et guides d'orientation Cameroun)",
+    "avertissement": "Les tarifs indiqués sont des fourchettes indicatives observées (2024-2026) et varient selon la filière, l'année d'étude et les frais annexes. Confirmez toujours la fiche financière officielle auprès du service de scolarité de l'école.",
+    "derniere_mise_a_jour": "2026"
+  },
+  "fourchettes_generales_ipes_cameroun": {
+    "bts_hnd_bac_plus_2": {
+      "pension_annuelle_fcfa": "250 000 à 450 000 FCFA/an (cours du soir : 250 000 - 300 000 FCFA ; cours du jour : 350 000 - 450 000 FCFA)",
+      "frais_inscription_dossier_fcfa": "30 000 à 50 000 FCFA",
+      "notes": "Les filières biomédicales, industrielles et technologiques coûtent généralement plus cher que les filières tertiaires/gestion en raison des travaux pratiques et équipements."
+    },
+    "licence_pro_bachelor_bac_plus_3": {
+      "pension_annuelle_fcfa": "400 000 à 750 000 FCFA/an (jusqu'à 1 200 000+ FCFA dans les écoles internationales ou en double diplôme)",
+      "notes": "Inclut l'encadrement de tutelle académique avec une Université d'État."
+    },
+    "master_ingenieur_mba_bac_plus_5": {
+      "pension_annuelle_fcfa": "550 000 à 1 500 000 FCFA/an (et 1 300 000 à 3 000 000 FCFA/an pour les grandes écoles d'ingénieurs et business schools internationales)"
+    },
+    "modalites_paiement": "Dans la quasi-totalité des IPES au Cameroun, la pension annuelle est payable en 3 à 5 tranches étalées sur l'année académique. Prévoir les frais annexes : inscription/dossier (10 000 à 50 000 FCFA), frais d'examen national BTS/HND, soutenance, assurance, blouses ou matériel d'atelier."
+  },
+  "classement_minesup_et_reforme_2023_2026": {
+    "fonctionnement_classement_bts_hnd": "Le MINESUP (via la Direction des Accréditations Universitaires et de la Qualité - DAEQ/DAUQ) évalue périodiquement les IPES lors des examens nationaux BTS et HND selon 3 critères principaux : le volume de candidats présentés (seuil minimal d'homologation de 50 à 100 candidats), le taux de réussite global et le nombre total d'admis, ainsi que la performance par filière/option.",
+    "groupes_classement": [
+      "Groupe I (grands effectifs, souvent > 400 candidats) : regroupe les grands pôles universitaires privés (IUC, IUG, Siantou, Samba, ISTAG). L'IUC s'y distingue régulièrement en tête avec des taux globaux autour de 75 % à 82 % et plusieurs Palmes d'or académiques.",
+      "Groupe II (effectifs intermédiaires) : IPES de taille moyenne avec un bon encadrement sur des filières ciblées.",
+      "Groupe III (effectifs réduits / spécialisés) : instituts spécialisés pouvant atteindre des taux de réussite très élevés (proches de 90-100 %) grâce à une sélection plus stricte."
+    ],
+    "actualites_reglementaires_2023_2026": [
+      "Loi de 2023 régissant l'enseignement supérieur privé au Cameroun : impose la mutation juridique des IPES en personnes morales de droit privé (SARL, SAS, associations reconnues) et renforce les exigences de gouvernance et d'infrastructures.",
+      "Assainissement CNESP (dont 32e session en 2026) : durcissement des contrôles sur les établissements inactifs et filières clandestines, gel/filtrage strict des nouvelles homologations, sanctions pouvant aller jusqu'à la suspension ou fermeture de campus non autorisés.",
+      "Vérification obligatoire avant inscription : toujours vérifier l'agrément officiel de l'école ET de la filière sur le portail du MINESUP (https://www.minesup.gov.cm, rubrique DDES) et consulter les résultats officiels des examens nationaux sur https://examensdauq.com."
+    ],
+    "etablissements_de_reference_reconnus": [
+      "IUC (Institut Universitaire de la Côte — Douala) : leader régulier en Groupe I BTS/HND, Palmes d'or académiques, pôles ISTDI/ICET/3IL.",
+      "UCAC (Université Catholique d'Afrique Centrale — Yaoundé) : référence en gestion, droit, sciences sociales et santé.",
+      "UCAC-ICAM (Douala) : référence d'excellence en formation d'ingénieurs (parcours classique et apprentissage en entreprise).",
+      "Institut Universitaire Siantou (IUS — Yaoundé) : pionnier historique en Groupe I (filières tertiaires, industrielles et santé).",
+      "IUG (Institut Universitaire du Golfe de Guinée — Douala) : grand pôle historique (ESG, ISTA, ISA, ISBB).",
+      "Institut Universitaire Saint Jean / PrépaVogt (Yaoundé & Douala) : référence en CPGE, cycle ingénieur informatique/télécoms et management.",
+      "PKFokam Institute of Excellence (Yaoundé) : modèle d'excellence très sélectif en ingénierie, gestion et business.",
+      "Université des Montagnes (UdM — Bangangté) : référence nationale privée en médecine, pharmacie, santé et ingénierie.",
+      "IAI-Cameroun (Yaoundé) : école inter-États de référence en génie logiciel et systèmes/réseaux.",
+      "Institut Samba Supérieur (Yaoundé) & ISTAG : acteurs historiques régulièrement classés aux examens BTS."
+    ]
+  },
+  "tarifs_grands_etablissements": [
+    {
+      "ipes_id": "IPES-LIT-081",
+      "nom": "Institut Universitaire de la Côte (IUC)",
+      "ville": "Douala",
+      "site_web": "https://myiuc.com",
+      "classement_distinction": "Groupe I (grands effectifs) — régulièrement en tête au BTS national (75 % à 82 %), Palmes d'or académiques",
+      "frais_scolarite_indicatifs": "BTS/HND : 350 000 à 450 000 FCFA/an ; Licence Pro / Bachelor / Cycle Ingénieur (3IL, 3IAC, doubles diplômes) : 600 000 à 1 800 000 FCFA/an. Inscription : 35 000 à 50 000 FCFA ; concours : 10 000 à 25 000 FCFA. Paiement échelonné possible."
+    },
+    {
+      "ipes_id": "IPES-LIT-083",
+      "nom": "Institut Universitaire du Golfe de Guinée (IUG — ESG, ISTA, ISA, ISBB)",
+      "ville": "Douala",
+      "site_web": "https://univ-iug.com",
+      "classement_distinction": "Groupe I — pôle historique majeur de Douala (PK8)",
+      "frais_scolarite_indicatifs": "BTS / HND / Licences : 280 000 à 500 000 FCFA/an selon la filière (gestion ESG plus accessible ; technologies industrielles ISTA et paramédical ISBB incluant frais de TP)."
+    },
+    {
+      "ipes_id": "IPES-CEN-133",
+      "nom": "Institut Universitaire Siantou (IUS / Groupe Siantou)",
+      "ville": "Yaoundé",
+      "site_web": "https://siantou-univ.com",
+      "classement_distinction": "Groupe I — pionnier historique de Yaoundé régulièrement classé au BTS",
+      "frais_scolarite_indicatifs": "BTS/HND : 300 000 à 400 000 FCFA/an ; Licence / Licences technologiques : 450 000 à 600 000 FCFA/an ; Master / Ingénieur : 600 000 à 800 000+ FCFA/an. Étude de dossier/concours : ~25 000 FCFA."
+    },
+    {
+      "ipes_id": "IPES-CEN-120",
+      "nom": "Institut Universitaire Saint Jean du Cameroun (IUSJC / ISJ & PrépaVogt)",
+      "ville": "Yaoundé",
+      "site_web": "https://www.institutsaintjean.org",
+      "classement_distinction": "Pôle d'excellence en CPGE (PrépaVogt), Ingénierie (tutelle ENSP Yaoundé I) et Management",
+      "frais_scolarite_indicatifs": "Licence / Bachelor ISJ : ~703 000 à 753 000 FCFA/an ; Cycle Ingénieur ISJ : ~1 303 000 FCFA/an (L1-L2) à ~1 603 000 FCFA/an (cycles supérieurs, inscription ~303 000 FCFA) ; PrépaVogt Ingénieur/Génie Civil/Sciences Po : ~1 500 000 à 1 550 000 FCFA/an ; PrépaVogt Management/Finance : ~1 700 000 à 1 750 000 FCFA/an."
+    },
+    {
+      "ipes_id": "IPES-CEN-034",
+      "nom": "The ICT University (Yaoundé)",
+      "ville": "Yaoundé",
+      "site_web": "https://ictuniversity.org",
+      "classement_distinction": "Université privée anglophone/bilingue de référence en TIC et Management (système LMD américain)",
+      "frais_scolarite_indicatifs": "Tarification au crédit (Bachelor, Master, PhD) : généralement 500 000 à plus de 1 000 000 FCFA/an selon les filières, avec possibilité de bourses partielles."
+    },
+    {
+      "ipes_id": "IPES-LIT-080",
+      "nom": "Jacky Felly Nafack Hightech University Institute (JFN-HUI)",
+      "ville": "Douala",
+      "site_web": "https://www.jfn-it.com/",
+      "classement_distinction": "Institut technologique bilingue orienté ingénierie numérique, IA et management à Bonamoussadi",
+      "frais_scolarite_indicatifs": "BTS, DUT, Licences/Bachelors, Masters et cycles Ingénieurs : généralement 600 000 à 1 200 000 FCFA/an selon la technicité et le niveau."
+    },
+    {
+      "ipes_id": "IPES-CEN-142",
+      "nom": "PKFokam Institute of Excellence",
+      "ville": "Yaoundé",
+      "site_web": "https://pkfinstitute.com",
+      "classement_distinction": "Institut privé d'excellence très sélectif (standard international)",
+      "frais_scolarite_indicatifs": "Semestre préparatoire : ~500 000 FCFA ; Économie & Gestion : ~2 000 000 FCFA/an ; Ingénierie : ~2 500 000 FCFA/an ; Business School : ~3 000 000 FCFA/an."
+    },
+    {
+      "ipes_id": "IPES-CEN-009",
+      "nom": "SUP DE CO Yaoundé (École Supérieure de Commerce et de Gestion des Entreprises)",
+      "ville": "Yaoundé",
+      "site_web": "https://www.supdecoyaounde.com",
+      "classement_distinction": "Grande école de commerce privée (partenariats internationaux ESC Clermont / Galileo Global Education)",
+      "frais_scolarite_indicatifs": "BTS/HND, BBA/Bachelor et Masters en gestion/finance/marketing : généralement 800 000 à 1 500 000 FCFA/an selon le cycle."
+    },
+    {
+      "ipes_id": "IPES-OUE-041",
+      "nom": "Université des Montagnes (UdM)",
+      "ville": "Bangangté",
+      "site_web": "https://www.udesmontagnes.aed-cm.org",
+      "classement_distinction": "Institution privée de référence nationale en Médecine, Pharmacie, Sciences de la Santé et Ingénierie",
+      "frais_scolarite_indicatifs": "Frais de confirmation concours médecine/pharmacie : ~180 000 FCFA ; filières technologie/gestion : tranches modérées à élevées ; filières médicales/pharmaceutiques : dépassent fréquemment 1 000 000 FCFA/an."
+    },
+    {
+      "ipes_id": "IPES-LIT-040",
+      "nom": "IME Douala (Institut Supérieur de Management et de l'Entrepreneuriat)",
+      "ville": "Douala",
+      "site_web": "https://www.ime-school.com",
+      "classement_distinction": "École reconnue en commerce, gestion, ingénierie et masters professionnels à Douala",
+      "frais_scolarite_indicatifs": "BTS, Licence Professionnelle et Master : généralement 400 000 à 900 000 FCFA/an."
+    },
+    {
+      "ipes_id": "IPES-CEN-148",
+      "nom": "Yaoundé International Business School (YIBS)",
+      "ville": "Yaoundé",
+      "site_web": "https://yibs.org",
+      "classement_distinction": "École bilingue reconnue en business, management et technologies à Yaoundé",
+      "frais_scolarite_indicatifs": "Programmes Undergraduate (HND/BTS/Bachelor) et Postgraduate : généralement 350 000 à 800 000 FCFA/an."
+    },
+    {
+      "ipes_id": "IPES-SOU-007",
+      "nom": "Biaka University Institute of Buea (BUIB)",
+      "ville": "Buea",
+      "site_web": "https://biakahc.org",
+      "classement_distinction": "Référence anglophone majeure en Sciences de la Santé (Nursing, Midwifery, Lab) et Management à Buea",
+      "frais_scolarite_indicatifs": "Généralement 500 000 à plus de 1 200 000 FCFA/an selon la filière (santé plus élevée), payable par tranches."
+    },
+    {
+      "ipes_id": "IPES-NOU-006",
+      "nom": "Catholic University of Cameroon (CATUC Bamenda)",
+      "ville": "Bamenda",
+      "site_web": "https://catuc.org",
+      "classement_distinction": "Université catholique agréée de référence dans le Nord-Ouest",
+      "frais_scolarite_indicatifs": "Généralement 300 000 à 700 000 FCFA/an selon les facultés (sciences, technologies, agriculture, gestion, droit)."
+    },
+    {
+      "ipes_id": "IPES-CEN-128",
+      "nom": "Institut Universitaire J. Ndi Samba (Institut Samba Supérieur)",
+      "ville": "Yaoundé",
+      "site_web": "",
+      "classement_distinction": "Établissement historique de Yaoundé régulièrement classé au BTS (commerce, gestion et tertiaire)",
+      "frais_scolarite_indicatifs": "Dans la fourchette classique des grands IPES de Yaoundé (BTS ~300 000 à 450 000 FCFA/an ; Licence/Master ~450 000 à 700 000 FCFA/an)."
+    },
+    {
+      "ipes_id": null,
+      "nom": "UCAC (Université Catholique d'Afrique Centrale) & Institut UCAC-ICAM",
+      "ville": "Yaoundé / Douala",
+      "site_web": "https://ucac-icy.net | https://ucac-icam.com",
+      "classement_distinction": "Institutions catholiques de référence internationale (Gestion/Droit/Santé à l'UCAC ; Ingénieur Généraliste & Procédés à UCAC-ICAM)",
+      "frais_scolarite_indicatifs": "UCAC : frais fixes d'inscription ~238 000 à 250 000 FCFA, scolarité globale ~750 000 à 1 200 000+ FCFA/an selon la faculté. UCAC-ICAM (Douala) : ~2 000 000 à 2 450 000 FCFA/an en parcours classique (X1 à X5), ou ~1 850 000 FCFA/an en parcours par apprentissage largement pris en charge par l'entreprise d'accueil."
+    },
+    {
+      "ipes_id": null,
+      "nom": "IAI-Cameroun (Institut Africain d'Informatique)",
+      "ville": "Yaoundé",
+      "site_web": "https://iaicameroun.com",
+      "classement_distinction": "Grande école inter-États de référence en Génie Logiciel et Systèmes & Réseaux (Ingénieur des Travaux Informatiques)",
+      "frais_scolarite_indicatifs": "Frais de concours/dossier : 5 000 à 35 000 FCFA ; scolarité autour de 390 000 à 400 000 FCFA/an pour les étudiants camerounais réguliers (et 1 250 000 à 1 750 000 FCFA/an pour certains régimes internationaux/pris en charge)."
+    }
+  ]
+}

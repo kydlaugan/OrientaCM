@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "source": "MINESUP Cameroun — Panorama officiel des Universités d'État, Grandes Écoles Publiques et Universités Privées / IPES (2022–2026)",
+    "derniere_mise_a_jour": "2026",
+    "nombre_universites_etat": 11,
+    "nombre_ipes_repertoire_2022": 413,
+    "droits_universitaires_publics_fcfa": "50 000 FCFA / an (droits universitaires officiels dans les facultés classiques des Universités d'État ; frais spécifiques possibles pour certaines filières professionnelles et concours des Grandes Écoles)"
+  },
+  "universites_etat": [
+    {
+      "id": "UNIV-PUB-01",
+      "nom": "Université de Yaoundé I",
+      "sigle": "UY1",
+      "ville": "Yaoundé (Campus de Ngoa-Ekellé)",
+      "region": "Centre",
+      "creation": "1962 (réforme 1993)",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://uy1.uninet.cm | Préinscriptions : https://preinscriptions.uninet.cm | Faculté des Sciences : https://facsciences.uy1.cm",
+      "facultes": [
+        "Faculté des Sciences (FS — Mathématiques, Informatique Fondamentale & ICT4D, Physique, Chimie, Biologie, Géosciences)",
+        "Faculté des Arts, Lettres et Sciences Humaines (FALSH)",
+        "Faculté de Médecine et des Sciences Biomédicales (FMSB)",
+        "Faculté des Sciences de l'Éducation (FSE)"
+      ],
+      "grandes_ecoles_instituts": [
+        "École Nationale Supérieure Polytechnique de Yaoundé (ENSPY — Génie Informatique, Télécoms, Génie Civil, Électrique, Mécanique, Industriel)",
+        "École Normale Supérieure de Yaoundé (ENS)",
+        "Institut Universitaire de Technologie du Bois (IUT-Bois de Mbalmayo)"
+      ],
+      "acces_et_frais": "Préinscription obligatoire en ligne sur preinscriptions.uninet.cm (frais d'étude de dossier ~10 000 FCFA indicatifs) puis droits universitaires officiels de 50 000 FCFA/an en facultés classiques (2 tranches de 25 000 FCFA possibles). Pour la filière Informatique à la Faculté des Sciences (Ngoa-Ekellé) : sélection sur étude de dossier (Bac C, D, E, TI ou GCE A-Level scientifique avec solides notes en Mathématiques/Physique/Informatique ; filière professionnalisante ICT4D également accessible sur sélection avec frais spécifiques). Pour ENSPY, FMSB et ENS : concours national obligatoire. Pièces classiques : fiche de préinscription en ligne, acte de naissance certifié, relevés Probatoire/Bac ou GCE O/A-Level certifiés, diplôme/attestation de réussite, 4 photos 4x4, certificat médical, reçu de paiement des droits."
+    },
+    {
+      "id": "UNIV-PUB-02",
+      "nom": "Université de Yaoundé II",
+      "sigle": "UY2",
+      "ville": "Soa / Yaoundé",
+      "region": "Centre",
+      "creation": "1993",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://www.univ-yaounde2.cm",
+      "facultes": [
+        "Faculté des Sciences Juridiques et Politiques (FSJP)",
+        "Faculté des Sciences Économiques et de Gestion (FSEG)"
+      ],
+      "grandes_ecoles_instituts": [
+        "École Supérieure des Sciences et Techniques de l'Information et de la Communication (ESSTIC — Journalisme, Communication, Publicité, Édition)",
+        "Institut des Relations Internationales du Cameroun (IRIC — Diplomatie, Commerce International, Intégration)",
+        "Institut de Formation et de Recherche Démographiques (IFORD)"
+      ],
+      "acces_et_frais": "Accès sur dossier/inscription en FSJP et FSEG (50 000 FCFA/an). Accès sur concours sélectif pour ESSTIC, IRIC et IFORD."
+    },
+    {
+      "id": "UNIV-PUB-03",
+      "nom": "Université de Douala",
+      "sigle": "UDo",
+      "ville": "Douala",
+      "region": "Littoral",
+      "creation": "1977 / 1993",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://www.univ-douala.cm",
+      "facultes": [
+        "Faculté des Sciences (FS)",
+        "Faculté des Lettres et Sciences Humaines (FLSH)",
+        "Faculté des Sciences Juridiques et Politiques (FSJP)",
+        "Faculté des Sciences Économiques et de Gestion Appliquée (FSEGA)",
+        "Faculté de Médecine et des Sciences Pharmaceutiques (FMSP)"
+      ],
+      "grandes_ecoles_instituts": [
+        "École Nationale Supérieure Polytechnique de Douala (ENSPD — Ingénierie, Génie Industriel, Informatique, Maritime, BTP)",
+        "École Supérieure des Sciences Économiques et Commerciales (ESSEC Douala)",
+        "École Normale Supérieure d'Enseignement Technique (ENSET Douala)",
+        "Institut Universitaire de Technologie (IUT Douala — DUT, BTS, Licence Techno)",
+        "Institut des Beaux-Arts (IBA de Nkongsamba)",
+        "Institut des Sciences Halieutiques (ISH de Yabassi)"
+      ],
+      "acces_et_frais": "Facultés classiques à 50 000 FCFA/an. Concours sélectifs pour ENSPD, ESSEC, ENSET, IUT, FMSP, IBA et ISH."
+    },
+    {
+      "id": "UNIV-PUB-04",
+      "nom": "Université de Dschang",
+      "sigle": "UDs",
+      "ville": "Dschang",
+      "region": "Ouest",
+      "creation": "1993",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://www.univ-dschang.org",
+      "facultes": [
+        "Faculté d'Agronomie et des Sciences Agricoles (FASA — référence nationale en agronomie)",
+        "Faculté des Sciences (FS)",
+        "Faculté des Lettres et Sciences Humaines (FLSH)",
+        "Faculté des Sciences Juridiques et Politiques (FSJP)",
+        "Faculté des Sciences Économiques et de Gestion (FSEG)",
+        "Faculté de Médecine et des Sciences Pharmaceutiques (FMSP)"
+      ],
+      "grandes_ecoles_instituts": [
+        "Institut Universitaire de Technologie Fotso Victor (IUT-FV de Bandjoun — Informatique, Génie Civil, Électrique, Gestion)",
+        "Institut des Beaux-Arts de Foumban (IBAF)"
+      ],
+      "acces_et_frais": "Facultés classiques à 50 000 FCFA/an. Accès sur concours pour FASA (cycle ingénieur), FMSP, IUT-FV Bandjoun et IBAF."
+    },
+    {
+      "id": "UNIV-PUB-05",
+      "nom": "Université de Ngaoundéré",
+      "sigle": "UN",
+      "ville": "Ngaoundéré",
+      "region": "Adamaoua",
+      "creation": "1993",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://www.univ-ndere.cm",
+      "facultes": [
+        "Faculté des Sciences (FS)",
+        "Faculté des Arts, Lettres et Sciences Humaines (FALSH)",
+        "Faculté des Sciences Juridiques et Politiques (FSJP)",
+        "Faculté des Sciences Économiques et de Gestion (FSEG)",
+        "Faculté des Sciences de l'Éducation (FSE)"
+      ],
+      "grandes_ecoles_instituts": [
+        "École Nationale Supérieure des Sciences Agro-Industrielles (ENSAI)",
+        "École de Génie Chimique et des Industries Minérales (EGCIM)",
+        "École des Sciences et de Médecine Vétérinaire (ESMV)",
+        "École de Géologie et d'Exploitation Minière (EGEM de Meiganga)",
+        "Institut Universitaire de Technologie (IUT de Ngaoundéré)"
+      ],
+      "acces_et_frais": "Facultés classiques à 50 000 FCFA/an. Concours d'entrée pour ENSAI, EGCIM, ESMV, EGEM et IUT."
+    },
+    {
+      "id": "UNIV-PUB-06",
+      "nom": "Université de Buea",
+      "sigle": "UB",
+      "ville": "Buea",
+      "region": "Sud-Ouest",
+      "creation": "1993",
+      "systeme": "Anglophone",
+      "site_web": "https://www.ubuea.cm",
+      "facultes": [
+        "Faculty of Science (FS)",
+        "Faculty of Arts (FA)",
+        "Faculty of Education (FED)",
+        "Faculty of Health Sciences (FHS — Medicine, Nursing, Medical Lab)",
+        "Faculty of Agriculture and Veterinary Medicine (FAVM)",
+        "Faculty of Engineering and Technology (FET — Computer, Electrical, Civil)",
+        "Faculty of Laws and Political Science (FLPS)",
+        "Faculty of Social and Management Sciences (FSMS)"
+      ],
+      "grandes_ecoles_instituts": [
+        "Advanced School of Translators and Interpreters (ASTI)",
+        "College of Technology (COT)",
+        "Higher Technical Teachers' Training College (HTTTC Kumba)"
+      ],
+      "acces_et_frais": "Système anglo-saxon (Bachelor / Master / PhD), admission avec GCE A-Level (au moins 2 matières) ou Baccalauréat. Droits universitaires 50 000 FCFA/an ; concours pour FHS, FET, COT, ASTI et HTTTC."
+    },
+    {
+      "id": "UNIV-PUB-07",
+      "nom": "Université de Bamenda",
+      "sigle": "UBa",
+      "ville": "Bambili / Bamenda",
+      "region": "Nord-Ouest",
+      "creation": "2010",
+      "systeme": "Anglophone",
+      "site_web": "https://www.uniba.cm",
+      "facultes": [
+        "Faculty of Science (FS)",
+        "Faculty of Arts (FA)",
+        "Faculty of Education (FED)",
+        "Faculty of Health Sciences (FHS)",
+        "Faculty of Law and Political Science (FLPS)",
+        "Faculty of Economics and Management Sciences (FEMS)"
+      ],
+      "grandes_ecoles_instituts": [
+        "National Higher Polytechnic Institute (NAHPI — Engineering)",
+        "Higher Teacher Training College (HTTC Bambili)",
+        "Higher Technical Teacher Training College (HTTTC Bambili)",
+        "College of Technology (COLTECH)",
+        "Higher Institute of Commerce and Management (HICM)",
+        "Higher Institute of Transport and Logistics (HITL)"
+      ],
+      "acces_et_frais": "Système anglo-saxon (Bachelor / Master / PhD). Droits universitaires 50 000 FCFA/an en facultés ; concours pour NAHPI, HTTC, HTTTC, COLTECH, HICM, HITL et FHS."
+    },
+    {
+      "id": "UNIV-PUB-08",
+      "nom": "Université de Maroua",
+      "sigle": "UMa",
+      "ville": "Maroua",
+      "region": "Extrême-Nord",
+      "creation": "2008",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://www.univ-maroua.cm",
+      "facultes": [
+        "Faculté des Sciences (FS)",
+        "Faculté des Arts, Lettres et Sciences Humaines (FALSH)",
+        "Faculté des Sciences Juridiques et Politiques (FSJP)",
+        "Faculté des Sciences Économiques et de Gestion (FSEG)",
+        "Faculté des Mines et des Industries Pétrolières (FMIP — Kaélé)"
+      ],
+      "grandes_ecoles_instituts": [
+        "École Nationale Supérieure Polytechnique de Maroua (ENSPM — Informatique, Télécoms, Génie Civil, Énergies Renouvelables, Agriculture)",
+        "École Normale Supérieure de Maroua (ENS)"
+      ],
+      "acces_et_frais": "Facultés classiques à 50 000 FCFA/an. Accès sur concours pour ENSPM, ENS et FMIP."
+    },
+    {
+      "id": "UNIV-PUB-09",
+      "nom": "Université de Bertoua",
+      "sigle": "UBe",
+      "ville": "Bertoua",
+      "region": "Est",
+      "creation": "2022 (Décret présidentiel n°2022/003 du 5 janvier 2022)",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://www.univ-bertoua.cm",
+      "facultes": [
+        "Faculté des Sciences (FS)",
+        "Faculté des Arts, Lettres et Sciences Humaines (FALSH)",
+        "Faculté des Sciences Juridiques et Politiques (FSJP)",
+        "Faculté des Sciences Économiques et de Gestion (FSEG)"
+      ],
+      "grandes_ecoles_instituts": [
+        "École Normale Supérieure de Bertoua (ENS)",
+        "Institut Supérieur d'Agriculture, du Bois, de l'Eau et de l'Environnement (ISABEE)",
+        "École Supérieure de Transformation des Mines et des Ressources Énergétiques (ESTM)"
+      ],
+      "acces_et_frais": "Facultés classiques à 50 000 FCFA/an. Accès sur concours pour ENS, ISABEE et ESTM."
+    },
+    {
+      "id": "UNIV-PUB-10",
+      "nom": "Université d'Ebolowa",
+      "sigle": "UEb",
+      "ville": "Ebolowa",
+      "region": "Sud",
+      "creation": "2022 (Décret présidentiel n°2022/003 du 5 janvier 2022)",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://www.univ-ebolowa.cm",
+      "facultes": [
+        "Faculté des Sciences (FS)",
+        "Faculté des Arts, Lettres et Sciences Humaines (FALSH)",
+        "Faculté des Sciences Juridiques et Politiques (FSJP)",
+        "Faculté des Sciences Économiques et de Gestion (FSEG)",
+        "Faculté de Médecine et des Sciences Pharmaceutiques (FMSP de Sangmélima)"
+      ],
+      "grandes_ecoles_instituts": [
+        "École Normale Supérieure d'Enseignement Technique d'Ebolowa (ENSET)",
+        "Institut Supérieur d'Agriculture, du Bois, de l'Eau et de l'Environnement (ISABEE d'Ebolowa)",
+        "École Nationale Supérieure des Sciences et Techniques Maritimes et Océaniques (ENSTMO de Kribi)"
+      ],
+      "acces_et_frais": "Facultés classiques à 50 000 FCFA/an. Accès sur concours pour ENSET, FMSP, ISABEE et ENSTMO."
+    },
+    {
+      "id": "UNIV-PUB-11",
+      "nom": "Université de Garoua",
+      "sigle": "UGa",
+      "ville": "Garoua",
+      "region": "Nord",
+      "creation": "2022 (Décret présidentiel n°2022/003 du 5 janvier 2022)",
+      "systeme": "Francophone / Bilingue",
+      "site_web": "https://www.univ-garoua.cm",
+      "facultes": [
+        "Faculté des Sciences (FS)",
+        "Faculté des Arts, Lettres et Sciences Humaines (FALSH)",
+        "Faculté des Sciences Juridiques et Politiques (FSJP)",
+        "Faculté des Sciences Économiques et de Gestion (FSEG)",
+        "Faculté de Médecine et des Sciences Biomédicales de Garoua (FMSB)",
+        "Faculté des Sciences de l'Éducation (FSE)"
+      ],
+      "grandes_ecoles_instituts": [
+        "École Supérieure des Sciences Économiques et Commerciales (ESSEC de Garoua)",
+        "Institut des Beaux-Arts et de l'Innovation (IBAI)"
+      ],
+      "acces_et_frais": "Facultés classiques à 50 000 FCFA/an. Accès sur concours pour FMSB, ESSEC Garoua et IBAI."
+    }
+  ],
+  "grandes_ecoles_publiques_hors_universites": [
+    {
+      "nom": "École Nationale d'Administration et de Magistrature (ENAM)",
+      "ville": "Yaoundé",
+      "domaines": "Administration générale, Magistrature, Régies financières (Impôts, Douanes, Trésor)",
+      "acces": "Concours national (Bac à Licence/Master selon les cycles)"
+    },
+    {
+      "nom": "École Nationale Supérieure des Travaux Publics (ENSTP)",
+      "ville": "Yaoundé (annexe Buea)",
+      "domaines": "Génie Civil, Architecture, Urbanisme, Topographie, Génie de l'Environnement",
+      "acces": "Concours national (Techniciens supérieurs et Ingénieurs)"
+    },
+    {
+      "nom": "École Nationale Supérieure des Postes, des Télécommunications et des TIC (SUP'PTIC)",
+      "ville": "Yaoundé",
+      "domaines": "Télécommunications, Réseaux, TIC, Management des services postaux et numériques",
+      "acces": "Concours national (Inspecteurs, Techniciens, Ingénieurs des Télécoms)"
+    },
+    {
+      "nom": "Institut Africain d'Informatique (IAI-Cameroun)",
+      "ville": "Yaoundé (centre inter-États)",
+      "domaines": "Génie Logiciel, Systèmes & Réseaux, Systèmes d'Information",
+      "acces": "Concours / étude de dossier (frais indicatifs ~500 000–750 000 FCFA/an)"
+    },
+    {
+      "nom": "Institut National de la Jeunesse et des Sports (INJS)",
+      "ville": "Yaoundé",
+      "domaines": "Éducation physique et sportive, Sciences du sport, Animation de jeunesse",
+      "acces": "Concours national"
+    },
+    {
+      "nom": "Institut Sous-Régional de Statistique et d'Économie Appliquée (ISSEA)",
+      "ville": "Yaoundé (école inter-États CEMAC)",
+      "domaines": "Statistique, Data Science, Économie appliquée (ISE, ITS)",
+      "acces": "Concours international sélectif (niveau Bac C/D/E ou Licence)"
+    }
+  ],
+  "universites_privees_et_grands_ipes": [
+    {
+      "nom": "Université Catholique d'Afrique Centrale (UCAC) & Institut UCAC-ICAM",
+      "ville": "Yaoundé / Douala",
+      "categorie": "Université privée confessionnelle (accord de siège)",
+      "points_cles": "Droit, Économie/Gestion, Sciences Sociales, Santé, Ingénierie (UCAC-ICAM Douala)"
+    },
+    {
+      "nom": "Université des Montagnes (UdM)",
+      "ville": "Bangangté (Ouest)",
+      "categorie": "Université privée (association AED)",
+      "points_cles": "Médecine, Pharmacie, Odontostomatologie, Médecine Vétérinaire, Informatique & Ingénierie"
+    },
+    {
+      "nom": "Université Adventiste Cosendai (UAC)",
+      "ville": "Nanga-Eboko / Yaoundé",
+      "categorie": "Université privée confessionnelle",
+      "points_cles": "Sciences Infirmières, Gestion/Comptabilité, Informatique, Théologie, Éducation"
+    },
+    {
+      "nom": "Université Protestante d'Afrique Centrale (UPAC)",
+      "ville": "Yaoundé",
+      "categorie": "Université privée confessionnelle",
+      "points_cles": "Sciences de la Santé, TIC, Sciences Sociales & Management, Théologie"
+    },
+    {
+      "nom": "The ICT University",
+      "ville": "Yaoundé",
+      "categorie": "Université privée (modèle américain / bilingue)",
+      "points_cles": "Computer Science, Software Engineering, Cybersecurity, Business & Management"
+    },
+    {
+      "nom": "Catholic University of Cameroon (CATUC)",
+      "ville": "Bamenda (Nord-Ouest)",
+      "categorie": "Université privée anglophone",
+      "points_cles": "Health Sciences, Engineering, Business & Management, Sciences"
+    },
+    {
+      "nom": "Institut Universitaire de la Côte (IUC)",
+      "ville": "Douala",
+      "categorie": "Grand IPES polytechnique & management (Groupe I MINESUP)",
+      "points_cles": "BTS, HND, Licence Pro, Cycle Ingénieur, CPGE, Architecture"
+    },
+    {
+      "nom": "Institut Universitaire du Golfe de Guinée (IUG)",
+      "ville": "Douala",
+      "categorie": "Grand IPES pluridisciplinaire (ESG, ISTA, ISA, ISBB)",
+      "points_cles": "BTS, HND, Licence Pro, Master Pro en Commerce, Industrie, Santé"
+    },
+    {
+      "nom": "Institut Universitaire Saint Jean du Cameroun (IUSJC / PrépaVogt)",
+      "ville": "Yaoundé",
+      "categorie": "IPES d'excellence (Ingénierie & Management)",
+      "points_cles": "CPGE, Ingénieur Informatique & Industriel, Management international"
+    },
+    {
+      "nom": "Institut Universitaire Siantou (Groupe Siantou)",
+      "ville": "Yaoundé",
+      "categorie": "Grand IPES historique (Groupe I MINESUP)",
+      "points_cles": "BTS, Licence Pro, Master Pro en Gestion, Informatique, Tourisme, BTP"
+    },
+    {
+      "nom": "PKFokam Institute of Excellence",
+      "ville": "Yaoundé",
+      "categorie": "IPES sélectif d'excellence (bilingue)",
+      "points_cles": "Ingénierie, Informatique, Finance & Entrepreneuriat (standards américains)"
+    },
+    {
+      "nom": "Biaka University Institute of Buea (BUIB)",
+      "ville": "Buea (Sud-Ouest)",
+      "categorie": "IPES anglophone de référence",
+      "points_cles": "Health Sciences (Nursing, Midwifery, Pharmacy Tech), Management, Education"
+    },
+    {
+      "nom": "Jacky Felly Nafack Hightech University Institute (JFN-HUI)",
+      "ville": "Douala",
+      "categorie": "IPES technologique & ingénierie",
+      "points_cles": "Informatique, Génie Civil, Management, parcours ingénieur & double diplôme"
+    },
+    {
+      "nom": "SUP DE CO Yaoundé / IME Douala / Institut Samba Supérieur",
+      "ville": "Yaoundé / Douala",
+      "categorie": "Grands IPES spécialisés & généralistes",
+      "points_cles": "Commerce, Finance, Gestion, Informatique, BTS / Licence Pro / Master Pro"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "source": "OrientaCM — Guide complet de l'orientation scolaire, universitaire et professionnelle au Cameroun (MINEDUB, MINESEC, MINESUP, MINEFOP, MINSANTE — 2025–2026)",
+    "derniere_mise_a_jour": "2026"
+  },
+  "architecture_systeme_educatif": {
+    "resume": "Le Cameroun dispose d'un système éducatif bilingue unique composé de deux sous-systèmes officiels (Francophone et Anglophone), complétés par la formation professionnelle (MINEFOP) et supervisés par 4 ministères clés : MINEDUB (primaire), MINESEC (secondaire général, technique et normal), MINESUP (enseignement supérieur public et privé) et MINEFOP (formation professionnelle qualifiante).",
+    "francophone": [
+      "Primaire (6 ans) : SIL → CM2 → Certificat d'Études Primaires (CEP).",
+      "Secondaire 1er cycle (4 ans) : 6ème → 3ème → BEPC (enseignement général) ou CAP (enseignement technique industriel/commercial).",
+      "Secondaire 2nd cycle (3 ans) : Seconde → Première (Probatoire) → Terminale → Baccalauréat (Général : A, C, D, TI, SH ; Technique : E, F1–F8, IH, CG, ACA, ACC, FIG, ESF) ou Brevet de Technicien (BT).",
+      "Supérieur (LMD) : BTS/DUT (Bac+2), Licence / Licence Pro (Bac+3), Master / Ingénieur (Bac+5), Doctorat/PhD (Bac+8), CPGE (2 ans prépa grandes écoles)."
+    ],
+    "anglophone": [
+      "Primary (6 years): Class 1 → Class 6 → First School Leaving Certificate (FSLC).",
+      "Secondary 1st Cycle (5 years): Form 1 → Form 5 → GCE Ordinary Level (GCE O-Level) or Technical GCE O-Level.",
+      "High School / 2nd Cycle (2 years): Lower Sixth → Upper Sixth → GCE Advanced Level (GCE A-Level — Science, Arts, Commercial, Technical).",
+      "Higher Education: HND (2 years), Bachelor's Degree / B.Sc / B.Eng / B.Tech (3–4 years), Master's (1–2 years), PhD."
+    ],
+    "passerelles_et_bilinguisme": "Les deux sous-systèmes sont reconnus de façon équivalente au Cameroun : un titulaire du GCE A-Level peut intégrer une université francophone ou un BTS/CPGE, et un bachelier francophone peut intégrer Buea, Bamenda, un HND ou un Bachelor anglophone. Le bilinguisme FR/EN est un atout majeur sur le marché de l'emploi."
+  },
+  "guide_series_secondaire": [
+    {
+      "id": "SERIE-C",
+      "nom": "Série C (Mathématiques & Sciences Physiques) — Enseignement Général FR",
+      "matieres_cles": "Mathématiques, Physique, Chimie, Informatique",
+      "profil_adapte": "Élèves solides en raisonnement logique, calcul, maths et sciences physiques dès la 3ème/Seconde.",
+      "debouches_post_bac": "CPGE, Polytechnique (ENSPY/ENSPD/ENSPM), Ingénierie (Informatique, Génie Civil, Électrique, Aéronautique, Data Science), Statistique (ISSEA), Architecture, Actuariat, Finance quantitative, Médecine/Pharmacie."
+    },
+    {
+      "id": "SERIE-D",
+      "nom": "Série D (Sciences de la Vie et de la Terre & Maths) — Enseignement Général FR",
+      "matieres_cles": "SVT, Chimie, Physique, Mathématiques",
+      "profil_adapte": "Élèves attirés par la biologie, la santé, l'agronomie, l'environnement, tout en gardant un bon niveau en maths/physique.",
+      "debouches_post_bac": "Médecine, Pharmacie, Odontostomatologie (FMSB/FMSP/UdM), Sciences Infirmières (IDE), Agronomie (FASA), Agro-industrie (ENSAI), Biotechnologies, Génie Civil, Informatique, Géologie, Vétérinaire (ESMV)."
+    },
+    {
+      "id": "SERIE-TI",
+      "nom": "Série TI (Technologies de l'Information) — Enseignement Général FR",
+      "matieres_cles": "Informatique, Algorithmique, Réseaux/Systèmes, Mathématiques, Physique",
+      "profil_adapte": "Élèves passionnés par le code, les systèmes numériques, le web, la cybersécurité et les technologies.",
+      "debouches_post_bac": "Génie Logiciel, Cybersécurité, Réseaux & Télécoms (SUP'PTIC, IAI, Polytechnique), Data/IA, Infographie/Multimédia, BTS/Licence Pro Informatique, Cycles Ingénieurs TIC."
+    },
+    {
+      "id": "SERIE-A4",
+      "nom": "Série A4 (Lettres, Langues & Philosophie : Allemand, Espagnol, Arabe, Chinois, Italien) — Enseignement Général FR",
+      "matieres_cles": "Français, Philosophie, Langues vivantes, Histoire-Géographie",
+      "profil_adapte": "Élèves à l'aise à l'écrit, à l'oral, en langues étrangères, analyse de textes, culture générale et sciences humaines.",
+      "debouches_post_bac": "Droit & Sciences Politiques (FSJP), Journalisme & Communication (ESSTIC), Relations Internationales (IRIC), Traduction/Interprétation (ASTI Buea), Enseignement (ENS), Marketing, RH, Tourisme & Hôtellerie, Administration (ENAM)."
+    },
+    {
+      "id": "SERIE-TECH-IND",
+      "nom": "Séries Techniques Industrielles (E, F1, F2, F3, F4, F5, F8, IH) — Lycées Techniques FR",
+      "matieres_cles": "E (Maths-Tech), F1 (Mécanique), F2 (Électronique), F3 (Électrotechnique), F4 (Génie Civil/BTP), F5 (Chimie), F8 (Médico-Social), IH (Mode/Habillement)",
+      "profil_adapte": "Élèves pragmatiques qui aiment la pratique technique, les chantiers, les machines, l'électricité ou le paramédical.",
+      "debouches_post_bac": "Accès direct très recherché en IUT (Douala, Bandjoun, Ngaoundéré), ENSET, ENSTP, BTS industriels, Cycles Ingénieurs (Polytechnique, UCAC-ICAM, IUC), insertion professionnelle rapide dès Bac+2."
+    },
+    {
+      "id": "SERIE-TECH-COM",
+      "nom": "Séries Commerciales & Gestion (CG, ACA, ACC, FIG, ESF / ex-G1, G2, G3)",
+      "matieres_cles": "Comptabilité, Fiscalité, Gestion, Commerce/Vente, Secrétariat/Administration, Économie",
+      "profil_adapte": "Élèves organisés, intéressés par les chiffres de gestion, l'entreprise, le commerce, la banque ou l'administration.",
+      "debouches_post_bac": "Comptabilité-Audit-Contrôle, Banque & Finance, ESSEC, Douane-Transit & Logistique, Marketing Digital, Gestion des RH, Secrétariat de Direction, Entrepreneuriat, BTS/Licence Pro/Master Gestion."
+    },
+    {
+      "id": "SERIE-GCE",
+      "nom": "Système Anglophone (GCE O-Level → Lower/Upper Sixth → GCE A-Level)",
+      "matieres_cles": "Science (S1–S5: Maths, Physics, Chemistry, Biology, Further Maths, Computer Science) | Arts (A1–A5: Literature, History, Geography, Economics, French) | Commercial (Accounting, Commerce, Economics)",
+      "profil_adapte": "Choisir 3 à 5 matières au GCE A-Level alignées avec la filière universitaire visée (ex. Bio+Chem+Phys pour Medicine/Nursing ; Maths+Phys+CS pour Engineering/IT ; Econ+Acct+Maths pour Finance).",
+      "debouches_post_bac": "Université de Buea, Université de Bamenda, HND/B-Tech/Bachelor dans les IPES anglophones et bilingues, grandes écoles nationales et universités internationales."
+    }
+  ],
+  "alternatives_sans_bac_et_reorientation": {
+    "resume": "Ne pas avoir le Bac (ou rencontrer un échec au BEPC/Probatoire) ne ferme pas l'avenir au Cameroun : plusieurs voies professionnelles qualifiantes et passerelles officielles permettent d'apprendre un métier rentable ou de reprendre les études.",
+    "voies_concretes": [
+      "Formations professionnelles MINEFOP (CQP — Certificat de Qualification Professionnelle, DQP — Diplôme de Qualification Professionnelle, BQP) : durée 6 mois à 2 ans dans les centres publics (CFPE, CFPM) et centres privés agréés MINEFOP (Développement web/infographie, Électricité bâtiment, Froid & Climatisation, Mécanique auto/engins, Plomberie, Soudure, Couture/Stylisme, Cuisine/Pâtisserie, Secrétariat bureautique, Agriculture/Élevage).",
+      "Enseignement technique (CAP après 3ème/4ème, puis Probatoire/BT ou Bac technique) : permet de rebondir vers un métier concret tout en gardant la porte ouverte au BTS.",
+      "Capacité en Droit (2 ans dans les universités d'État, accessible sans le Bac sous conditions d'âge/niveau) : donne l'équivalent du Bac pour accéder en Licence de Droit et passer certains concours.",
+      "Concours accessibles niveau BEPC / GCE O-Level : ENIEG (Instituteurs), ENIET, Aide-Soignant / Agent Technique Médico-Sanitaire (MINSANTE), concours Forces de Défense et de Sécurité.",
+      "Candidat libre (OBC / GCE Board) : possibilité de repasser le Probatoire, le Bac ou le GCE A-Level tout en suivant une formation courte certifiante (informatique, langue, permis, métier pratique) pour ne pas perdre l'année."
+    ]
+  },
+  "grands_concours_cameroun": {
+    "resume": "Les concours officiels au Cameroun sont organisés principalement par le MINESUP (Grandes Écoles universitaires), le MINFOPRA (Fonction publique / ENAM), le MINSANTE (Écoles de santé), le MINESEC (ENIEG/ENIET) et le MINDEF/DGSN (Armée/Police). Les dates exactes changent chaque année : vérifier les arrêtés d'ouverture officiels.",
+    "par_niveau": [
+      "Niveau BEPC / GCE O-Level : ENIEG (Instituteurs), ENIET, MINSANTE (Aides-Soignants, Agents Techniques Médico-Sanitaires), Police (Gardiens de la Paix), Gendarmerie/Armée (Élèves Gendarmes/Soldats).",
+      "Niveau Baccalauréat / GCE A-Level : Médecine/Pharmacie/Odontostomatologie (Examen National d'Aptitude MINESUP pour FMSB, FMSP, UdM, etc.), Polytechnique (ENSPY Yaoundé, ENSPD Douala, ENSPM Maroua, NAHPI Bamenda), ENSTP (Travaux Publics), SUP'PTIC (Télécoms/TIC), IUT (Douala, Bandjoun, Ngaoundéré, Mbalmayo), ESSEC (Douala/Garoua), ESSTIC (Journalisme/Com), FASA (Agronomie Dschang), ENSAI/EGCIM (Ngaoundéré), ENS/ENSET (1er cycle), MINSANTE (Infirmiers Diplômés d'État — IDE, Techniciens de Laboratoire/Pharmacie), IAI-Cameroun, ISSEA (Statistique), EMIA (Officiers), ENAM (Cycle B).",
+      "Niveau Licence / Master (Bac+3/+5) : ENAM Cycle A (Administration Générale, Magistrature, Impôts, Douanes, Trésor, Prix), IRIC (Diplomatie, Relations Internationales, Banque-Monnaie-Finance), ENS/ENSET (2nd cycle Professeurs des Lycées), ISSEA (Ingénieurs Statisticiens Économistes)."
+    ],
+    "conseils_preparation": "Commencer 4 à 6 mois avant la date habituelle (juin–octobre pour la majorité des concours MINESUP/MINSANTE), travailler sur les anciennes épreuves (annales), soigner le dossier administratif tôt (acte de naissance certifié, relevés/diplômes certifiés, certificat médical, quittance de droits de concours) et viser 2 à 3 concours complémentaires (plan A + plan B)."
+  },
+  "bourses_et_etudes_etranger": {
+    "bourses_locales_et_cooperation": [
+      "Prime d'excellence académique / bourses nationales MINESUP : attribuées aux meilleurs étudiants des universités d'État et grandes écoles selon les critères annuels du MINESUP.",
+      "Bourses de coopération bilatérale gérées via le MINESUP (minesup.gov.cm) : Maroc (AMCI), Chine (CSC), Russie, Turquie (Türkiye Bursları), Algérie, Tunisie, Égypte, Inde, Japon — appels publiés chaque année sur le site du MINESUP et par communiqués officiels.",
+      "Bourses privées & fondations : Mastercard Foundation Scholars Program (universités partenaires en Afrique, Europe et Amérique du Nord), bourses internes au mérite de certains grands IPES (ex. PKFokam, IUSJC, ICT University)."
+    ],
+    "etudes_etranger_etapes": [
+      "France (Campus France Cameroun — Yaoundé & Douala) : calendrier Études en France généralement d'octobre à décembre/janvier pour la rentrée suivante ; pièces clés : relevés Seconde/Première/Terminale/Bac, test de français (TCF si requis), projet d'études cohérent, entretien Campus France, puis demande de visa (preuve de ressources / AVI).",
+      "Canada / Québec : demande d'admission (janvier–mars), CAQ (pour le Québec), permis d'études fédéral, bourses d'exemption des frais majorés (selon quotas/programmes).",
+      "Allemagne (DAAD / Uni-Assist) : frais universitaires publics quasi gratuits, mais compte bloqué (Sperrkonto) requis + niveau B2/C1 allemand ou programmes en anglais (IELTS/TOEFL).",
+      "Royaume-Uni / USA / Europe : bourses Chevening (Master), Erasmus Mundus (Master Europe), Fulbright (USA) — préparer IELTS/TOEFL et dossiers 9 à 12 mois à l'avance."
+    ]
+  },
+  "equivalences_et_demarches_officielles": {
+    "verification_agrement_ipes": "Avant de payer une inscription dans un IPES ou un centre de formation : vérifier son arrêté d'autorisation d'ouverture sur minesup.gov.cm (pour le supérieur) ou minefop.gov.cm (pour les centres professionnels), et demander le nom de l'Université d'État de tutelle académique qui signe le diplôme.",
+    "equivalence_diplome_minesup": "Pour faire reconnaître un diplôme étranger au Cameroun, déposer un dossier de demande d'équivalence auprès du MINESUP (Commission Nationale d'Évaluation des Formations Dispensées à l'Étranger — CNEFDE) : demande timbrée, copies certifiées du diplôme et relevés de notes, traduction officielle si hors FR/EN, preuve d'accréditation de l'école étrangère et justificatifs de séjour/scolarité.",
+    "authentification_diplomes": "Les relevés et diplômes du secondaire francophone (BEPC, Probatoire, Baccalauréat) sont authentifiés par l'Office du Baccalauréat du Cameroun (OBC — obc.cm). Ceux du sous-système anglophone (GCE O-Level et A-Level) sont authentifiés par le Cameroon GCE Board (Buea — camgceboard.com). Les diplômes BTS/HND relèvent du MINESUP (DAUQ / examensdauq.com)."
+  },
+  "methode_orientation_et_reussite": {
+    "methode_4_criteres": [
+      "1. Forces scolaires réelles : identifier les 2–3 matières où l'élève performe naturellement sans blocage.",
+      "2. Centres d'intérêt & style de travail : terrain/pratique (chantier, hôpital, atelier), bureau/analyse (code, finance, droit) ou relationnel/créatif (communication, management, enseignement).",
+      "3. Débouchés réels au Cameroun : privilégier les métiers qui recrutent ou permettent l'auto-emploi (santé, tech/numérique, BTP, agro-industrie, finance/audit, logistique, énergie, métiers techniques qualifiés).",
+      "4. Contraintes pratiques : budget familial (50 000 FCFA/an en université d'État vs 300 000–3 000 000 FCFA/an en IPES), ville, durée d'études souhaitée (court 2 ans vs long 5 ans)."
+    ],
+    "reussite_examens": "Plan de révision efficace (BEPC, Probatoire, Bac, GCE, Concours) : répartir 70 % du temps sur les matières à fort coefficient, traiter des annales chronométrées chaque semaine, faire des fiches synthétiques d'erreurs fréquentes, et sécuriser les matières « bonus » (langues, informatique, épreuves pratiques)."
+  }
+}

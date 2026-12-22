@@ -1,0 +1,21 @@
+# Environnement virtuel & secrets
+.venv/
+.env
+*.pyc
+__pycache__/
+
+# Base vectorielle locale, cache embeddings & base SQLite
+chroma_ipes_db/
+.cache/
+staticfiles/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite3
+data/*.sqlite3-shm
+data/*.sqlite3-wal
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/

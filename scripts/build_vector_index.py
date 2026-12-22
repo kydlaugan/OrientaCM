@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import sys
 import time
@@ -89,10 +90,8 @@ def main() -> None:
 
     client = chromadb.PersistentClient(path=Config.CHROMA_PERSIST_DIR)
     # Recréation propre si les dimensions/modèles ont changé
-    try:
+    with contextlib.suppress(Exception):
         client.delete_collection(name=Config.CHROMA_COLLECTION)
-    except Exception:
-        pass
     collection = client.get_or_create_collection(
         name=Config.CHROMA_COLLECTION,
         metadata={"hnsw:space": "cosine"},

@@ -6,8 +6,8 @@ import threading
 import time
 from typing import Any
 
-from services.ipes_service import IPESKnowledgeTools
 from services.agent_service import OrientationAgent
+from services.ipes_service import IPESKnowledgeTools
 from services.recommendation_engine import AcademicRecommendationEngine
 
 

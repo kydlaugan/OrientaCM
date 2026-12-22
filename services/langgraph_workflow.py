@@ -939,9 +939,16 @@ class OrientationLangGraph:
                 })
 
         needs_web = bool(state.get("needs_web_search"))
-        if not needs_web and state.get("enable_web_search", Config.ENABLE_WEB_SEARCH):
-            if len(local_rag_hits) < 2 and len(public_univ_hits) == 0 and len(school_guide_hits) == 0 and len(ipes_matches) == 0 and ipes_detail is None:
-                needs_web = True
+        if (
+            not needs_web
+            and state.get("enable_web_search", Config.ENABLE_WEB_SEARCH)
+            and len(local_rag_hits) < 2
+            and len(public_univ_hits) == 0
+            and len(school_guide_hits) == 0
+            and len(ipes_matches) == 0
+            and ipes_detail is None
+        ):
+            needs_web = True
 
         steps = list(state.get("graph_steps") or [])
         steps.append("explore_local_rag")

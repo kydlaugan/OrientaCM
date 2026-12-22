@@ -289,9 +289,8 @@ class HybridRetriever:
         meta = chunk.get("metadata", {})
         if doc_type and chunk.get("doc_type") != doc_type:
             return False
-        if region:
-            if not region_matches(region, str(meta.get("region", ""))):
-                return False
+        if region and not region_matches(region, str(meta.get("region", ""))):
+            return False
         if ville:
             c_ville = normalize_text(str(meta.get("ville", "")))
             c_text = normalize_text(chunk.get("text", "")[:250])
@@ -303,10 +302,7 @@ class HybridRetriever:
             dipls = [normalize_text(d) for d in meta.get("diplomes", []) if d]
             if not any(d_norm in d or d in d_norm for d in dipls):
                 return False
-        if langue:
-            if not language_matches(langue, meta.get("langues", [])):
-                return False
-        return True
+        return not langue or language_matches(langue, meta.get("langues", []))
 
     def _bm25_search(
         self,
@@ -384,7 +380,7 @@ class HybridRetriever:
                 res = self.chroma_collection.query(query_texts=[query], **kwargs)
             ids = res.get("ids", [[]])[0]
             dists = res.get("distances", [[]])[0]
-            return [(cid, round(1.0 / (1.0 + max(0.0, d)), 4)) for cid, d in zip(ids, dists)]
+            return [(cid, round(1.0 / (1.0 + max(0.0, d)), 4)) for cid, d in zip(ids, dists, strict=False)]
         except Exception:
             return []
 

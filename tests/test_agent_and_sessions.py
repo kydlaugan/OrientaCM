@@ -12,8 +12,8 @@ from unittest.mock import MagicMock, patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from services.ipes_service import IPESKnowledgeTools
 from services.agent_service import OrientationAgent, SessionStore
+from services.ipes_service import IPESKnowledgeTools
 from services.retriever_service import HybridRetriever
 
 

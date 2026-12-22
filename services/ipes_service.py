@@ -92,21 +92,18 @@ class IPESKnowledgeTools:
         for ip in self.ipes_list:
             if reg_n and not region_matches(region, ip["region"]):
                 continue
-            if vil_n:
-                if (
-                    vil_n not in normalize_text(ip["ville"])
-                    and vil_n not in normalize_text(ip["quartier_adresse"])
-                ):
-                    continue
-            if dip_n:
-                if not any(dip_n in normalize_text(d) for d in ip["diplomes_offerts"]):
-                    continue
-            if dom_n:
-                if not any(dom_n in normalize_text(d) for d in ip["domaines"]):
-                    continue
-            if lan_n:
-                if not language_matches(langue, ip["langues"]):
-                    continue
+            if (
+                vil_n
+                and vil_n not in normalize_text(ip["ville"])
+                and vil_n not in normalize_text(ip["quartier_adresse"])
+            ):
+                continue
+            if dip_n and not any(dip_n in normalize_text(d) for d in ip["diplomes_offerts"]):
+                continue
+            if dom_n and not any(dom_n in normalize_text(d) for d in ip["domaines"]):
+                continue
+            if lan_n and not language_matches(langue, ip["langues"]):
+                continue
 
             score = 1.0
             if kw_tokens:
@@ -114,9 +111,9 @@ class IPESKnowledgeTools:
                 tok_set = self._ipes_token_sets[ip["id"]]
                 denom_n = normalize_text(ip["denomination"] + " " + ip["sigle"])
 
-                def _tok_in_ipes(t: str) -> bool:
+                def _tok_in_ipes(t: str, _tok_set: set[str] = tok_set, _blob: str = blob) -> bool:
                     # Évite les faux positifs sur les sigles courts (ex: 'ia', 'rh') à l'intérieur d'autres mots
-                    return (t in tok_set) if len(t) <= 3 else (t in blob)
+                    return (t in _tok_set) if len(t) <= 3 else (t in _blob)
 
                 exact_hits = sum(1 for t in kw_tokens if _tok_in_ipes(t))
                 syn_hits = sum(1 for t in kw_expanded if t not in kw_tokens and _tok_in_ipes(t))
@@ -196,8 +193,8 @@ class IPESKnowledgeTools:
             if len(qn) >= 3 and qn in dn:
                 scored.append((10.0 + len(qn) / max(1, len(dn)), ip))
             elif q_toks:
-                def _match_tok(t: str) -> bool:
-                    return (t in dn_toks) if len(t) <= 3 else (t in dn)
+                def _match_tok(t: str, _dn_toks: set[str] = dn_toks, _dn: str = dn) -> bool:
+                    return (t in _dn_toks) if len(t) <= 3 else (t in _dn)
 
                 hits = sum(1 for t in q_toks if _match_tok(t))
                 ratio = hits / len(q_toks)

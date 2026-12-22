@@ -12,7 +12,6 @@ sys.path.insert(0, str(ROOT))
 from config import Config
 from services.retriever_service import HybridRetriever
 
-
 CHROMA_READY = (Path(Config.CHROMA_PERSIST_DIR) / "chroma.sqlite3").exists()
 
 

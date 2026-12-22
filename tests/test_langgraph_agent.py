@@ -10,8 +10,8 @@ from unittest.mock import MagicMock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from services.ipes_service import IPESKnowledgeTools
 from services.agent_service import OrientationAgent
+from services.ipes_service import IPESKnowledgeTools
 from services.langgraph_workflow import OrientationLangGraph
 from services.retriever_service import HybridRetriever
 from services.web_search_service import CameroonWebSearchService

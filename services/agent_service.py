@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-from collections import OrderedDict
 import json
 import re
 import threading
 import uuid
+from collections import OrderedDict
 from typing import Any
 
 from config import Config
-from services.retriever_service import normalize_text
 from services.ipes_service import IPESKnowledgeTools
+from services.retriever_service import normalize_text
 
 # Profils d'orientation post-Terminale camerounaise (utilisés pour le guidage hors-ligne / fallback)
 BAC_SERIES_PROFILES: dict[str, dict[str, Any]] = {
@@ -591,9 +591,11 @@ class OrientationAgent:
         req = Config.LLM_PROVIDER
         if req == "gemini" and Config.GEMINI_API_KEY and Config.GEMINI_API_KEY != "your_gemini_api_key_here":
             return "gemini"
-        if req in ("openai", "ollama"):
-            if req == "ollama" or (Config.OPENAI_API_KEY and Config.OPENAI_API_KEY != "your_openai_api_key_here"):
-                return req
+        if req in ("openai", "ollama") and (
+            req == "ollama"
+            or (Config.OPENAI_API_KEY and Config.OPENAI_API_KEY != "your_openai_api_key_here")
+        ):
+            return req
         # Si aucune clé API valide n'est présente, bascule proprement en mode hors-ligne
         return "offline"
 
@@ -896,6 +898,7 @@ class OrientationAgent:
         direct_synthesis: bool = False,
     ):
         import time
+
         from google.genai import types
 
         client = self._get_gemini_client()
@@ -1303,6 +1306,7 @@ class OrientationAgent:
         sources: list[dict[str, Any]],
     ) -> str:
         import time
+
         from google.genai import types
 
         client = self._get_gemini_client()

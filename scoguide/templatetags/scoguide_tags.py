@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from pathlib import Path
 
 from django import template
@@ -17,8 +18,6 @@ def asset_url(filename: str) -> str:
     candidate = Path(settings.BASE_DIR) / "scoguide" / "static" / filename
     version = "1"
     if candidate.is_file():
-        try:
+        with contextlib.suppress(OSError):
             version = str(int(candidate.stat().st_mtime))
-        except OSError:
-            pass
     return f"{base_url}?v={version}"

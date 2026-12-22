@@ -1,0 +1,23 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = [
+    ".cache",
+    "chroma_ipes_db",
+    "data",
+    "rag_data",
+    "scoguide/migrations",
+    "staticfiles",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501",   # Long lines in French copy / prompts are acceptable
+    "SIM108", # Explicit if/else is often clearer than ternary
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E402"]
+"scripts/*.py" = ["E402"]
+"scoguide/runtime.py" = ["B008"]

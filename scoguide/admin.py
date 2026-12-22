@@ -3,7 +3,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
-from scoguide.models import ChatMessage, Conversation, ScoGuideUser, StudentOrientationProfile
+from scoguide.models import ChatMessage, Concours, Conversation, ScoGuideUser, StudentOrientationProfile
 
 
 @admin.register(ScoGuideUser)
@@ -59,3 +59,22 @@ class StudentOrientationProfileAdmin(admin.ModelAdmin):
     list_display = ("user", "updated_at")
     search_fields = ("user__email", "user__full_name")
     readonly_fields = ("updated_at",)
+
+
+@admin.register(Concours)
+class ConcoursAdmin(admin.ModelAdmin):
+    list_display = ("nom", "niveau", "ville", "periode_habituelle", "is_web_discovered", "last_synced_at")
+    list_filter = ("niveau", "is_web_discovered")
+    search_fields = ("nom", "domaine", "tutelle", "ville", "series")
+    readonly_fields = ("id", "created_at", "updated_at", "last_synced_at")
+    actions = ["sync_from_web_action"]
+
+    @admin.action(description="Synchroniser les concours depuis le Web (MINESUP / portails officiels)")
+    def sync_from_web_action(self, request, queryset):
+        from services.concours_sync_service import sync_concours_from_web
+
+        stats = sync_concours_from_web()
+        self.message_user(
+            request,
+            f"Synchronisation terminée : {stats['seeded']} base officielle, {stats['web_upserted']} issus du web (total : {stats['total_db']}).",
+        )

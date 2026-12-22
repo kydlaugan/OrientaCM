@@ -11,7 +11,6 @@ Articule les 6 dimensions du cadre décisionnel (Mémoire DIPES II) :
 
 from __future__ import annotations
 
-import base64
 import json
 import math
 import re
@@ -666,7 +665,7 @@ CONCOURS_CATALOG: list[dict[str, Any]] = [
 def _cosine(v1: list[float], v2: list[float]) -> float:
     if not v1 or not v2 or len(v1) != len(v2):
         return 0.0
-    dot = sum(a * b for a, b in zip(v1, v2))
+    dot = sum(a * b for a, b in zip(v1, v2, strict=True))
     n1 = math.sqrt(sum(a * a for a in v1))
     n2 = math.sqrt(sum(b * b for b in v2))
     return dot / (n1 * n2) if n1 > 0.0 and n2 > 0.0 else 0.0
@@ -1572,24 +1571,80 @@ class AcademicRecommendationEngine:
         items = [c for c in CONCOURS_CATALOG if not nv or c["niveau"] == nv]
         return {"total": len(items), "concours": items}
 
-    def get_universities_payload(self, region: str = "", category: str = "") -> dict[str, Any]:
+    def get_universities_payload(
+        self,
+        region: str = "",
+        category: str = "",
+        query: str = "",
+        domaine: str = "",
+        diplome: str = "",
+        langue: str = "",
+        page: int = 1,
+        per_page: int = 6,
+        limit: int | None = None,
+    ) -> dict[str, Any]:
         reg_n = normalize_region(region)
         cat_n = normalize_text(category)
+        q_n = normalize_text(query)
+        safe_page = max(1, int(page or 1))
+        safe_per_page = max(1, min(int(limit if limit is not None else (per_page or 6)), 120))
+
+        all_public = list(self.universities_data.get("universites_etat", []))
         public_list = []
         if cat_n in ("", "all", "public"):
-            for u in self.universities_data.get("universites_etat", []):
+            for u in all_public:
                 if reg_n and normalize_region(u.get("region", "")) != reg_n:
                     continue
+                if q_n:
+                    blob = normalize_text(
+                        " ".join([
+                            str(u.get("nom", "")),
+                            str(u.get("sigle", "")),
+                            str(u.get("ville", "")),
+                            str(u.get("region", "")),
+                            " ".join(u.get("facultes", []) or []),
+                            " ".join(u.get("grandes_ecoles_instituts", []) or []),
+                        ])
+                    )
+                    if q_n not in blob:
+                        continue
                 public_list.append(u)
 
         ipes_list = []
+        ipes_matched = 0
+        ipes_total_pages = 1
         if cat_n in ("", "all", "ipes"):
-            ipes_list = self.tools.search_ipes(region=region, limit=25).get("resultats", [])
+            if q_n or region or domaine or diplome or langue:
+                search_res = self.tools.search_ipes(
+                    mot_cle=query,
+                    region=region,
+                    domaine=domaine,
+                    diplome=diplome,
+                    langue=langue,
+                    limit=500,
+                )
+                all_matched = search_res.get("resultats", [])
+                ipes_matched = int(search_res.get("total_trouve", len(all_matched)))
+            else:
+                all_matched = self.tools.ipes_list
+                ipes_matched = len(all_matched)
 
+            ipes_total_pages = max(1, (ipes_matched + safe_per_page - 1) // safe_per_page)
+            safe_page = min(safe_page, ipes_total_pages)
+            start_idx = (safe_page - 1) * safe_per_page
+            ipes_list = all_matched[start_idx : start_idx + safe_per_page]
+
+        stats = self.tools.summary_stats
         return {
             "public_count": len(public_list),
             "public_universities": public_list,
             "ipes_total_national": len(self.tools.ipes_list),
+            "ipes_matched_count": ipes_matched,
+            "ipes_page": safe_page,
+            "ipes_per_page": safe_per_page,
+            "ipes_total_pages": ipes_total_pages,
             "ipes_sample": ipes_list,
+            "domains_list": list(stats.get("ipes_by_domain", {}).keys()),
+            "diplomas_list": list(stats.get("ipes_by_diploma", {}).keys()),
             "region_counts": {r: sum(len(v) for v in cities.values()) for r, cities in self.tools.by_region_city.items()},
         }

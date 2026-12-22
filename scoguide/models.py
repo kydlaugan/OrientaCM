@@ -39,7 +39,7 @@ class ScoGuideUserManager(BaseUserManager["ScoGuideUser"]):
         bac_series: str = "",
         is_active: bool = True,
         **extra_fields: Any,
-    ) -> "ScoGuideUser":
+    ) -> ScoGuideUser:
         clean_email = normalize_email(email)
         clean_name = (full_name or "").strip()
         if not EMAIL_REGEX.match(clean_email):
@@ -74,7 +74,7 @@ class ScoGuideUserManager(BaseUserManager["ScoGuideUser"]):
         full_name: str = "Administrateur ScoGuide",
         password: str | None = None,
         **extra_fields: Any,
-    ) -> "ScoGuideUser":
+    ) -> ScoGuideUser:
         extra_fields["is_staff"] = True
         extra_fields["is_superuser"] = True
         return self.create_user(
@@ -102,6 +102,7 @@ class ScoGuideUser(AbstractBaseUser, PermissionsMixin):
     bac_series = models.CharField("Série / Niveau", max_length=40, blank=True, default="")
     is_active = models.BooleanField("Compte actif", default=True)
     is_staff = models.BooleanField("Accès admin Django", default=False)
+    token_version = models.PositiveIntegerField("Version des jetons", default=1)
     created_at = models.DateTimeField("Créé le", auto_now_add=True)
     updated_at = models.DateTimeField("Mis à jour le", auto_now=True)
     last_login_at = models.DateTimeField("Dernière connexion", null=True, blank=True)
@@ -271,4 +272,67 @@ class StudentOrientationProfile(models.Model):
             "profile": self.profile_data if isinstance(self.profile_data, dict) else {},
             "analysis": self.analysis_data if isinstance(self.analysis_data, dict) else {},
             "updated_at": self.updated_at.replace(microsecond=0).isoformat() if self.updated_at else "",
+        }
+
+
+class Concours(models.Model):
+    """Concours nationaux camerounais stockés en base (référentiel officiel + veille web)."""
+
+    NIVEAU_CHOICES = [
+        ("bepc", "BEPC / CAP / GCE O-Level"),
+        ("bac", "Bac / GCE A-Level"),
+        ("licence", "Licence / Master"),
+        ("autre", "Autre niveau"),
+    ]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    slug = models.SlugField("Identifiant unique", max_length=120, unique=True)
+    nom = models.CharField("Nom du concours", max_length=220)
+    niveau = models.CharField("Niveau", max_length=24, choices=NIVEAU_CHOICES, default="bac")
+    niveau_label = models.CharField("Libellé niveau", max_length=100, default="Bac / GCE A-Level")
+    series = models.CharField("Séries / diplômes requis", max_length=220, blank=True, default="")
+    ville = models.CharField("Ville / Centres", max_length=160, blank=True, default="Cameroun")
+    domaine = models.CharField("Domaines", max_length=260, blank=True, default="")
+    periode_habituelle = models.CharField("Période / Session", max_length=140, blank=True, default="Selon arrêté annuel")
+    frais_dossier = models.CharField("Frais de dossier", max_length=120, blank=True, default="Selon arrêté officiel")
+    tutelle = models.CharField("Tutelle / Organisme", max_length=180, blank=True, default="MINESUP / Cameroun")
+    pieces_cles = models.TextField("Pièces clés / Résumé", blank=True, default="")
+    source_url = models.URLField("Lien source officiel", max_length=500, blank=True, default="")
+    is_web_discovered = models.BooleanField("Découvert par veille web", default=False)
+    last_synced_at = models.DateTimeField("Dernière synchronisation", null=True, blank=True)
+    created_at = models.DateTimeField("Créé le", auto_now_add=True)
+    updated_at = models.DateTimeField("Mis à jour le", auto_now=True)
+
+    class Meta:
+        db_table = "scoguide_concours"
+        ordering = ["is_web_discovered", "nom"]
+        indexes = [
+            models.Index(fields=["niveau"], name="idx_sg_conc_niveau"),
+            models.Index(fields=["is_web_discovered", "-updated_at"], name="idx_sg_conc_web_upd"),
+        ]
+        verbose_name = "Concours national"
+        verbose_name_plural = "Concours nationaux"
+
+    def __str__(self) -> str:
+        return self.nom
+
+    def serialize(self) -> dict[str, Any]:
+        return {
+            "id": self.slug,
+            "uuid": str(self.id),
+            "nom": self.nom,
+            "niveau": self.niveau,
+            "niveau_label": self.niveau_label,
+            "series": self.series,
+            "ville": self.ville,
+            "domaine": self.domaine,
+            "periode_habituelle": self.periode_habituelle,
+            "frais_dossier": self.frais_dossier,
+            "tutelle": self.tutelle,
+            "pieces_cles": self.pieces_cles,
+            "source_url": self.source_url,
+            "is_web_discovered": bool(self.is_web_discovered),
+            "last_synced_at": (
+                self.last_synced_at.replace(microsecond=0).isoformat() if self.last_synced_at else None
+            ),
         }

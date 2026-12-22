@@ -996,7 +996,7 @@
       accountLoggedInEl.classList.add("hidden");
       topbarUsersBtn.classList.add("hidden");
 
-      welcomeTitleEl.textContent = "Comment puis-je vous aider à vous orienter ?";
+      welcomeTitleEl.textContent = "De quoi as-tu besoin pour avancer ?";
     }
   }
 

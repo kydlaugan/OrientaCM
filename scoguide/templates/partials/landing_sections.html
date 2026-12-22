@@ -1,4 +1,27 @@
-      <!-- 1. CATALOGUE : ÉTABLISSEMENTS & PARCOURS À LA UNE (Style Imobbis sobre & épuré) -->
+{% load scoguide_tags %}
+      <!-- 0. BANDEAU CHIFFRES CLÉS MARINE (Contraste & rythme éditorial) -->
+      <section class="im-stats-band" aria-label="Chiffres clés de l'enseignement supérieur au Cameroun">
+        <div class="im-container im-stats-grid">
+          <div class="im-stat-item">
+            <strong class="im-stat-value">11</strong>
+            <span class="im-stat-label">Universités d'État publiques</span>
+          </div>
+          <div class="im-stat-item">
+            <strong class="im-stat-value">413</strong>
+            <span class="im-stat-label">IPES agréés par le MINESUP</span>
+          </div>
+          <div class="im-stat-item">
+            <strong class="im-stat-value">29</strong>
+            <span class="im-stat-label">Concours nationaux &amp; grandes écoles</span>
+          </div>
+          <div class="im-stat-item">
+            <strong class="im-stat-value">10</strong>
+            <span class="im-stat-label">Régions couvertes · FR &amp; EN</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. CATALOGUE : ÉTABLISSEMENTS & PARCOURS À LA UNE -->
       <section class="im-catalogue" id="etablissements">
         <div class="im-container">
           <div class="im-cat-head">
@@ -27,8 +50,8 @@
                 <span class="im-type-chip">Public</span>
               </div>
 
-              <div class="im-card-banner">
-                <span class="im-banner-kicker">Ngoa-Ekellé · Centre</span>
+              <div class="im-card-editorial-band">
+                <span class="im-editorial-kicker">Ngoa-Ekellé · Centre</span>
                 <strong>Sciences · Médecine (FMSB) · Polytechnique (ENSPY)</strong>
               </div>
 
@@ -71,8 +94,8 @@
                 <span class="im-type-chip">Privé</span>
               </div>
 
-              <div class="im-card-banner">
-                <span class="im-banner-kicker">Logbessou · Littoral</span>
+              <div class="im-card-editorial-band">
+                <span class="im-editorial-kicker">Logbessou · Littoral</span>
                 <strong>Ingénieur · BTS / HND · Commerce &amp; Digital</strong>
               </div>
 
@@ -115,8 +138,8 @@
                 <span class="im-type-chip">Concours</span>
               </div>
 
-              <div class="im-card-banner">
-                <span class="im-banner-kicker">Yaoundé · Concours National</span>
+              <div class="im-card-editorial-band">
+                <span class="im-editorial-kicker">Yaoundé · Concours National</span>
                 <strong>Génie Informatique · Civil · Électrique · Mécanique</strong>
               </div>
 
@@ -159,8 +182,8 @@
                 <span class="im-type-chip">Anglophone</span>
               </div>
 
-              <div class="im-card-banner">
-                <span class="im-banner-kicker">Molyko · Sud-Ouest</span>
+              <div class="im-card-editorial-band">
+                <span class="im-editorial-kicker">Molyko · Sud-Ouest</span>
                 <strong>Engineering (FET) · Health Sciences · ASTI</strong>
               </div>
 
@@ -200,11 +223,11 @@
                     <span class="im-badge">IPES Agréé MINESUP</span>
                   </div>
                 </div>
-                <span class="im-type-chip">Excellence</span>
+                <span class="im-type-chip">Privé</span>
               </div>
 
-              <div class="im-card-banner">
-                <span class="im-banner-kicker">Eyang · Yaoundé</span>
+              <div class="im-card-editorial-band">
+                <span class="im-editorial-kicker">Eyang · Yaoundé</span>
                 <strong>Ingénieur Informatique · Management · Prépa</strong>
               </div>
 
@@ -234,7 +257,7 @@
               </div>
             </article>
 
-            <!-- Carte 6 : Carte Pointillée Découverte (Signature Imobbis) -->
+            <!-- Carte 6 : Carte Pointillée Découverte -->
             <button type="button" class="im-card-more" data-lp-enter="explorer">
               <div class="im-more-circle">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
@@ -251,7 +274,7 @@
         </div>
       </section>
 
-      <!-- 2. COMMENT ÇA MARCHE (Fond blanc sobre — 3 étapes) -->
+      <!-- 2. COMMENT ÇA MARCHE (Fond blanc net — 3 étapes) -->
       <section class="im-band-white" id="comment-ca-marche">
         <div class="im-container">
           <div class="im-section-header">
@@ -270,19 +293,19 @@
             <article class="im-step-box">
               <span class="im-step-num">02</span>
               <h3>Importe ton bulletin &amp; budget</h3>
-              <p>Dépose une photo de ton bulletin ou saisis tes notes par matière. Le moteur repère tes forces cachées et respecte le budget familial.</p>
+              <p>Dépose une photo de ton bulletin ou saisis tes notes par matière. Repère tes points forts et explore des options adaptées à ton budget.</p>
             </article>
             <article class="im-step-box">
               <span class="im-step-num">03</span>
               <h3>Reçois ton bilan justifié</h3>
-              <p>Consulte tes cursus, Universités d'État et IPES recommandés avec 6 KPIs transparents, puis échange librement avec l'Assistant IA.</p>
+              <p>Découvre des formations et des établissements qui te correspondent, avec des explications claires. Tu peux aussi poser tes questions à l'assistant.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 3. EXPLORER PAR GRANDE FILIÈRE (Fond #F5F7FA — accès direct par domaine) -->
-      <section class="im-band-soft" id="filieres">
+      <!-- 3. EXPLORER PAR GRANDE FILIÈRE (Fond ivoire chaud — identité or & marine) -->
+      <section class="im-band-warm" id="filieres">
         <div class="im-container">
           <div class="im-section-header">
             <div>
@@ -347,7 +370,7 @@
         </div>
       </section>
 
-      <!-- 4. INVITÉ VS COMPTE PERSONNEL (Fond blanc sobre) -->
+      <!-- 4. INVITÉ VS COMPTE PERSONNEL (Fond blanc net) -->
       <section class="im-band-white" id="modes">
         <div class="im-container">
           <div class="im-section-header">
@@ -378,7 +401,7 @@
               <h3>Compte Personnel ScoGuide</h3>
               <p>Un accompagnement complet, chiffré et sauvegardé dans ton espace personnel.</p>
               <ul>
-                <li class="ok">Import automatique de bulletin (photo/CSV) &amp; forces cachées</li>
+                <li class="ok">Import de bulletin (photo/CSV) &amp; repérage de tes points forts</li>
                 <li class="ok">Recommandations personnalisées de cursus, universités et IPES (6 indicateurs)</li>
                 <li class="ok">Assistant IA qui connaît ton profil, tes notes et ton budget</li>
                 <li class="ok">Sauvegarde permanente de ton bilan et de tes discussions</li>
@@ -391,7 +414,7 @@
         </div>
       </section>
 
-      <!-- 5. QUESTIONS FRÉQUENTES (Fond #F5F7FA — accordéon natif sobre) -->
+      <!-- 5. QUESTIONS FRÉQUENTES (Fond #F5F7FA — accordéon natif) -->
       <section class="im-band-soft" id="faq">
         <div class="im-container">
           <div class="im-section-header">
@@ -404,15 +427,15 @@
           <div class="im-faq-grid">
             <details class="im-faq-item" open>
               <summary>ScoGuide est-il vraiment gratuit pour les élèves et parents ?</summary>
-              <p>Oui, la création de compte, l'import de bulletin, le bilan d'orientation à 6 KPIs et l'Assistant IA sont entièrement gratuits.</p>
+              <p>Oui, créer un compte, importer un bulletin, faire ton bilan et poser tes questions à l'assistant est entièrement gratuit.</p>
             </details>
             <details class="im-faq-item">
               <summary>Est-ce adapté au système anglophone (GCE) et aux élèves sans Bac ?</summary>
               <p>Oui. ScoGuide couvre les séries francophones (3ème/BEPC, A4, C, D, TI, E, F, CG…), le GCE O-Level / A-Level et les formations professionnalisantes MINEFOP sans Bac (CQP, DQP, Capacité en Droit).</p>
             </details>
             <details class="im-faq-item">
-              <summary>Comment le moteur détecte-t-il mes forces cachées ?</summary>
-              <p>Au lieu de s'arrêter à la moyenne générale, ScoGuide compare chaque matière et groupe de ton bulletin (Sciences, Pratique, Gestion, Lettres) pour révéler les pôles où tu excelles.</p>
+              <summary>Comment le bilan repère-t-il mes points forts ?</summary>
+              <p>ScoGuide prend en compte tes résultats dans chaque matière pour faire ressortir tes points forts, au-delà de ta moyenne générale.</p>
             </details>
             <details class="im-faq-item">
               <summary>Pourquoi créer un compte pour les recommandations personnalisées ?</summary>

@@ -14,7 +14,7 @@
             <h2>Crée ton compte pour débloquer tes recommandations personnalisées</h2>
             <p>
               En mode invité, tu peux poser librement tes questions d'information dans le <strong>Chat IA</strong>.
-              Pour analyser tes notes par groupe, révéler tes forces cachées et obtenir tes universités/IPES recommandés avec KPIs, crée un compte gratuit.
+              Pour faire ressortir tes points forts et découvrir des formations adaptées à ton parcours, crée un compte gratuit.
             </p>
             <div class="gate-actions">
               <button type="button" class="btn-primary-sg" id="gate-register-btn">Créer un compte gratuit</button>
@@ -45,6 +45,7 @@
           <div class="dash-ready hidden" id="dash-ready-content">
             <header class="dash-user-header">
               <div>
+                <span class="app-page-kicker">Ton espace personnel</span>
                 <h2 class="dash-greeting" id="dash-greeting">Mon bilan d'orientation</h2>
                 <div class="dash-profile-pills" id="dash-profile-pills"></div>
               </div>
@@ -57,22 +58,22 @@
             <!-- 4 KPIs synthétiques -->
             <div class="kpi-grid" id="dash-kpi-grid" aria-live="polite">
               <div class="kpi-card kpi-accent">
-                <span class="kpi-label">Meilleure adéquation</span>
+                <span class="kpi-label">Une piste pour toi</span>
                 <strong class="kpi-value" id="kpi-top-score">—</strong>
                 <span class="kpi-sub" id="kpi-top-cursus">—</span>
               </div>
               <div class="kpi-card">
-                <span class="kpi-label">Moyenne &amp; Pôle dominant</span>
+                <span class="kpi-label">Ta moyenne &amp; tes matières fortes</span>
                 <strong class="kpi-value" id="kpi-avg">—</strong>
                 <span class="kpi-sub" id="kpi-pole">—</span>
               </div>
               <div class="kpi-card">
-                <span class="kpi-label">Établissements compatibles</span>
+                <span class="kpi-label">Établissements adaptés</span>
                 <strong class="kpi-value" id="kpi-schools">—</strong>
                 <span class="kpi-sub" id="kpi-schools-sub">—</span>
               </div>
               <div class="kpi-card">
-                <span class="kpi-label">Employabilité marché CM</span>
+                <span class="kpi-label">Perspectives professionnelles</span>
                 <strong class="kpi-value" id="kpi-emp">—</strong>
                 <span class="kpi-sub" id="kpi-trajectory">—</span>
               </div>
@@ -81,13 +82,13 @@
             <!-- Sous-onglets granulaires du Dashboard (1 seul sujet visible à la fois) -->
             <div class="dash-subtabs" role="tablist" aria-label="Sections du bilan">
               <button type="button" class="dash-subtab active" data-dash-tab="overview" role="tab">
-                Synthèse &amp; Forces cachées
+                Résumé &amp; points forts
               </button>
               <button type="button" class="dash-subtab" data-dash-tab="cursus" role="tab">
-                Cursus recommandés
+                Formations proposées
               </button>
               <button type="button" class="dash-subtab" data-dash-tab="schools" role="tab">
-                Universités &amp; IPES recommandés
+                Universités &amp; instituts recommandés
               </button>
             </div>
 
@@ -97,7 +98,7 @@
                 <div class="dash-card">
                   <div class="dash-card-head compact">
                     <div>
-                      <h3>Performances par Groupe &amp; Pôles</h3>
+                      <h3>Résultats par matière</h3>
                       <p id="analysis-level-guidance"></p>
                     </div>
                   </div>
@@ -107,8 +108,8 @@
                 <div class="dash-card">
                   <div class="dash-card-head compact">
                     <div>
-                      <h3>Forces et signaux détectés</h3>
-                      <p>Ce que tes notes par matière et groupe révèlent au-delà de la moyenne générale.</p>
+                      <h3>Ce que tes résultats révèlent</h3>
+                      <p>Les matières où tu t'épanouis et les domaines qui pourraient te correspondre.</p>
                     </div>
                   </div>
                   <div class="insights-list" id="hidden-insights-container"></div>
@@ -121,8 +122,8 @@
               <div class="dash-card">
                 <div class="dash-card-head compact">
                   <div>
-                    <h3>Cursus recommandés avec justificatifs &amp; 6 KPIs</h3>
-                    <p>Score transparent sur 6 critères : Académique, Trajectoire, Intérêts, Budget, Proximité et Débouchés.</p>
+                    <h3>Des formations pensées pour ton profil</h3>
+                    <p>Chaque suggestion tient compte de tes résultats, de tes intérêts, de ton budget, de ta ville et des débouchés.</p>
                   </div>
                 </div>
                 <div class="cursus-grid" id="recommended-cursus-container"></div>
@@ -134,13 +135,13 @@
               <div class="dash-card">
                 <div class="dash-card-head compact">
                   <div>
-                    <h3>Universités d'État &amp; IPES adaptés à ton profil</h3>
+                    <h3>Des établissements adaptés à ton profil</h3>
                     <p>Sélectionnés selon ta filière, ton budget familial et la proximité géographique.</p>
                   </div>
                   <div class="filter-pills" id="inst-category-pills">
                     <button type="button" class="pill-btn active" data-inst-cat="all">Tous</button>
                     <button type="button" class="pill-btn" data-inst-cat="public">Universités d'État</button>
-                    <button type="button" class="pill-btn" data-inst-cat="ipes">IPES MINESUP</button>
+                    <button type="button" class="pill-btn" data-inst-cat="ipes">Instituts privés</button>
                   </div>
                 </div>
                 <div class="institutions-grid" id="recommended-institutions-container"></div>

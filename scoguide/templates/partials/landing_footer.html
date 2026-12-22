@@ -1,30 +1,50 @@
 {% load scoguide_tags %}
-    <footer class="im-footer">
-      <div class="im-container im-footer-grid">
-        <div class="im-footer-col">
-          <div class="im-footer-brand">
-            <img src="{% asset_url 'scoguide-icon.png' %}" alt="ScoGuide" width="36" height="36" />
-            <span>SCO<span class="brand-gold">GUIDE</span></span>
+    <footer class="im-footer im-footer-dark">
+      <div class="im-container">
+        <section class="im-footer-invite" aria-labelledby="im-footer-title">
+          <div class="im-footer-invite-copy">
+            <span class="im-footer-kicker">On avance ensemble</span>
+            <h2 id="im-footer-title">Un avenir qui vous ressemble commence ici.</h2>
+            <p>
+              Élève, étudiant ou parent : trouve des pistes claires pour choisir sereinement la suite au Cameroun.
+            </p>
           </div>
-          <p class="im-footer-desc">
-            Votre guide de confiance pour l'orientation scolaire, universitaire et professionnelle au Cameroun — S'oriente aujourd'hui, réalise demain !
-          </p>
-          <span class="im-footer-copy">© 2025–2026 ScoGuide Cameroun. Tous droits réservés.</span>
+          <div class="im-footer-actions">
+            <button type="button" class="im-footer-cta-gold" id="lp-footer-register-btn">
+              Faire mon bilan gratuit
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="im-footer-cta-outline" data-lp-enter="chat">
+              Poser une question
+            </button>
+          </div>
+        </section>
+
+        <div class="im-footer-grid">
+          <div class="im-footer-col im-footer-about">
+            <div class="im-footer-brand">
+              <span class="im-footer-logo-chip">
+                <img src="{% asset_url 'scoguide-icon.png' %}" alt="" width="30" height="30" />
+              </span>
+              <span class="im-footer-wordmark">SCO<span class="brand-gold">GUIDE</span></span>
+            </div>
+            <p class="im-footer-desc">
+              Des informations officielles et des recommandations sur mesure pour réussir votre orientation scolaire et universitaire au Cameroun.
+            </p>
+            <span class="im-footer-languages">Pour chaque parcours · FR &amp; EN</span>
+          </div>
+
+          <nav class="im-footer-col" aria-label="Explorer ScoGuide">
+            <h3>Explorer ScoGuide</h3>
+            <button type="button" data-lp-enter="explorer">Universités &amp; instituts</button>
+            <button type="button" data-lp-enter="concours">Concours &amp; admissions</button>
+            <button type="button" data-lp-enter="chat">Assistant d'orientation IA</button>
+          </nav>
         </div>
 
-        <div class="im-footer-col">
-          <h3>Fonctionnalités</h3>
-          <button type="button" data-lp-enter="explorer">Universités &amp; IPES</button>
-          <button type="button" data-lp-enter="concours">Concours nationaux</button>
-          <button type="button" data-lp-enter="chat">Assistant IA</button>
-          <button type="button" id="lp-footer-register-btn">Bilan d'orientation personnalisé</button>
-        </div>
-
-        <div class="im-footer-col">
-          <h3>Référentiels</h3>
-          <span>MINESUP — 11 Universités &amp; 413 IPES</span>
-          <span>MINESEC — Séries OBC &amp; GCE Board</span>
-          <span>MINEFOP — Formations professionnelles</span>
+        <div class="im-footer-bottom">
+          <span>© 2025–2026 ScoGuide Cameroun. Tous droits réservés.</span>
+          <span>S'orienter aujourd'hui, réaliser demain.</span>
         </div>
       </div>
     </footer>

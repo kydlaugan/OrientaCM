@@ -6,6 +6,7 @@
 
 {% block extra_head %}
   <link id="app-stylesheet" rel="stylesheet" href="{% asset_url 'style.css' %}" />
+  <link id="theme-stylesheet" rel="stylesheet" href="{% asset_url 'scoguide-theme.css' %}" />
 {% endblock %}
 
 {% block body_class %}{% if not initial_route or initial_route == "landing" or initial_route == "explorer" or initial_route == "concours" %}landing-active{% endif %}{% endblock %}

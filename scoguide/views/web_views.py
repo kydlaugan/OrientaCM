@@ -1,16 +1,26 @@
-"""Vues Web Django — Pages HTML, Swagger UI, OpenAPI JSON, Live-Reload et erreurs JSON."""
+"""Vues Web Django — Pages HTML (routes propres), Swagger UI, OpenAPI JSON et Live-Reload."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
 from django.conf import settings
-from django.http import HttpRequest, HttpResponse, HttpResponseNotFound
+from django.http import HttpRequest, HttpResponse, HttpResponseForbidden, HttpResponseNotFound
 from django.shortcuts import redirect, render
+from django.views.decorators.csrf import ensure_csrf_cookie
 
-from scoguide.auth_utils import api_endpoint, json_response
+from scoguide.auth_utils import api_endpoint, get_current_user, json_response
 from scoguide.runtime import runtime
 from services.openapi_service import build_openapi_spec
+
+ROUTE_TITLES: dict[str, str] = {
+    "landing": "ScoGuide — Orientation Scolaire & Post-Bac au Cameroun",
+    "dashboard": "Mon Tableau de Bord — ScoGuide",
+    "onboarding": "Mon Bilan d'Orientation — ScoGuide",
+    "chat": "Assistant IA d'Orientation — ScoGuide",
+    "explorer": "Universités d'État & IPES MINESUP — ScoGuide",
+    "concours": "Grands Concours Nationaux — ScoGuide",
+}
 
 
 def _latest_mtime_ms(root: Path, suffixes: tuple[str, ...]) -> int:
@@ -28,20 +38,65 @@ def _latest_mtime_ms(root: Path, suffixes: tuple[str, ...]) -> int:
     return latest
 
 
+@ensure_csrf_cookie
+def _render_shell(request: HttpRequest, route: str) -> HttpResponse:
+    return render(
+        request,
+        "index.html",
+        {
+            "initial_route": route,
+            "page_title": ROUTE_TITLES.get(route, ROUTE_TITLES["landing"]),
+        },
+    )
+
+
 def index(request: HttpRequest) -> HttpResponse:
-    return render(request, "index.html")
+    return _render_shell(request, "landing")
+
+
+def dashboard_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "dashboard")
+
+
+def onboarding_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "onboarding")
+
+
+def chat_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "chat")
+
+
+def explorer_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "explorer")
+
+
+def concours_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "concours")
+
+
+def _can_view_api_docs(request: HttpRequest) -> bool:
+    if settings.DEBUG:
+        return True
+    user = get_current_user(request)
+    return user is not None and user.role == "admin"
 
 
 def swagger_ui(request: HttpRequest) -> HttpResponse:
+    if not _can_view_api_docs(request):
+        return HttpResponseForbidden("Accès réservé aux administrateurs.")
     return render(request, "swagger.html")
 
 
 def swagger_redirect(request: HttpRequest) -> HttpResponse:
-    return redirect("/api/docs", permanent=False)
+    if not _can_view_api_docs(request):
+        return HttpResponseForbidden("Accès réservé aux administrateurs.")
+    return redirect("scoguide_web:swagger_ui", permanent=False)
 
 
 @api_endpoint(["GET"])
 def openapi_json(request: HttpRequest) -> HttpResponse:
+    if not _can_view_api_docs(request):
+        return json_response({"error": "Accès réservé aux administrateurs."}, status=403)
     server_url = request.build_absolute_uri("/").rstrip("/")
     return json_response(build_openapi_spec(server_url=server_url))
 

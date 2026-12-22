@@ -2,16 +2,22 @@
 
 from __future__ import annotations
 
+from django.conf import settings
 from django.http import HttpRequest, HttpResponse
 
 from config import Config
-from scoguide.auth_utils import api_endpoint, json_response
+from scoguide.auth_utils import api_endpoint, get_current_user, json_response
 from scoguide.models import ScoGuideUser
 from scoguide.runtime import runtime
 
 
 @api_endpoint(["GET"])
 def health(request: HttpRequest) -> HttpResponse:
+    user = get_current_user(request)
+    is_privileged = bool(settings.DEBUG) or (user is not None and user.role == "admin")
+    if not is_privileged:
+        return json_response({"status": "ok", "framework": "django"})
+
     tools = runtime.rag_tools
     agent = runtime.rag_agent
     return json_response(

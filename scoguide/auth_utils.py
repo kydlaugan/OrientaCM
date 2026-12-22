@@ -1,22 +1,47 @@
-"""Helpers d'authentification (Session Django + Bearer Token signé) et réponses JSON UTF-8."""
+"""Helpers d'authentification sécurisée (Session Django + Bearer révocable + CSRF intelligent)."""
 
 from __future__ import annotations
 
 import functools
 import json
 import uuid
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from django.core.signing import BadSignature, SignatureExpired, TimestampSigner
 from django.http import HttpRequest, JsonResponse
+from django.middleware.csrf import CsrfViewMiddleware
 from django.views.decorators.csrf import csrf_exempt
 
 from config import Config
 from scoguide.models import ScoGuideUser
 
+SAFE_HTTP_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "TRACE"})
+
+
+def _check_csrf_if_cookie_auth(request: HttpRequest) -> JsonResponse | None:
+    """Impose CSRF sur toute requête mutative qui n'utilise pas exclusivement un Bearer token."""
+    if request.method.upper() in SAFE_HTTP_METHODS:
+        return None
+    auth_header = request.META.get("HTTP_AUTHORIZATION", "")
+    if auth_header.startswith("Bearer ") and auth_header[7:].strip():
+        # Les appels API par en-tête Authorization: Bearer ne sont pas vulnérables au CSRF navigateur
+        return None
+    if getattr(request, "_dont_enforce_csrf_checks", False):
+        return None
+
+    # Vérification CSRF Django native pour toute requête cookie/navigateur
+    reason = CsrfViewMiddleware(lambda req: None).process_view(request, lambda req: None, (), {})
+    if reason is not None:
+        return json_response(
+            {"error": "Jeton de sécurité CSRF manquant ou invalide. Rechargez la page et réessayez."},
+            status=403,
+        )
+    return None
+
 
 def api_endpoint(methods: list[str] | tuple[str, ...]) -> Callable:
-    """Décorateur pour endpoints API JSON : csrf_exempt + gestion propre HTTP 405 en JSON."""
+    """Décorateur API JSON : vérification HTTP 405 + protection CSRF pour les sessions navigateur."""
     allowed = {m.upper() for m in methods}
 
     def decorator(view_func: Callable) -> Callable:
@@ -29,6 +54,9 @@ def api_endpoint(methods: list[str] | tuple[str, ...]) -> Callable:
                     status=405,
                     headers={"Allow": ", ".join(sorted(allowed))},
                 )
+            csrf_err = _check_csrf_if_cookie_auth(request)
+            if csrf_err is not None:
+                return csrf_err
             return view_func(request, *args, **kwargs)
 
         return wrapped
@@ -64,18 +92,23 @@ def parse_json_body(request: HttpRequest) -> tuple[dict[str, Any] | None, JsonRe
 
 
 def _get_signer() -> TimestampSigner:
-    return TimestampSigner(salt="scoguide-auth-v1")
+    return TimestampSigner(salt="scoguide-auth-v2")
 
 
-def issue_token(user_id: str) -> str:
-    return _get_signer().sign(str(user_id))
+def issue_token(user_id: str, token_version: int = 1) -> str:
+    """Émet un jeton signé incluant la version de révocation de l'utilisateur."""
+    return _get_signer().sign(f"{user_id}:{int(token_version)}")
 
 
-def verify_token(token: str) -> str | None:
+def verify_token(token: str) -> tuple[str, int] | None:
+    """Vérifie la signature, l'expiration et extrait (user_id, token_version)."""
     try:
-        uid = _get_signer().unsign(token, max_age=Config.TOKEN_MAX_AGE_SECONDS)
-        return uid if isinstance(uid, str) and uid else None
-    except (BadSignature, SignatureExpired):
+        raw = _get_signer().unsign(token, max_age=Config.TOKEN_MAX_AGE_SECONDS)
+        if not isinstance(raw, str) or ":" not in raw:
+            return None
+        uid_str, ver_str = raw.rsplit(":", 1)
+        return uid_str, int(ver_str)
+    except (BadSignature, SignatureExpired, ValueError):
         return None
 
 
@@ -89,39 +122,49 @@ def parse_uuid(value: str | None) -> uuid.UUID | None:
 
 
 def get_current_user(request: HttpRequest) -> ScoGuideUser | None:
-    """Résout l'utilisateur connecté via Bearer Token signé, session ou auth Django."""
-    user_id: str | None = None
-
+    """Résout l'utilisateur connecté via Bearer Token révocable, session ou auth Django."""
     auth_header = request.META.get("HTTP_AUTHORIZATION", "")
     if auth_header.startswith("Bearer "):
         token = auth_header[7:].strip()
-        if token:
-            user_id = verify_token(token)
+        if not token:
+            return None
+        verified = verify_token(token)
+        if not verified:
+            return None
+        uid_str, token_ver = verified
+        uid = parse_uuid(uid_str)
+        if not uid:
+            return None
+        try:
+            user = ScoGuideUser.objects.get(id=uid)
+        except ScoGuideUser.DoesNotExist:
+            return None
+        if not user.is_active or int(user.token_version) != token_ver:
+            return None
+        return user
 
-    if not user_id:
-        sess_uid = request.session.get("user_id")
-        if isinstance(sess_uid, str) and sess_uid:
-            user_id = sess_uid
-
-    if not user_id and getattr(request, "user", None) and request.user.is_authenticated:
-        if isinstance(request.user, ScoGuideUser) and request.user.is_active:
-            return request.user
-
-    uid = parse_uuid(user_id)
-    if not uid:
-        return None
-
-    try:
-        user = ScoGuideUser.objects.get(id=uid)
-    except ScoGuideUser.DoesNotExist:
+    sess_uid = request.session.get("user_id")
+    if isinstance(sess_uid, str) and sess_uid:
+        uid = parse_uuid(sess_uid)
+        if uid:
+            try:
+                user = ScoGuideUser.objects.get(id=uid)
+                if user.is_active:
+                    return user
+            except ScoGuideUser.DoesNotExist:
+                pass
         request.session.pop("user_id", None)
         return None
 
-    if not user.is_active:
-        request.session.pop("user_id", None)
-        return None
+    if (
+        getattr(request, "user", None)
+        and request.user.is_authenticated
+        and isinstance(request.user, ScoGuideUser)
+        and request.user.is_active
+    ):
+        return request.user
 
-    return user
+    return None
 
 
 def require_auth(request: HttpRequest) -> tuple[ScoGuideUser | None, JsonResponse | None]:

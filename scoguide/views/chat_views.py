@@ -10,7 +10,14 @@ from django.db import transaction
 from django.http import HttpRequest, HttpResponse, StreamingHttpResponse
 
 from scoguide.auth_utils import api_endpoint, get_current_user, json_response, parse_json_body, parse_uuid
-from scoguide.models import ChatMessage, Conversation, ScoGuideUser, StudentOrientationProfile, derive_conversation_title
+from scoguide.models import (
+    ChatMessage,
+    Conversation,
+    ScoGuideUser,
+    StudentOrientationProfile,
+    derive_conversation_title,
+)
+from scoguide.rate_limit import check_rate_limit
 from scoguide.runtime import runtime
 
 logger = logging.getLogger(__name__)
@@ -140,6 +147,16 @@ def _parse_and_prepare_chat_request(request: HttpRequest):
 
     agent = runtime.rag_agent
     current_user = get_current_user(request)
+    rl_err = check_rate_limit(
+        request,
+        scope="chat_user" if current_user else "chat_guest",
+        limit=45 if current_user else 20,
+        window_seconds=60,
+        identifier=str(current_user.id) if current_user else None,
+    )
+    if rl_err:
+        return None, rl_err
+
     active_conv: Conversation | None = None
 
     if current_user:
@@ -196,9 +213,12 @@ def send_message(request: HttpRequest) -> HttpResponse:
             options=ctx["options"],
             attachment=ctx["attachment"],
         )
-    except Exception as exc:
+    except Exception:
         logger.exception("Erreur lors du traitement /api/chat")
-        return json_response({"error": f"Erreur interne de l'agent : {exc}"}, status=500)
+        return json_response(
+            {"error": "Une erreur interne est survenue lors du traitement de votre demande."},
+            status=500,
+        )
 
     if ctx["current_user"] and ctx["active_conv"]:
         stored_user_content = (
@@ -272,9 +292,12 @@ def stream_message(request: HttpRequest) -> HttpResponse:
                         done_payload["conversation_id"] = str(updated_conv.id)
                         done_payload["conversation_title"] = updated_conv.title
                     yield _sse_format("done", done_payload)
-        except Exception as exc:
+        except Exception:
             logger.exception("Erreur lors du streaming /api/chat/stream")
-            yield _sse_format("error", {"error": f"Erreur interne de l'agent : {exc}"})
+            yield _sse_format(
+                "error",
+                {"error": "Une erreur interne est survenue lors du traitement de votre demande."},
+            )
 
     resp = StreamingHttpResponse(generate(), content_type="text/event-stream; charset=utf-8")
     resp["Cache-Control"] = "no-cache"

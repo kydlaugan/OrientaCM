@@ -18,10 +18,11 @@ django.setup()
 
 from django.test import Client
 
-from services.ipes_service import IPESKnowledgeTools
 from scoguide.models import ChatMessage, Conversation, ScoGuideUser, StudentOrientationProfile
+from scoguide.rate_limit import clear_rate_limits
 from scoguide.runtime import configure_runtime
 from services.agent_service import OrientationAgent
+from services.ipes_service import IPESKnowledgeTools
 from services.recommendation_engine import AcademicRecommendationEngine
 from services.retriever_service import HybridRetriever
 
@@ -36,6 +37,7 @@ class TestDjangoAPI(unittest.TestCase):
         configure_runtime(tools=cls.tools, agent=cls.agent, recommendation_engine=cls.engine)
 
     def setUp(self) -> None:
+        clear_rate_limits()
         StudentOrientationProfile.objects.all().delete()
         ChatMessage.objects.all().delete()
         Conversation.objects.all().delete()
@@ -49,12 +51,29 @@ class TestDjangoAPI(unittest.TestCase):
         return self.client.patch(url, data=json.dumps(data), content_type="application/json", **headers)
 
     def test_index_html_and_django_admin_served(self) -> None:
-        res = self.client.get("/")
-        self.assertEqual(res.status_code, 200)
-        body = res.content.decode("utf-8")
-        self.assertIn("ScoGuide", body)
-        self.assertIn("/static/app.js", body)
-        self.assertIn("/static/dashboard.js", body)
+        routes = [
+            ("/", "landing"),
+            ("/dashboard/", "dashboard"),
+            ("/onboarding/", "onboarding"),
+            ("/chat/", "chat"),
+            ("/universites/", "explorer"),
+            ("/concours/", "concours"),
+        ]
+        for path, expected_route in routes:
+            res = self.client.get(path)
+            self.assertEqual(res.status_code, 200, f"Route {path} failed")
+            body = res.content.decode("utf-8")
+            self.assertIn("ScoGuide", body)
+            self.assertIn(f'data-initial-route="{expected_route}"', body)
+            self.assertIn("/static/app.js", body)
+            self.assertIn("/static/dashboard.js", body)
+            # Vérifie l'équilibre strict des balises structurelles HTML
+            for tag in ("section", "header", "footer", "main", "aside", "div"):
+                self.assertEqual(
+                    body.count(f"<{tag} ") + body.count(f"<{tag}>"),
+                    body.count(f"</{tag}>"),
+                    f"Balise <{tag}> déséquilibrée sur {path}",
+                )
 
         res_admin = self.client.get("/admin/login/")
         self.assertEqual(res_admin.status_code, 200)
@@ -150,18 +169,23 @@ class TestDjangoAPI(unittest.TestCase):
         )
         self.assertEqual(dup.status_code, 409)
 
-        # Déconnexion + reconnexion via Bearer token
+        # Déconnexion -> l'ancien token Bearer doit être immédiatement révoqué (401) !
         self.assertEqual(self._post("/api/auth/logout", {}).status_code, 200)
         self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
+        self.assertEqual(
+            self.client.get("/api/auth/me", HTTP_AUTHORIZATION=f"Bearer {admin_token}").status_code,
+            401,
+        )
 
-        me_bearer = self.client.get("/api/auth/me", HTTP_AUTHORIZATION=f"Bearer {admin_token}")
+        # Reconnexion -> nouveau token valide
+        login = self._post("/api/auth/login", {"email": "admin@scoguide.cm", "password": "password123"})
+        self.assertEqual(login.status_code, 200)
+        fresh_token = login.json()["token"]
+        me_bearer = self.client.get("/api/auth/me", HTTP_AUTHORIZATION=f"Bearer {fresh_token}")
         self.assertEqual(me_bearer.status_code, 200)
         self.assertEqual(me_bearer.json()["user"]["email"], "admin@scoguide.cm")
 
-        # Connexion session + PATCH profil
-        login = self._post("/api/auth/login", {"email": "admin@scoguide.cm", "password": "password123"})
-        self.assertEqual(login.status_code, 200)
-
+        # Changement de mot de passe -> révoque fresh_token et renvoie un nouveau token
         upd = self._patch(
             "/api/auth/me",
             {
@@ -174,6 +198,11 @@ class TestDjangoAPI(unittest.TestCase):
         self.assertEqual(upd.status_code, 200)
         self.assertEqual(upd.json()["user"]["full_name"], "Admin Mis à Jour")
         self.assertEqual(upd.json()["user"]["bac_series"], "Bac D")
+        self.assertIn("token", upd.json())
+        self.assertEqual(
+            self.client.get("/api/auth/me", HTTP_AUTHORIZATION=f"Bearer {fresh_token}").status_code,
+            401,
+        )
 
     def test_admin_user_crud_and_protections(self) -> None:
         reg_admin = self._post(
@@ -267,6 +296,65 @@ class TestDjangoAPI(unittest.TestCase):
         self.assertEqual(self.client.get("/api/chat").status_code, 405)
         self.assertEqual(self._post("/api/chat", {"message": ""}).status_code, 400)
         self.assertEqual(self.client.get("/api/route-inexistante").status_code, 404)
+
+    def test_security_hardening_headers_csrf_sync_rbac_magic_bytes_and_ratelimit(self) -> None:
+        # 1. En-têtes de sécurité HTTP (CSP, Referrer-Policy, X-Frame-Options, nosniff)
+        res_home = self.client.get("/")
+        self.assertEqual(res_home.status_code, 200)
+        self.assertIn("Content-Security-Policy", res_home)
+        self.assertEqual(res_home["X-Frame-Options"], "DENY")
+        self.assertEqual(res_home["X-Content-Type-Options"], "nosniff")
+        self.assertIn("Permissions-Policy", res_home)
+
+        # 2. Protection CSRF active sur les requêtes session sans X-CSRFToken
+        csrf_client = Client(enforce_csrf_checks=True)
+        r_no_csrf = csrf_client.post(
+            "/api/auth/login",
+            data=json.dumps({"email": "x@y.cm", "password": "password123"}),
+            content_type="application/json",
+        )
+        self.assertEqual(r_no_csrf.status_code, 403)
+
+        # 3. POST /api/orientation/concours/sync interdit aux anonymes (401) et users non-admin (403)
+        self.assertEqual(self._post("/api/orientation/concours/sync", {}).status_code, 401)
+
+        # Crée 1 admin puis 1 user standard
+        self._post(
+            "/api/auth/register",
+            {"full_name": "Admin Sec", "email": "admin.sec@scoguide.cm", "password": "password123"},
+        )
+        c_user = Client()
+        c_user.post(
+            "/api/auth/register",
+            data=json.dumps({"full_name": "User Sec", "email": "user.sec@scoguide.cm", "password": "password123"}),
+            content_type="application/json",
+        )
+        r_sync_user = c_user.post("/api/orientation/concours/sync", data="{}", content_type="application/json")
+        self.assertEqual(r_sync_user.status_code, 403)
+
+        # 4. Validation des magic bytes sur /api/orientation/parse-bulletin (rejette faux PNG base64)
+        import base64
+
+        fake_img_b64 = base64.b64encode(b"NOT_A_REAL_PNG_FILE_PAYLOAD").decode("ascii")
+        r_fake_img = c_user.post(
+            "/api/orientation/parse-bulletin",
+            data=json.dumps({"filename": "fake.png", "image_base64": fake_img_b64}),
+            content_type="application/json",
+        )
+        self.assertEqual(r_fake_img.status_code, 400)
+
+        # 5. Rate limiting sur /api/auth/login (>10 tentatives/min -> 429)
+        clear_rate_limits()
+        c_bf = Client()
+        statuses = []
+        for _ in range(11):
+            r = c_bf.post(
+                "/api/auth/login",
+                data=json.dumps({"email": "nope@scoguide.cm", "password": "wrongpassword"}),
+                content_type="application/json",
+            )
+            statuses.append(r.status_code)
+        self.assertIn(429, statuses)
 
 
 if __name__ == "__main__":

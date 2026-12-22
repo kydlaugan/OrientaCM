@@ -188,20 +188,25 @@ def user_detail(request: HttpRequest, user_id: str) -> HttpResponse:
             target.role = new_role
             target.is_staff = new_role == "admin"
             target.is_superuser = new_role == "admin"
-            update_fields.extend(["role", "is_staff", "is_superuser"])
+            target.token_version = int(target.token_version) + 1
+            update_fields.extend(["role", "is_staff", "is_superuser", "token_version"])
 
         if is_active is not None:
             target.is_active = new_active
+            if not new_active:
+                target.token_version = int(target.token_version) + 1
+                update_fields.append("token_version")
             update_fields.append("is_active")
 
         if password is not None and password != "":
-            if len(password) < 6 or len(password) > 128:
+            if len(password) < 8 or len(password) > 128:
                 return json_response(
-                    {"error": "Le nouveau mot de passe doit contenir au moins 6 caractères."},
+                    {"error": "Le nouveau mot de passe doit contenir au moins 8 caractères."},
                     status=400,
                 )
             target.set_password(password)
-            update_fields.append("password")
+            target.token_version = int(target.token_version) + 1
+            update_fields.extend(["password", "token_version"])
 
         if update_fields:
             update_fields.append("updated_at")

@@ -18,10 +18,11 @@ django.setup()
 
 from django.test import Client
 
-from services.ipes_service import IPESKnowledgeTools
 from scoguide.models import Conversation, ScoGuideUser, StudentOrientationProfile
+from scoguide.rate_limit import clear_rate_limits
 from scoguide.runtime import configure_runtime
 from services.agent_service import OrientationAgent
+from services.ipes_service import IPESKnowledgeTools
 from services.recommendation_engine import AcademicRecommendationEngine
 from services.retriever_service import HybridRetriever
 
@@ -110,6 +111,7 @@ class TestOrientationAPIEndpoints(unittest.TestCase):
         configure_runtime(tools=cls.tools, agent=cls.agent, recommendation_engine=cls.engine)
 
     def setUp(self) -> None:
+        clear_rate_limits()
         StudentOrientationProfile.objects.all().delete()
         Conversation.objects.all().delete()
         ScoGuideUser.objects.all().delete()

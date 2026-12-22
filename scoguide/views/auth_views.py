@@ -1,19 +1,36 @@
-"""Vues d'Authentification Django — Inscription, connexion, déconnexion et profil."""
+"""Vues d'Authentification Django durcies — Rate-limiting, révocation de jetons et sessions."""
 
 from __future__ import annotations
 
+from django.conf import settings
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
+from django.contrib.auth import update_session_auth_hash
 from django.db import transaction
 from django.http import HttpRequest, HttpResponse
 from django.utils import timezone
+from django.views.decorators.csrf import ensure_csrf_cookie
 
-from scoguide.auth_utils import api_endpoint, issue_token, json_response, parse_json_body, require_auth
+from scoguide.auth_utils import (
+    api_endpoint,
+    get_current_user,
+    issue_token,
+    json_response,
+    parse_json_body,
+    require_auth,
+)
 from scoguide.models import EMAIL_REGEX, ScoGuideUser, normalize_email
+from scoguide.rate_limit import check_rate_limit
+
+MIN_PASSWORD_LENGTH = 8
 
 
 @api_endpoint(["POST"])
 def register(request: HttpRequest) -> HttpResponse:
+    rl_err = check_rate_limit(request, scope="auth_register", limit=5, window_seconds=60)
+    if rl_err:
+        return rl_err
+
     payload, err = parse_json_body(request)
     if err or payload is None:
         return err  # type: ignore[return-value]
@@ -42,9 +59,9 @@ def register(request: HttpRequest) -> HttpResponse:
         )
     if not EMAIL_REGEX.match(clean_email) or len(clean_email) > 160:
         return json_response({"error": "Adresse e-mail invalide."}, status=400)
-    if len(password) < 6 or len(password) > 128:
+    if len(password) < MIN_PASSWORD_LENGTH or len(password) > 128:
         return json_response(
-            {"error": "Le mot de passe doit contenir au moins 6 caractères."},
+            {"error": f"Le mot de passe doit contenir au moins {MIN_PASSWORD_LENGTH} caractères."},
             status=400,
         )
 
@@ -54,7 +71,8 @@ def register(request: HttpRequest) -> HttpResponse:
                 {"error": "Un compte existe déjà avec cette adresse e-mail."},
                 status=409,
             )
-        is_first_user = ScoGuideUser.objects.count() == 0
+        allow_auto_admin = bool(getattr(settings, "AUTO_FIRST_ADMIN", False))
+        is_first_user = allow_auto_admin and ScoGuideUser.objects.count() == 0
         role = "admin" if is_first_user else "user"
         user = ScoGuideUser.objects.create_user(
             email=clean_email,
@@ -68,13 +86,20 @@ def register(request: HttpRequest) -> HttpResponse:
     auth_login(request, user)
     request.session["user_id"] = str(user.id)
     return json_response(
-        {"user": user.serialize(conversation_count=0), "token": issue_token(str(user.id))},
+        {
+            "user": user.serialize(conversation_count=0),
+            "token": issue_token(str(user.id), user.token_version),
+        },
         status=201,
     )
 
 
 @api_endpoint(["POST"])
 def login(request: HttpRequest) -> HttpResponse:
+    rl_err = check_rate_limit(request, scope="auth_login", limit=10, window_seconds=60)
+    if rl_err:
+        return rl_err
+
     payload, err = parse_json_body(request)
     if err or payload is None:
         return err  # type: ignore[return-value]
@@ -115,16 +140,26 @@ def login(request: HttpRequest) -> HttpResponse:
 
     auth_login(request, user)
     request.session["user_id"] = str(user.id)
-    return json_response({"user": user.serialize(), "token": issue_token(str(user.id))})
+    return json_response(
+        {
+            "user": user.serialize(),
+            "token": issue_token(str(user.id), user.token_version),
+        }
+    )
 
 
 @api_endpoint(["POST"])
 def logout(request: HttpRequest) -> HttpResponse:
+    user = get_current_user(request)
+    if user:
+        user.token_version = int(user.token_version) + 1
+        user.save(update_fields=["token_version", "updated_at"])
     request.session.pop("user_id", None)
     auth_logout(request)
     return json_response({"status": "logged_out"})
 
 
+@ensure_csrf_cookie
 @api_endpoint(["GET", "PATCH"])
 def me(request: HttpRequest) -> HttpResponse:
     user, err = require_auth(request)
@@ -146,6 +181,7 @@ def me(request: HttpRequest) -> HttpResponse:
     )
 
     update_fields: list[str] = []
+    password_changed = False
 
     if full_name is not None:
         clean_name = full_name.strip()
@@ -164,16 +200,23 @@ def me(request: HttpRequest) -> HttpResponse:
     if new_password is not None and new_password != "":
         if not current_password or not user.check_password(current_password):
             return json_response({"error": "Le mot de passe actuel est incorrect."}, status=400)
-        if len(new_password) < 6 or len(new_password) > 128:
+        if len(new_password) < MIN_PASSWORD_LENGTH or len(new_password) > 128:
             return json_response(
-                {"error": "Le nouveau mot de passe doit contenir au moins 6 caractères."},
+                {"error": f"Le nouveau mot de passe doit contenir au moins {MIN_PASSWORD_LENGTH} caractères."},
                 status=400,
             )
         user.set_password(new_password)
-        update_fields.append("password")
+        user.token_version = int(user.token_version) + 1
+        update_fields.extend(["password", "token_version"])
+        password_changed = True
 
     if update_fields:
         update_fields.append("updated_at")
-        user.save(update_fields=update_fields)
+        user.save(update_fields=list(dict.fromkeys(update_fields)))
+        if password_changed:
+            update_session_auth_hash(request, user)
 
-    return json_response({"user": user.serialize()})
+    resp_payload: dict[str, object] = {"user": user.serialize()}
+    if password_changed:
+        resp_payload["token"] = issue_token(str(user.id), user.token_version)
+    return json_response(resp_payload)

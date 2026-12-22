@@ -1,0 +1,111 @@
+      <!-- PAGE PUBLIQUE : ANNUAIRE ORGANISÉ & PAGINÉ (UNIVERSITÉS D'ÉTAT / IPES) -->
+      <section class="im-page-hero">
+        <div class="im-container im-page-hero-inner">
+          <div class="im-page-hero-top">
+            <div class="im-page-hero-copy">
+              <span class="im-page-kicker">Référentiel Officiel MINESUP · Cameroun</span>
+              <h1>Universités d'État &amp; IPES agréés</h1>
+              <p>
+                Choisis une catégorie, affine par région, domaine ou diplôme, puis consulte la fiche détaillée ou interroge l'Assistant IA.
+              </p>
+            </div>
+
+            <!-- Onglets propres : 1 seul catalogue structuré affiché à la fois -->
+            <div class="im-cat-pills im-cat-switcher" id="pub-exp-cat-pills" role="tablist" aria-label="Type d'établissement">
+              <button type="button" class="im-pill-tab active" data-pub-cat="public">Universités d'État (11)</button>
+              <button type="button" class="im-pill-tab" data-pub-cat="ipes">IPES MINESUP (413)</button>
+            </div>
+          </div>
+
+          <!-- Barre de filtres structurée avec <select> clairs -->
+          <div class="im-filter-bar" role="search" aria-label="Filtrer les établissements">
+            <div class="im-search-field">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input
+                type="search"
+                id="pub-exp-search"
+                placeholder="Rechercher par nom, sigle ou ville (ex. Yaoundé I, IUC, Douala)…"
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Accès direct rapide pour les Universités d'État -->
+            <select id="pub-exp-univ-jump" class="im-select" aria-label="Choisir une université d'État">
+              <option value="">Accès rapide : toutes les universités (11)</option>
+            </select>
+
+            <select id="pub-exp-region" class="im-select" aria-label="Filtrer par région">
+              <option value="">Toutes les régions (10)</option>
+              <option value="Centre">Centre</option>
+              <option value="Littoral">Littoral</option>
+              <option value="Ouest">Ouest</option>
+              <option value="Sud-Ouest">Sud-Ouest</option>
+              <option value="Nord-Ouest">Nord-Ouest</option>
+              <option value="Adamaoua">Adamaoua</option>
+              <option value="Est">Est</option>
+              <option value="Extrême-Nord">Extrême-Nord</option>
+              <option value="Nord">Nord</option>
+              <option value="Sud">Sud</option>
+            </select>
+
+            <!-- Filtres avancés dédiés aux IPES (masqués sur l'onglet Universités d'État) -->
+            <select id="pub-exp-domain" class="im-select hidden" aria-label="Filtrer par domaine">
+              <option value="">Tous les domaines</option>
+            </select>
+
+            <select id="pub-exp-diploma" class="im-select hidden" aria-label="Filtrer par diplôme">
+              <option value="">Tous les diplômes</option>
+            </select>
+
+            <select id="pub-exp-lang" class="im-select hidden" aria-label="Filtrer par langue">
+              <option value="">Toutes les langues</option>
+              <option value="français">Français</option>
+              <option value="anglais">Anglais</option>
+              <option value="bilingue">Bilingue</option>
+            </select>
+
+            <button type="button" class="im-reset-btn hidden" id="pub-exp-reset-btn">Réinitialiser</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="im-catalogue">
+        <div class="im-container im-pub-catalog-stack">
+          <!-- Bloc Universités d'État (6 par page + pagination propre) -->
+          <div id="pub-exp-public-wrap">
+            <div class="im-cat-head">
+              <div>
+                <h2>Universités d'État publiques</h2>
+                <p><strong id="pub-exp-public-count">11</strong> université(s) · Droits universitaires publics (~50 000 FCFA / an)</p>
+              </div>
+              <div class="im-pagination" id="pub-exp-public-pager"></div>
+            </div>
+            <div class="im-cards-grid" id="pub-exp-public-grid"></div>
+          </div>
+
+          <!-- Bloc IPES Agréés MINESUP (6 par page + pagination propre) -->
+          <div id="pub-exp-ipes-wrap" class="hidden">
+            <div class="im-cat-head">
+              <div>
+                <h2>Instituts Privés d'Enseignement Supérieur (IPES)</h2>
+                <p><strong id="pub-exp-ipes-count">413</strong> établissement(s) correspondant(s) · Affichage par page de 6</p>
+              </div>
+              <div class="im-pagination" id="pub-exp-ipes-pager"></div>
+            </div>
+            <div class="im-cards-grid" id="pub-exp-ipes-grid"></div>
+            <div class="im-pagination-bottom" id="pub-exp-ipes-pager-bottom"></div>
+          </div>
+
+          <!-- Encart discret vers le bilan personnalisé -->
+          <div class="im-soft-cta-strip">
+            <div>
+              <h3>Besoin d'aide pour choisir parmi ces établissements ?</h3>
+              <p>Crée un compte gratuit pour croiser tes notes, le budget familial et ta ville et recevoir des recommandations sur mesure.</p>
+            </div>
+            <div class="im-soft-cta-actions">
+              <button type="button" class="im-btn-pill-primary" data-open-auth="register">Faire mon bilan gratuit &rarr;</button>
+              <button type="button" class="im-btn-ghost" data-lp-enter="chat">Poser une question à l'IA</button>
+            </div>
+          </div>
+        </div>
+      </section>

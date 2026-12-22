@@ -1,0 +1,195 @@
+  <!-- Modale Fiche Détaillée d'un IPES -->
+  <div id="ipes-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Fiche IPES</h3>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Fermer la fiche">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modale Connexion / Inscription -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Connexion</h3>
+        <button type="button" id="auth-modal-close" class="icon-btn" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Connexion</button>
+          <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Créer un compte</button>
+        </div>
+
+        <div id="auth-error" class="form-alert hidden" role="alert"></div>
+
+        <form id="auth-form" class="stacked-form">
+          <div class="form-field hidden" id="field-fullname">
+            <label for="auth-fullname">Nom complet</label>
+            <input type="text" id="auth-fullname" autocomplete="name" placeholder="Ex. : Amina Ndongo" />
+          </div>
+
+          <div class="form-field">
+            <label for="auth-email">Adresse e-mail</label>
+            <input type="email" id="auth-email" autocomplete="email" placeholder="vous@exemple.cm" required />
+          </div>
+
+          <div class="form-field">
+            <label for="auth-password">Mot de passe</label>
+            <input type="password" id="auth-password" autocomplete="current-password" placeholder="6 caractères minimum" minlength="6" required />
+          </div>
+
+          <div class="form-field hidden" id="field-bac">
+            <label for="auth-bac">Série de Bac / GCE (optionnel)</label>
+            <input type="text" id="auth-bac" placeholder="Ex. : Terminale D, Bac C, GCE A-Level" maxlength="40" />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="btn-solid full-width">
+            Se connecter
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Mon Profil -->
+  <div id="profile-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="profile-modal-title">Mon profil</h3>
+        <button type="button" id="profile-modal-close" class="icon-btn" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="profile-feedback" class="form-alert hidden" role="status"></div>
+
+        <form id="profile-form" class="stacked-form">
+          <div class="form-field">
+            <label for="profile-fullname">Nom complet</label>
+            <input type="text" id="profile-fullname" required minlength="2" maxlength="100" />
+          </div>
+          <div class="form-field">
+            <label for="profile-email">Adresse e-mail</label>
+            <input type="email" id="profile-email" disabled />
+          </div>
+          <div class="form-field">
+            <label for="profile-bac">Série de Bac / GCE</label>
+            <input type="text" id="profile-bac" placeholder="Ex. : Terminale C" maxlength="40" />
+          </div>
+
+          <hr class="form-divider" />
+
+          <div class="form-field">
+            <label for="profile-current-password">Mot de passe actuel (pour le modifier)</label>
+            <input type="password" id="profile-current-password" autocomplete="current-password" />
+          </div>
+          <div class="form-field">
+            <label for="profile-new-password">Nouveau mot de passe (optionnel)</label>
+            <input type="password" id="profile-new-password" autocomplete="new-password" minlength="6" />
+          </div>
+
+          <button type="submit" id="profile-submit-btn" class="btn-solid full-width">
+            Enregistrer les modifications
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Gestion des Utilisateurs (Admin) -->
+  <div id="users-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="users-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3 id="users-modal-title">Gestion des utilisateurs</h3>
+        <button type="button" id="users-modal-close" class="icon-btn" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="users-toolbar">
+          <input
+            type="search"
+            id="users-search"
+            class="toolbar-input"
+            placeholder="Rechercher par nom, e-mail ou série…"
+            aria-label="Rechercher un utilisateur"
+          />
+          <select id="users-role-filter" class="toolbar-select" aria-label="Filtrer par rôle">
+            <option value="">Tous les rôles</option>
+            <option value="admin">Administrateurs</option>
+            <option value="user">Utilisateurs</option>
+          </select>
+          <button type="button" id="toggle-user-form-btn" class="btn-solid-sm">
+            + Nouvel utilisateur
+          </button>
+        </div>
+
+        <div id="users-feedback" class="form-alert hidden" role="status"></div>
+
+        <!-- Formulaire création / édition utilisateur -->
+        <form id="admin-user-form" class="admin-user-form hidden">
+          <div class="admin-form-head">
+            <strong id="admin-form-title">Nouvel utilisateur</strong>
+            <button type="button" id="cancel-user-form-btn" class="text-link-btn">Annuler</button>
+          </div>
+          <input type="hidden" id="admin-user-id" />
+          <div class="admin-form-grid">
+            <div class="form-field">
+              <label for="admin-fullname">Nom complet</label>
+              <input type="text" id="admin-fullname" required minlength="2" maxlength="100" />
+            </div>
+            <div class="form-field">
+              <label for="admin-email">Adresse e-mail</label>
+              <input type="email" id="admin-email" required />
+            </div>
+            <div class="form-field">
+              <label for="admin-password" id="admin-password-label">Mot de passe</label>
+              <input type="password" id="admin-password" minlength="6" placeholder="6 caractères min." />
+            </div>
+            <div class="form-field">
+              <label for="admin-role">Rôle</label>
+              <select id="admin-role">
+                <option value="user">Utilisateur</option>
+                <option value="admin">Administrateur</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="admin-bac">Série Bac / GCE</label>
+              <input type="text" id="admin-bac" placeholder="Ex. : Terminale D" maxlength="40" />
+            </div>
+            <div class="form-field checkbox-field">
+              <label class="checkbox-label">
+                <input type="checkbox" id="admin-active" checked />
+                <span>Compte actif</span>
+              </label>
+            </div>
+          </div>
+          <div class="admin-form-actions">
+            <button type="submit" id="admin-user-submit-btn" class="btn-solid-sm">Enregistrer</button>
+          </div>
+        </form>
+
+        <!-- Liste des utilisateurs -->
+        <div id="users-list" class="users-list"></div>
+      </div>
+    </div>
+  </div>

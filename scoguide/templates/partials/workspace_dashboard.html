@@ -1,0 +1,151 @@
+{% load scoguide_tags %}
+      <!-- ===================================================================
+           VUE 1 : TABLEAU DE BORD PERSONNEL (Épuré, KPIs + Sous-onglets XAI)
+           =================================================================== -->
+      <section class="workspace-view" id="view-dashboard" aria-label="Tableau de bord ScoGuide">
+        <div class="dashboard-container">
+          <!-- État A : Invité -> Accès bloqué aux recommandations personnalisées -->
+          <div class="gate-card hidden" id="dash-guest-gate">
+            <img
+              src="{% asset_url 'scoguide-icon.png' %}"
+              alt="ScoGuide"
+              class="gate-icon"
+            />
+            <h2>Crée ton compte pour débloquer tes recommandations personnalisées</h2>
+            <p>
+              En mode invité, tu peux poser librement tes questions d'information dans le <strong>Chat IA</strong>.
+              Pour analyser tes notes par groupe, révéler tes forces cachées et obtenir tes universités/IPES recommandés avec KPIs, crée un compte gratuit.
+            </p>
+            <div class="gate-actions">
+              <button type="button" class="btn-primary-sg" id="gate-register-btn">Créer un compte gratuit</button>
+              <button type="button" class="btn-outline-sg" id="gate-login-btn">J'ai déjà un compte</button>
+              <button type="button" class="btn-secondary-sg" data-open-view="chat">Continuer en Chat invité</button>
+            </div>
+          </div>
+
+          <!-- État B : Connecté mais profil scolaire pas encore complété -->
+          <div class="gate-card hidden" id="dash-empty-gate">
+            <img
+              src="{% asset_url 'scoguide-icon.png' %}"
+              alt="ScoGuide"
+              class="gate-icon"
+            />
+            <h2 id="dash-empty-title">Bienvenue ! Complète ton bilan en 4 étapes rapides</h2>
+            <p>
+              Renseigne ton niveau, tes notes (ou importe ton bulletin), tes préférences, le budget familial et ta ville.
+              En moins de 2 minutes, ScoGuide génère ton tableau de bord complet avec tes indicateurs et recommandations justifiées.
+            </p>
+            <div class="gate-actions">
+              <button type="button" class="btn-primary-sg" data-open-view="onboarding">Démarrer mon bilan (Étape 1/4)</button>
+              <button type="button" class="btn-outline-sg" data-open-view="chat">Ouvrir l'Assistant IA</button>
+            </div>
+          </div>
+
+          <!-- État C : Connecté avec bilan prêt (Propre, structuré, 0 formulaire ici !) -->
+          <div class="dash-ready hidden" id="dash-ready-content">
+            <header class="dash-user-header">
+              <div>
+                <h2 class="dash-greeting" id="dash-greeting">Mon bilan d'orientation</h2>
+                <div class="dash-profile-pills" id="dash-profile-pills"></div>
+              </div>
+              <div class="dash-header-actions">
+                <button type="button" class="btn-outline-sg" data-open-view="onboarding">Modifier mon profil</button>
+                <button type="button" class="btn-primary-sg" data-open-view="chat">Discuter avec l'Assistant IA</button>
+              </div>
+            </header>
+
+            <!-- 4 KPIs synthétiques -->
+            <div class="kpi-grid" id="dash-kpi-grid" aria-live="polite">
+              <div class="kpi-card kpi-accent">
+                <span class="kpi-label">Meilleure adéquation</span>
+                <strong class="kpi-value" id="kpi-top-score">—</strong>
+                <span class="kpi-sub" id="kpi-top-cursus">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Moyenne &amp; Pôle dominant</span>
+                <strong class="kpi-value" id="kpi-avg">—</strong>
+                <span class="kpi-sub" id="kpi-pole">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Établissements compatibles</span>
+                <strong class="kpi-value" id="kpi-schools">—</strong>
+                <span class="kpi-sub" id="kpi-schools-sub">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Employabilité marché CM</span>
+                <strong class="kpi-value" id="kpi-emp">—</strong>
+                <span class="kpi-sub" id="kpi-trajectory">—</span>
+              </div>
+            </div>
+
+            <!-- Sous-onglets granulaires du Dashboard (1 seul sujet visible à la fois) -->
+            <div class="dash-subtabs" role="tablist" aria-label="Sections du bilan">
+              <button type="button" class="dash-subtab active" data-dash-tab="overview" role="tab">
+                Synthèse &amp; Forces cachées
+              </button>
+              <button type="button" class="dash-subtab" data-dash-tab="cursus" role="tab">
+                Cursus recommandés
+              </button>
+              <button type="button" class="dash-subtab" data-dash-tab="schools" role="tab">
+                Universités &amp; IPES recommandés
+              </button>
+            </div>
+
+            <!-- Sous-onglet 1 : Synthèse & Forces cachées -->
+            <div class="dash-tab-panel" id="dash-panel-overview">
+              <div class="dash-two-col">
+                <div class="dash-card">
+                  <div class="dash-card-head compact">
+                    <div>
+                      <h3>Performances par Groupe &amp; Pôles</h3>
+                      <p id="analysis-level-guidance"></p>
+                    </div>
+                  </div>
+                  <div class="group-bars" id="group-bars-container"></div>
+                </div>
+
+                <div class="dash-card">
+                  <div class="dash-card-head compact">
+                    <div>
+                      <h3>Forces et signaux détectés</h3>
+                      <p>Ce que tes notes par matière et groupe révèlent au-delà de la moyenne générale.</p>
+                    </div>
+                  </div>
+                  <div class="insights-list" id="hidden-insights-container"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sous-onglet 2 : Cursus recommandés -->
+            <div class="dash-tab-panel hidden" id="dash-panel-cursus">
+              <div class="dash-card">
+                <div class="dash-card-head compact">
+                  <div>
+                    <h3>Cursus recommandés avec justificatifs &amp; 6 KPIs</h3>
+                    <p>Score transparent sur 6 critères : Académique, Trajectoire, Intérêts, Budget, Proximité et Débouchés.</p>
+                  </div>
+                </div>
+                <div class="cursus-grid" id="recommended-cursus-container"></div>
+              </div>
+            </div>
+
+            <!-- Sous-onglet 3 : Universités & IPES recommandés -->
+            <div class="dash-tab-panel hidden" id="dash-panel-schools">
+              <div class="dash-card">
+                <div class="dash-card-head compact">
+                  <div>
+                    <h3>Universités d'État &amp; IPES adaptés à ton profil</h3>
+                    <p>Sélectionnés selon ta filière, ton budget familial et la proximité géographique.</p>
+                  </div>
+                  <div class="filter-pills" id="inst-category-pills">
+                    <button type="button" class="pill-btn active" data-inst-cat="all">Tous</button>
+                    <button type="button" class="pill-btn" data-inst-cat="public">Universités d'État</button>
+                    <button type="button" class="pill-btn" data-inst-cat="ipes">IPES MINESUP</button>
+                  </div>
+                </div>
+                <div class="institutions-grid" id="recommended-institutions-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

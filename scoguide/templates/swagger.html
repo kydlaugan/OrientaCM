@@ -1,27 +1,23 @@
-{% load scoguide_tags %}<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ScoGuide — Documentation API (Swagger)</title>
-  <link rel="icon" type="image/png" href="{% asset_url 'scoguide-icon.png' %}" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+{% extends "base.html" %}
+{% load scoguide_tags %}
+
+{% block title %}ScoGuide — Documentation API (Swagger){% endblock %}
+
+{% block extra_head %}
   <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: #ffffff;
-      color: #14231a;
+      color: #071636;
       font-family: "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
     .docs-topbar {
-      height: 54px;
-      padding: 0 20px;
-      border-bottom: 1px solid #e4e4e7;
-      background: #f7f7f8;
+      height: 56px;
+      padding: 0 24px;
+      border-bottom: 1px solid #dce5f0;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -31,21 +27,10 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #111827;
-      text-decoration: none;
-    }
-    .docs-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: #0d6e4f;
-      color: #ffffff;
-      font-size: 11px;
+      font-size: 15px;
       font-weight: 700;
-      display: grid;
-      place-items: center;
+      color: #0c2454;
+      text-decoration: none;
     }
     .docs-actions {
       display: flex;
@@ -54,20 +39,21 @@
     }
     .docs-link {
       font-size: 13px;
-      font-weight: 500;
-      color: #3f3f46;
+      font-weight: 600;
+      color: #0c2454;
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 8px;
-      border: 1px solid #d4d4d8;
-      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      background: #f7f9fc;
     }
     .docs-link:hover {
-      background: #f4f4f5;
-      color: #111827;
+      background: #eaf4ff;
+      border-color: #0c6ccc;
+      color: #0c6ccc;
     }
     .swagger-ui .topbar { display: none; }
-    .swagger-ui .wrapper { max-width: 1120px; }
+    .swagger-ui .wrapper { max-width: 1180px; }
     .swagger-ui .opblock { box-shadow: none; }
     @media (max-width: 600px) {
       .docs-topbar { padding: 0 12px; }
@@ -75,27 +61,31 @@
       .docs-link { padding: 5px 9px; font-size: 12px; }
     }
   </style>
-</head>
-<body>
+{% endblock %}
+
+{% block content %}
   <header class="docs-topbar">
-    <a class="docs-brand" href="/">
+    <a class="docs-brand" href="{% url 'scoguide_web:index' %}">
       <img src="{% asset_url 'scoguide-icon.png' %}" alt="ScoGuide" width="26" height="26" style="object-fit:contain;" />
       <span>ScoGuide</span>
-      <span class="docs-sub" style="color:#71717a;font-weight:400;">· Swagger API (Django)</span>
+      <span class="docs-sub" style="color:#64748b;font-weight:500;">· Swagger API (Django)</span>
     </a>
     <nav class="docs-actions">
-      <a class="docs-link" href="/api/openapi.json" target="_blank" rel="noopener">OpenAPI JSON</a>
-      <a class="docs-link" href="/">Retour au chat</a>
+      <a class="docs-link" href="{% url 'scoguide_api:openapi_json' %}" target="_blank" rel="noopener">OpenAPI JSON</a>
+      <a class="docs-link" href="{% url 'scoguide_web:chat' %}">Ouvrir le Chat</a>
+      <a class="docs-link" href="{% url 'scoguide_web:index' %}">Accueil</a>
     </nav>
   </header>
 
   <div id="swagger-ui"></div>
+{% endblock %}
 
+{% block scripts %}
   <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
   <script>
     window.addEventListener("DOMContentLoaded", () => {
       SwaggerUIBundle({
-        url: "/api/openapi.json",
+        url: "{% url 'scoguide_api:openapi_json' %}",
         dom_id: "#swagger-ui",
         deepLinking: true,
         defaultModelsExpandDepth: 1,
@@ -105,5 +95,4 @@
       });
     });
   </script>
-</body>
-</html>
+{% endblock %}

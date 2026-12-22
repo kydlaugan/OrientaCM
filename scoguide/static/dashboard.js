@@ -151,30 +151,173 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Shell Mode: Landing Page vs App Workspace
+  // Shell Mode & Clean Django URL Sync (History API + popstate)
   // ---------------------------------------------------------------------------
-  function showLanding() {
+  const ROUTE_TO_PATH = {
+    landing: "/",
+    dashboard: "/dashboard/",
+    onboarding: "/onboarding/",
+    chat: "/chat/",
+    explorer: "/universites/",
+    concours: "/concours/",
+  };
+
+  const ROUTE_TO_TITLE = {
+    landing: "ScoGuide — Orientation Scolaire & Post-Bac au Cameroun",
+    dashboard: "Mon Tableau de Bord — ScoGuide",
+    onboarding: "Mon Bilan d'Orientation — ScoGuide",
+    chat: "Assistant IA d'Orientation — ScoGuide",
+    explorer: "Universités d'État & IPES MINESUP — ScoGuide",
+    concours: "Grands Concours Nationaux — ScoGuide",
+  };
+
+  function resolveRouteFromPath(pathname) {
+    const clean = (pathname || "/").replace(/\/+$/, "") || "/";
+    if (clean === "/dashboard") return "dashboard";
+    if (clean === "/onboarding") return "onboarding";
+    if (clean === "/chat") return "chat";
+    if (clean === "/universites") return "explorer";
+    if (clean === "/concours") return "concours";
+    return "landing";
+  }
+
+  function syncBrowserUrl(routeKey, pushState = true) {
+    const targetPath = ROUTE_TO_PATH[routeKey] || "/";
+    const targetTitle = ROUTE_TO_TITLE[routeKey] || ROUTE_TO_TITLE.landing;
+    document.title = targetTitle;
+    if (!pushState || !window.history || !window.history.pushState) return;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ route: routeKey }, targetTitle, targetPath);
+    }
+  }
+
+  const PUBLIC_PAGES = ["landing", "explorer", "concours"];
+  let activePublicPage = "landing";
+  let pubExpCategory = "public";
+  let pubExpPage = 1;
+  let pubPublicPage = 1;
+  let pubPublicAllCache = [];
+  let pubExpFiltersLoaded = false;
+  let pubExpSearchTimer = null;
+  let pubConcCache = [];
+  let pubConcLevel = "";
+  let pubConcPage = 1;
+  let activeBgLoads = 0;
+  const PUB_PER_PAGE = 6;
+
+  function beginPublicLoading() {
+    activeBgLoads += 1;
+    document.getElementById("im-top-loader")?.classList.remove("hidden");
+  }
+
+  function endPublicLoading() {
+    activeBgLoads = Math.max(0, activeBgLoads - 1);
+    if (activeBgLoads === 0) {
+      document.getElementById("im-top-loader")?.classList.add("hidden");
+    }
+  }
+
+  function renderImGridSkeleton(gridEl, count = 6) {
+    if (!gridEl) return;
+    const cards = [];
+    for (let i = 0; i < count; i += 1) {
+      cards.push(`
+        <div class="im-skeleton-card" aria-hidden="true">
+          <div class="im-sk-head">
+            <div class="im-sk-circle"></div>
+            <div class="im-sk-lines">
+              <div class="im-sk-line w-70"></div>
+              <div class="im-sk-line w-40"></div>
+            </div>
+          </div>
+          <div class="im-sk-banner">
+            <div class="im-sk-line w-45"></div>
+            <div class="im-sk-line w-85"></div>
+          </div>
+          <div class="im-sk-body">
+            <div class="im-sk-line w-60"></div>
+            <div class="im-sk-tags">
+              <span class="im-sk-pill"></span>
+              <span class="im-sk-pill"></span>
+              <span class="im-sk-pill"></span>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+    gridEl.innerHTML = cards.join("");
+  }
+
+  function syncPublicHeaderNav(pageName) {
+    document.querySelectorAll("[data-public-page], [data-public-nav]").forEach((el) => {
+      const target = el.getAttribute("data-public-page") || el.getAttribute("data-public-nav");
+      if (el.classList.contains("im-nav-link")) {
+        el.classList.toggle("active", target === pageName);
+      }
+    });
+  }
+
+  function showPublicPage(pageName, opts = {}) {
+    const page = PUBLIC_PAGES.includes(pageName) ? pageName : "landing";
+    const pushState = opts.pushState !== false;
+    activePublicPage = page;
+
     landingScreen.classList.remove("hidden");
     appShell.classList.add("hidden");
     document.documentElement.classList.add("landing-active");
     document.body.classList.add("landing-active");
+
+    PUBLIC_PAGES.forEach((p) => {
+      const el = document.getElementById(`public-page-${p}`);
+      if (el) el.classList.toggle("hidden", p !== page);
+    });
+
+    syncPublicHeaderNav(page);
+    syncBrowserUrl(page, pushState);
     window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (page === "explorer") {
+      loadPublicExplorerData();
+    } else if (page === "concours") {
+      loadPublicConcoursData(pubConcLevel);
+    }
   }
 
-  function showApp(targetView) {
+  function showLanding(opts = {}) {
+    showPublicPage("landing", opts);
+  }
+
+  function showApp(targetView, opts = {}) {
+    const pushState = opts.pushState !== false;
+    const requested = targetView || (currentUser ? "dashboard" : "chat");
+
+    // En mode invité (non connecté), les pages Annuaire et Concours restent
+    // dans le portail public cohérent (header + pages propres + footer, SANS sidebar dashboard).
+    if (!currentUser && (requested === "explorer" || requested === "concours")) {
+      showPublicPage(requested, { pushState });
+      return;
+    }
+
     landingScreen.classList.add("hidden");
     appShell.classList.remove("hidden");
     document.documentElement.classList.remove("landing-active");
     document.body.classList.remove("landing-active");
-    switchView(targetView || (currentUser ? "dashboard" : "chat"));
+
+    updateGuestIndicators();
+    switchView(requested, { pushState });
   }
 
   function updateGuestIndicators() {
     const isGuest = !currentUser;
+    const isAdmin = Boolean(currentUser && currentUser.role === "admin");
+    appShell.classList.toggle("guest-chat-mode", isGuest);
     navLockDash?.classList.toggle("hidden", !isGuest);
     navLockWizard?.classList.toggle("hidden", !isGuest);
     guestChatBanner?.classList.toggle("hidden", !isGuest);
     sidebarBackLandingBtn?.classList.toggle("hidden", !isGuest);
+    document.getElementById("topbar-guest-nav")?.classList.toggle("hidden", !isGuest);
+    document.getElementById("topbar-register-btn")?.classList.toggle("hidden", !isGuest);
+    document.getElementById("pub-conc-sync-btn")?.classList.toggle("hidden", !isAdmin);
   }
 
   function syncDashboardState() {
@@ -206,9 +349,10 @@
     }
   }
 
-  function switchView(viewName) {
+  function switchView(viewName, opts = {}) {
     if (!VIEWS.includes(viewName)) viewName = currentUser ? "dashboard" : "chat";
     activeView = viewName;
+    syncBrowserUrl(viewName, opts.pushState !== false);
 
     VIEWS.forEach((v) => {
       const el = document.getElementById(`view-${v}`);
@@ -300,7 +444,7 @@
     const budget = parseInt(budgetInput.value, 10) || 500000;
     const domTxt = selectedDomains.size ? Array.from(selectedDomains).join(", ") : "Détectés automatiquement via tes notes";
     wizardSummaryBox.innerHTML = `
-      <strong>Récapitulatif avant analyse XAI :</strong><br/>
+      <strong>Récapitulatif avant analyse :</strong><br/>
       • <strong>Scolarité :</strong> ${esc(seriesInput.value || levelInput.options[levelInput.selectedIndex].text)} (${esc(systemInput.value)})<br/>
       • <strong>Notes :</strong> ${subs.length} matière(s) saisie(s)${avg !== null ? ` · Moyenne pondérée : <strong>${avg.toFixed(2)}/20</strong>` : ""}<br/>
       • <strong>Préférences :</strong> ${esc(domTxt)}<br/>
@@ -550,7 +694,7 @@
       const dimMeta = [
         ["Académique", dims.academique],
         ["Trajectoire", dims.trajectoire],
-        ["Intérêts NLP", dims.interets_nlp],
+        ["Intérêts", dims.interets_nlp],
         ["Budget", dims.budget],
         ["Proximité", dims.proximite],
         ["Employabilité", dims.employabilite],
@@ -654,7 +798,7 @@
     hideParseFeedback();
     runAnalysisBtn.disabled = true;
     const prevTxt = runAnalysisBtn.textContent;
-    runAnalysisBtn.textContent = "Calcul XAI en cours…";
+    runAnalysisBtn.textContent = "Analyse de ton profil en cours…";
     const payload = collectProfilePayload();
     try {
       const res = await fetch("/api/orientation/analyze", {
@@ -670,7 +814,7 @@
       renderDashboard(data.profile || payload, data.analysis);
       switchDashTab("overview");
       showApp("dashboard");
-      showToast("Bilan XAI généré et sauvegardé sur ton compte !", "success");
+      showToast("Bilan d'orientation généré et sauvegardé sur ton compte !", "success");
     } catch {
       showParseFeedback("Erreur réseau lors de la génération du bilan.", true);
     } finally {
@@ -680,15 +824,588 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Explorer & Concours (Publicly accessible)
+  // Unified Imobbis-Style Card Builders (Public Portal & Authenticated Space)
+  // ---------------------------------------------------------------------------
+  const PIN_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`;
+
+  function monogram(text, fallback = "SG") {
+    const clean = (text || "").replace(/[()]/g, " ").trim();
+    if (!clean) return fallback;
+    if (clean.length <= 4 && /^[A-Za-z0-9'-]+$/.test(clean)) return clean.toUpperCase();
+    const parts = clean.split(/[\s'-]+/).filter((w) => w.length > 2 && !/^(DE|DU|DES|LA|LE|LES|ET|OF|THE|AND|FOR|IN|EN)$/i.test(w));
+    return (parts.slice(0, 3).map((w) => w[0]).join("") || clean.slice(0, 3)).toUpperCase();
+  }
+
+  function cleanDisplayTitle(raw) {
+    const str = (raw || "").trim().replace(/^\(/, "");
+    if (!str) return "";
+    // Convertit les titres tout en MAJUSCULES en casse lisible tout en préservant les sigles courts
+    const letters = str.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, "");
+    const upperRatio = letters ? (letters.replace(/[^A-ZÀ-ÖØ-Þ]/g, "").length / letters.length) : 0;
+    if (upperRatio < 0.72) return str;
+    const smallWords = new Set(["de", "du", "des", "d", "l", "la", "le", "les", "et", "en", "à", "au", "aux", "pour", "of", "and", "in", "for", "the"]);
+    return str
+      .split(/(\s+|\(|\)|-|\/|')/)
+      .map((tok, idx) => {
+        if (!tok || /^[\s()\-/']+$/.test(tok)) return tok;
+        if (tok.length <= 5 && /^[A-Z0-9]+$/.test(tok) && idx > 0) return tok;
+        const low = tok.toLowerCase();
+        if (idx > 0 && smallWords.has(low)) return low;
+        return low.charAt(0).toUpperCase() + low.slice(1);
+      })
+      .join("");
+  }
+
+  function shortLabel(item) {
+    const txt = String(item || "").trim();
+    const paren = txt.match(/\(([A-Z0-9][A-Za-z0-9\-']{1,12})\b/);
+    if (paren) return paren[1];
+    return txt.split("—")[0].split("(")[0].trim().slice(0, 32);
+  }
+
+  function openUniversityDetailModal(u) {
+    const modal = document.getElementById("ipes-modal");
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    if (!modal || !titleEl || !bodyEl) return;
+
+    titleEl.textContent = `${u.nom} (${u.sigle || ""})`;
+    const facs = (u.facultes || []).map((f) => `<li>${esc(f)}</li>`).join("");
+    const schools = (u.grandes_ecoles_instituts || []).map((g) => `<li>${esc(g)}</li>`).join("");
+    bodyEl.innerHTML = `
+      <div class="modal-section">
+        <h4>Informations générales</h4>
+        <p><strong>Ville / Campus :</strong> ${esc(u.ville || "")} · <strong>Région :</strong> ${esc(u.region || "")}</p>
+        <p><strong>Système :</strong> ${esc(u.systeme || "LMD")} · <strong>Droits universitaires :</strong> ~50 000 FCFA / an (indicatif)</p>
+        ${u.site_web ? `<p><strong>Portail :</strong> ${esc(u.site_web)}</p>` : ""}
+      </div>
+      ${schools ? `<div class="modal-section"><h4>Grandes Écoles &amp; Instituts (${(u.grandes_ecoles_instituts || []).length})</h4><ul class="xai-justifications">${schools}</ul></div>` : ""}
+      ${facs ? `<div class="modal-section"><h4>Facultés (${(u.facultes || []).length})</h4><ul class="xai-justifications">${facs}</ul></div>` : ""}
+      <div class="modal-section" style="padding-top:12px;">
+        <button type="button" class="im-foot-cta" id="modal-univ-ask-btn">Poser une question sur ${esc(u.sigle || u.nom)} à l'IA</button>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+    bodyEl.querySelector("#modal-univ-ask-btn")?.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      window.ScoGuideApp?.openChatWithPrompt(
+        `Donne-moi les facultés, grandes écoles, critères d'admission et modalités de préinscription à ${u.nom}.`
+      );
+    });
+  }
+
+  function buildUniversityImCard(u) {
+    const card = document.createElement("article");
+    card.className = "im-card";
+    const sigle = (u.sigle && u.sigle.length <= 5) ? u.sigle : monogram(u.nom, "UN");
+    const schools = u.grandes_ecoles_instituts || [];
+    const facs = u.facultes || [];
+    const highlights = schools.slice(0, 3).map(shortLabel).join(" · ") || facs.slice(0, 3).map(shortLabel).join(" · ") || "Système LMD";
+    const countsLine = `${facs.length} faculté${facs.length > 1 ? "s" : ""} · ${schools.length} grande${schools.length > 1 ? "s" : ""} école${schools.length > 1 ? "s" : ""}`;
+
+    card.innerHTML = `
+      <div class="im-card-head">
+        <div class="im-card-author">
+          <div class="im-avatar">${esc(sigle)}</div>
+          <div class="im-author-meta">
+            <h3>${esc(u.nom)}</h3>
+            <span class="im-badge">Université d'État</span>
+          </div>
+        </div>
+        <span class="im-type-chip">${esc((u.systeme || "Public").split("/")[0].trim())}</span>
+      </div>
+      <div class="im-card-banner">
+        <span class="im-banner-kicker">${esc(u.ville || "")} · ${esc(u.region || "")}</span>
+        <strong class="im-clamp-1">${esc(highlights)}</strong>
+      </div>
+      <div class="im-card-body">
+        <div class="im-card-loc-price">
+          <span class="im-loc">${PIN_SVG}${esc(countsLine)}</span>
+          <strong class="im-price">50 000 FCFA / an</strong>
+        </div>
+        <div class="im-card-tags">
+          <span>Système LMD</span>
+          <span>Public MINESUP</span>
+          <span>${esc(u.region || "Cameroun")}</span>
+        </div>
+      </div>
+      <div class="im-card-foot">
+        <button type="button" class="im-foot-link exp-fiche-btn">Voir la fiche</button>
+        <button type="button" class="im-foot-cta exp-chat-btn">Demander à l'IA</button>
+      </div>
+    `;
+    card.querySelector(".exp-fiche-btn").addEventListener("click", () => openUniversityDetailModal(u));
+    card.querySelector(".exp-chat-btn").addEventListener("click", () => {
+      window.ScoGuideApp?.openChatWithPrompt(
+        `Donne-moi les facultés, grandes écoles, critères d'admission et modalités de préinscription à ${u.nom}.`
+      );
+    });
+    return card;
+  }
+
+  function buildIpesImCard(ip) {
+    const card = document.createElement("article");
+    card.className = "im-card";
+    const rawSigle = (ip.sigle && ip.sigle !== "N/A") ? ip.sigle.trim() : "";
+    const sigle = (rawSigle && rawSigle.length <= 4 && !/\s/.test(rawSigle)) ? rawSigle.toUpperCase() : monogram(rawSigle || ip.denomination, "IP");
+    const displayName = cleanDisplayTitle(ip.denomination);
+    const dipls = (ip.diplomes_offerts || []).slice(0, 3);
+    const primaryDomain = (ip.domaines || [])[0] || "Formations professionnelles agréées";
+    const langs = (ip.langues || []).map((l) => l.charAt(0).toUpperCase() + l.slice(1)).join(" / ") || "Français";
+
+    card.innerHTML = `
+      <div class="im-card-head">
+        <div class="im-card-author">
+          <div class="im-avatar">${esc(sigle)}</div>
+          <div class="im-author-meta">
+            <h3 title="${esc(displayName)}">${esc(displayName)}</h3>
+            <span class="im-badge">IPES Agréé MINESUP</span>
+          </div>
+        </div>
+        <span class="im-type-chip">Privé</span>
+      </div>
+      <div class="im-card-banner">
+        <span class="im-banner-kicker">${esc(ip.ville || "")} · ${esc(ip.region || "Cameroun")}</span>
+        <strong class="im-clamp-1">${esc(primaryDomain)}</strong>
+      </div>
+      <div class="im-card-body">
+        <div class="im-card-loc-price">
+          <span class="im-loc">${PIN_SVG}${esc(langs)}</span>
+          <strong class="im-price">${esc(ip.ville || ip.region || "")}</strong>
+        </div>
+        <div class="im-card-tags">
+          ${dipls.length ? dipls.map((d) => `<span>${esc(d)}</span>`).join("") : "<span>Filières agréées</span>"}
+        </div>
+      </div>
+      <div class="im-card-foot">
+        <button type="button" class="im-foot-link exp-fiche-btn">Fiche officielle</button>
+        <button type="button" class="im-foot-cta exp-chat-btn">Demander à l'IA</button>
+      </div>
+    `;
+    card.querySelector(".exp-fiche-btn").addEventListener("click", () => {
+      window.ScoGuideApp?.openIpesModal(ip.id);
+    });
+    card.querySelector(".exp-chat-btn").addEventListener("click", () => {
+      window.ScoGuideApp?.openChatWithPrompt(
+        `Donne-moi la fiche, les formations clés, frais indicatifs et contacts de ${ip.denomination} (${ip.ville}).`
+      );
+    });
+    return card;
+  }
+
+  function buildAgentHandoffCard({ subject, queryText, kindLabel, onReset }) {
+    const box = document.createElement("div");
+    box.className = "im-agent-handoff";
+    const safeQ = queryText ? `« ${esc(queryText)} »` : `ce ${esc(kindLabel)}`;
+    box.innerHTML = `
+      <div class="im-handoff-copy">
+        <span class="im-page-kicker">Recherche web temps réel disponible</span>
+        <h3>Aucun résultat stocké en base pour ${safeQ}</h3>
+        <p>
+          Ce ${esc(kindLabel)} n'est pas encore enregistré dans notre base locale, mais <strong>l'Assistant IA ScoGuide peut lancer une recherche web en direct</strong> (arrêtés officiels, conditions, dates et pièces).
+          <strong>Souhaites-tu continuer la discussion avec l'Assistant IA ?</strong>
+        </p>
+      </div>
+      <div class="im-handoff-actions">
+        <button type="button" class="im-btn-pill-primary handoff-go-btn">Oui, continuer avec l'Assistant IA &rarr;</button>
+        <button type="button" class="im-btn-ghost handoff-reset-btn">Modifier ma recherche</button>
+      </div>
+    `;
+    box.querySelector(".handoff-go-btn").addEventListener("click", () => {
+      window.ScoGuideApp?.openChatWithPrompt(subject);
+    });
+    box.querySelector(".handoff-reset-btn").addEventListener("click", () => {
+      if (typeof onReset === "function") onReset();
+    });
+    return box;
+  }
+
+  function truncateClean(str, maxLen) {
+    const txt = String(str || "").replace(/\s+/g, " ").trim();
+    if (txt.length <= maxLen) return txt;
+    return `${txt.slice(0, maxLen - 1).replace(/[\s,;:\-(/]+$/, "")}…`;
+  }
+
+  function extractConcoursCode(nom) {
+    const raw = String(nom || "").trim();
+    const lead = raw.match(/^([A-Z0-9']{2,6})\b/);
+    if (lead) return lead[1].slice(0, 5);
+    return monogram(raw, "CN");
+  }
+
+  function shortLevelPill(niveau, fallbackLabel) {
+    const n = String(niveau || "").toLowerCase();
+    if (n === "bepc") return "BEPC / O-Level";
+    if (n === "bac") return "Bac / GCE A-Level";
+    if (n === "licence") return "Licence / Master";
+    return truncateClean(fallbackLabel || "Concours national", 22);
+  }
+
+  function safeHttpUrl(raw) {
+    const str = String(raw || "").trim();
+    if (!str) return "";
+    try {
+      const parsed = new URL(str);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") return parsed.href;
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function openConcoursDetailModal(c) {
+    const modal = document.getElementById("ipes-modal");
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    if (!modal || !titleEl || !bodyEl) return;
+
+    const safeSrc = safeHttpUrl(c.source_url);
+    titleEl.textContent = c.nom || "Détails du concours";
+    bodyEl.innerHTML = `
+      <div class="modal-section">
+        <h4>Conditions &amp; Calendrier</h4>
+        <p><strong>Niveau :</strong> ${esc(c.niveau_label || "Officiel")}</p>
+        <p><strong>Séries / diplômes :</strong> ${esc(c.series || "Selon arrêté")}</p>
+        <p><strong>Période habituelle :</strong> ${esc(c.periode_habituelle || "Annuel")}</p>
+        <p><strong>Frais de dossier :</strong> ${esc(c.frais_dossier || "Selon arrêté officiel")}</p>
+        <p><strong>Tutelle :</strong> ${esc(c.tutelle || "MINESUP / Cameroun")}</p>
+        ${c.ville ? `<p><strong>Centres / Ville :</strong> ${esc(c.ville)}</p>` : ""}
+        ${safeSrc ? `<p><strong>Source :</strong> <a class="modal-link" href="${esc(safeSrc)}" target="_blank" rel="noopener noreferrer">${esc(safeSrc)}</a></p>` : ""}
+      </div>
+      ${c.domaine ? `<div class="modal-section"><h4>Domaines &amp; Filières</h4><p>${esc(c.domaine)}</p></div>` : ""}
+      ${c.pieces_cles ? `<div class="modal-section"><h4>Pièces clés du dossier</h4><p>${esc(c.pieces_cles)}</p></div>` : ""}
+      <div class="modal-section" style="padding-top:12px;">
+        <button type="button" class="im-foot-cta" id="modal-conc-ask-btn">Préparer ce concours avec l'IA</button>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+    bodyEl.querySelector("#modal-conc-ask-btn")?.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      window.ScoGuideApp?.openChatWithPrompt(
+        `Donne-moi les conditions d'admission, épreuves, calendrier actualisé et conseils de préparation pour le concours ${c.nom}.`
+      );
+    });
+  }
+
+  function buildConcoursImCard(c) {
+    const card = document.createElement("article");
+    card.className = "im-card";
+    const code = extractConcoursCode(c.nom);
+    const chipLabel = c.is_web_discovered ? "Veille Web" : "Concours";
+    const shortTitle = truncateClean(c.nom, 72);
+    const levelPill = shortLevelPill(c.niveau, c.niveau_label);
+    const shortPeriod = truncateClean(c.periode_habituelle || "Session annuelle", 34);
+    const shortDomain = truncateClean(c.domaine || "Grande École Nationale", 52);
+    const shortSeries = truncateClean(c.series || "Toutes séries", 32);
+    const shortFee = truncateClean((c.frais_dossier || "Officiel").replace(/\s*\(indicatif\)/i, ""), 22);
+    const shortPieces = truncateClean(c.pieces_cles || "Dossier réglementaire officiel", 92);
+
+    card.innerHTML = `
+      <div class="im-card-head">
+        <div class="im-card-author">
+          <div class="im-avatar">${esc(code)}</div>
+          <div class="im-author-meta">
+            <h3 class="im-clamp-2" title="${esc(c.nom)}">${esc(shortTitle)}</h3>
+            <span class="im-badge" title="${esc(c.niveau_label || levelPill)}">${esc(levelPill)}</span>
+          </div>
+        </div>
+        <span class="im-type-chip">${esc(chipLabel)}</span>
+      </div>
+      <div class="im-card-banner">
+        <span class="im-banner-kicker im-clamp-1" title="${esc(c.periode_habituelle || "")}">Période : ${esc(shortPeriod)}</span>
+        <strong class="im-clamp-1" title="${esc(c.domaine || "")}">${esc(shortDomain)}</strong>
+      </div>
+      <div class="im-card-body">
+        <div class="im-card-loc-price">
+          <span class="im-loc" title="${esc(c.series || "")}">${PIN_SVG}<span class="im-ellipsis">${esc(shortSeries)}</span></span>
+          <strong class="im-price" title="${esc(c.frais_dossier || "")}">${esc(shortFee)}</strong>
+        </div>
+        <p class="im-card-desc im-clamp-2" title="${esc(c.pieces_cles || "")}">${esc(shortPieces)}</p>
+      </div>
+      <div class="im-card-foot">
+        <button type="button" class="im-foot-link conc-detail-btn">Voir détails</button>
+        <button type="button" class="im-foot-cta conc-chat-btn">Préparer (IA)</button>
+      </div>
+    `;
+    card.querySelector(".conc-detail-btn").addEventListener("click", () => openConcoursDetailModal(c));
+    card.querySelector(".conc-chat-btn").addEventListener("click", () => {
+      window.ScoGuideApp?.openChatWithPrompt(
+        `Donne-moi les conditions d'admission, épreuves, calendrier actualisé et conseils de préparation pour le concours ${c.nom}.`
+      );
+    });
+    return card;
+  }
+
+  function renderPager(containerEl, currentPage, totalPages, onPageChange) {
+    if (!containerEl) return;
+    if (totalPages <= 1) {
+      containerEl.innerHTML = "";
+      return;
+    }
+    containerEl.innerHTML = `
+      <button type="button" class="im-page-btn" data-pg="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>&larr; Précédent</button>
+      <span class="im-page-info">Page <strong>${currentPage}</strong> / ${totalPages}</span>
+      <button type="button" class="im-page-btn" data-pg="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>Suivant &rarr;</button>
+    `;
+    containerEl.querySelectorAll("[data-pg]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = Number(btn.getAttribute("data-pg"));
+        if (next >= 1 && next <= totalPages) onPageChange(next);
+      });
+    });
+  }
+
+  function syncPublicExplorerFilterControls() {
+    const isIpes = pubExpCategory === "ipes";
+    document.getElementById("pub-exp-univ-jump")?.classList.toggle("hidden", isIpes);
+    document.getElementById("pub-exp-domain")?.classList.toggle("hidden", !isIpes);
+    document.getElementById("pub-exp-diploma")?.classList.toggle("hidden", !isIpes);
+    document.getElementById("pub-exp-lang")?.classList.toggle("hidden", !isIpes);
+
+    const hasActiveFilter = Boolean(
+      (document.getElementById("pub-exp-search")?.value || "").trim() ||
+      (document.getElementById("pub-exp-region")?.value || "") ||
+      (document.getElementById("pub-exp-univ-jump")?.value || "") ||
+      (document.getElementById("pub-exp-domain")?.value || "") ||
+      (document.getElementById("pub-exp-diploma")?.value || "") ||
+      (document.getElementById("pub-exp-lang")?.value || "")
+    );
+    document.getElementById("pub-exp-reset-btn")?.classList.toggle("hidden", !hasActiveFilter);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Public Portal Explorer & Concours (Clean 6-Per-Page Pagination + <select>s)
+  // ---------------------------------------------------------------------------
+  async function loadPublicExplorerData(resetPage = false) {
+    if (resetPage) {
+      pubExpPage = 1;
+      pubPublicPage = 1;
+    }
+    syncPublicExplorerFilterControls();
+
+    const region = document.getElementById("pub-exp-region")?.value || "";
+    const q = (document.getElementById("pub-exp-search")?.value || "").trim();
+    const jumpSigle = document.getElementById("pub-exp-univ-jump")?.value || "";
+    const domaine = document.getElementById("pub-exp-domain")?.value || "";
+    const diplome = document.getElementById("pub-exp-diploma")?.value || "";
+    const langue = document.getElementById("pub-exp-lang")?.value || "";
+
+    const params = new URLSearchParams();
+    params.set("category", pubExpCategory);
+    if (region) params.set("region", region);
+    if (q) params.set("q", q);
+    if (pubExpCategory === "ipes") {
+      if (domaine) params.set("domaine", domaine);
+      if (diplome) params.set("diplome", diplome);
+      if (langue) params.set("langue", langue);
+      params.set("page", String(pubExpPage));
+      params.set("per_page", String(PUB_PER_PAGE));
+    }
+
+    const activeGrid =
+      pubExpCategory === "public"
+        ? document.getElementById("pub-exp-public-grid")
+        : document.getElementById("pub-exp-ipes-grid");
+    const pubWrapPre = document.getElementById("pub-exp-public-wrap");
+    const ipesWrapPre = document.getElementById("pub-exp-ipes-wrap");
+    pubWrapPre?.classList.toggle("hidden", pubExpCategory !== "public");
+    ipesWrapPre?.classList.toggle("hidden", pubExpCategory !== "ipes");
+    renderImGridSkeleton(activeGrid, PUB_PER_PAGE);
+    beginPublicLoading();
+
+    try {
+      const res = await fetch(`/api/orientation/universities?${params.toString()}`);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      // Peuple les <select> dynamiques une seule fois
+      if (!pubExpFiltersLoaded) {
+        pubExpFiltersLoaded = true;
+        const domSel = document.getElementById("pub-exp-domain");
+        const dipSel = document.getElementById("pub-exp-diploma");
+        if (domSel && data.domains_list) {
+          data.domains_list.forEach((d) => {
+            const opt = document.createElement("option");
+            opt.value = d;
+            opt.textContent = d;
+            domSel.appendChild(opt);
+          });
+        }
+        if (dipSel && data.diplomas_list) {
+          data.diplomas_list.forEach((d) => {
+            const opt = document.createElement("option");
+            opt.value = d;
+            opt.textContent = d;
+            dipSel.appendChild(opt);
+          });
+        }
+      }
+
+      if (pubExpCategory === "public" && !region && !q && !pubPublicAllCache.length) {
+        pubPublicAllCache = data.public_universities || [];
+        const jumpSel = document.getElementById("pub-exp-univ-jump");
+        if (jumpSel && jumpSel.options.length <= 1) {
+          pubPublicAllCache.forEach((u) => {
+            const opt = document.createElement("option");
+            opt.value = u.sigle || u.nom;
+            opt.textContent = `${u.nom} (${u.ville})`;
+            jumpSel.appendChild(opt);
+          });
+        }
+      }
+
+      const pubWrap = document.getElementById("pub-exp-public-wrap");
+      const ipesWrap = document.getElementById("pub-exp-ipes-wrap");
+      pubWrap?.classList.toggle("hidden", pubExpCategory !== "public");
+      ipesWrap?.classList.toggle("hidden", pubExpCategory !== "ipes");
+
+      if (pubExpCategory === "public") {
+        let pubList = data.public_universities || [];
+        if (jumpSigle) {
+          pubList = pubList.filter((u) => (u.sigle || u.nom) === jumpSigle);
+        }
+        const totalPages = Math.max(1, Math.ceil(pubList.length / PUB_PER_PAGE));
+        pubPublicPage = Math.min(pubPublicPage, totalPages);
+        const slice = pubList.slice((pubPublicPage - 1) * PUB_PER_PAGE, pubPublicPage * PUB_PER_PAGE);
+
+        const pubCount = document.getElementById("pub-exp-public-count");
+        const pubGrid = document.getElementById("pub-exp-public-grid");
+        if (pubCount) pubCount.textContent = String(pubList.length);
+        if (pubGrid) {
+          pubGrid.innerHTML = "";
+          if (!slice.length) {
+            pubGrid.appendChild(
+              buildAgentHandoffCard({
+                queryText: q || region,
+                kindLabel: "établissement",
+                subject: `Fais une recherche actualisée sur « ${q || region} » (université ou école au Cameroun) : filières, frais et modalités d'admission.`,
+                onReset: () => document.getElementById("pub-exp-reset-btn")?.click(),
+              })
+            );
+          } else {
+            slice.forEach((u) => pubGrid.appendChild(buildUniversityImCard(u)));
+          }
+        }
+        renderPager(document.getElementById("pub-exp-public-pager"), pubPublicPage, totalPages, (pg) => {
+          pubPublicPage = pg;
+          loadPublicExplorerData(false);
+        });
+      } else {
+        const ipesList = data.ipes_sample || [];
+        const matched = Number(data.ipes_matched_count ?? ipesList.length);
+        const totalPages = Number(data.ipes_total_pages || 1);
+        const curPage = Number(data.ipes_page || 1);
+
+        const ipesCount = document.getElementById("pub-exp-ipes-count");
+        const ipesGrid = document.getElementById("pub-exp-ipes-grid");
+        if (ipesCount) ipesCount.textContent = String(matched);
+        if (ipesGrid) {
+          ipesGrid.innerHTML = "";
+          if (!ipesList.length) {
+            ipesGrid.appendChild(
+              buildAgentHandoffCard({
+                queryText: q || domaine || region,
+                kindLabel: "établissement IPES",
+                subject: `Fais une recherche web actualisée sur l'IPES ou formation « ${q || domaine || region} » au Cameroun : agrément MINESUP, filières, frais et localisation.`,
+                onReset: () => document.getElementById("pub-exp-reset-btn")?.click(),
+              })
+            );
+          } else {
+            ipesList.forEach((ip) => ipesGrid.appendChild(buildIpesImCard(ip)));
+          }
+        }
+        const onPage = (pg) => {
+          pubExpPage = pg;
+          loadPublicExplorerData(false);
+          document.getElementById("pub-exp-ipes-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        renderPager(document.getElementById("pub-exp-ipes-pager"), curPage, totalPages, onPage);
+        renderPager(document.getElementById("pub-exp-ipes-pager-bottom"), curPage, totalPages, onPage);
+      }
+    } catch {
+      // Ignore
+    } finally {
+      endPublicLoading();
+    }
+  }
+
+  async function loadPublicConcoursData(niveau) {
+    pubConcLevel = niveau || "";
+    pubConcPage = 1;
+    renderImGridSkeleton(document.getElementById("pub-conc-grid"), PUB_PER_PAGE);
+    beginPublicLoading();
+    try {
+      const url = pubConcLevel ? `/api/orientation/concours?niveau=${encodeURIComponent(pubConcLevel)}` : "/api/orientation/concours";
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const data = await res.json();
+      pubConcCache = data.concours || [];
+      renderPublicConcours();
+    } catch {
+      // Ignore
+    } finally {
+      endPublicLoading();
+    }
+  }
+
+  function renderPublicConcours() {
+    const q = (document.getElementById("pub-conc-search")?.value || "").trim().toLowerCase();
+    const grid = document.getElementById("pub-conc-grid");
+    const countEl = document.getElementById("pub-conc-count");
+    if (!grid) return;
+
+    const filtered = pubConcCache.filter((c) => {
+      if (!q) return true;
+      const blob = `${c.nom} ${c.series} ${c.domaine} ${c.niveau_label} ${c.pieces_cles}`.toLowerCase();
+      return blob.includes(q);
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PUB_PER_PAGE));
+    pubConcPage = Math.min(pubConcPage, totalPages);
+    const slice = filtered.slice((pubConcPage - 1) * PUB_PER_PAGE, pubConcPage * PUB_PER_PAGE);
+
+    if (countEl) countEl.textContent = String(filtered.length);
+    grid.innerHTML = "";
+    if (!slice.length) {
+      const searchVal = (document.getElementById("pub-conc-search")?.value || "").trim();
+      grid.appendChild(
+        buildAgentHandoffCard({
+          queryText: searchVal || pubConcLevel,
+          kindLabel: "concours",
+          subject: `Fais une recherche web actualisée sur le concours « ${searchVal || pubConcLevel} » au Cameroun : conditions d'admission, séries ou diplômes requis, dates d'ouverture 2025-2026, frais et pièces du dossier.`,
+          onReset: () => {
+            const s = document.getElementById("pub-conc-search");
+            if (s) s.value = "";
+            pubConcLevel = "";
+            document.querySelectorAll("#pub-conc-level-pills .im-pill-tab").forEach((b) => {
+              b.classList.toggle("active", b.getAttribute("data-pub-conc-lvl") === "");
+            });
+            loadPublicConcoursData("");
+          },
+        })
+      );
+    } else {
+      slice.forEach((c) => grid.appendChild(buildConcoursImCard(c)));
+    }
+    renderPager(document.getElementById("pub-conc-pager"), pubConcPage, totalPages, (pg) => {
+      pubConcPage = pg;
+      renderPublicConcours();
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Authenticated Workspace Explorer & Concours (Same Unified .im-card UI!)
   // ---------------------------------------------------------------------------
   async function loadExplorerData() {
     const region = explorerRegionSelect.value || "";
     const cat = explorerCatSelect.value || "all";
+    const q = (explorerSearchInput.value || "").trim();
     try {
       const params = new URLSearchParams();
       if (region) params.set("region", region);
       if (cat && cat !== "all") params.set("category", cat);
+      if (q) params.set("q", q);
+      params.set("limit", "48");
       const res = await fetch(`/api/orientation/universities?${params.toString()}`);
       if (!res.ok) return;
       const data = await res.json();
@@ -722,53 +1439,10 @@
     explorerIpesCount.textContent = String(ipesList.length);
 
     explorerPublicGrid.innerHTML = "";
-    pubList.forEach((u) => {
-      const card = document.createElement("article");
-      card.className = "inst-card";
-      card.innerHTML = `
-        <div>
-          <div class="inst-card-head">
-            <h4>${esc(u.nom)} (${esc(u.sigle)})</h4>
-            <span class="meta-tag public">${esc(u.systeme)}</span>
-          </div>
-          <p class="inst-desc" style="margin:6px 0;"><strong>${esc(u.ville)}</strong> · Région : ${esc(u.region)} · Droits : 50 000 FCFA/an</p>
-          <p class="inst-desc"><strong>Grandes écoles :</strong> ${esc((u.grandes_ecoles_instituts || []).slice(0, 3).join(" ; "))}</p>
-        </div>
-        <div class="inst-actions">
-          <button type="button" class="btn-primary-sg exp-chat-btn" style="padding:7px 13px;font-size:12.5px;">Modalités &amp; filières (IA)</button>
-        </div>
-      `;
-      card.querySelector(".exp-chat-btn").addEventListener("click", () => {
-        window.ScoGuideApp?.openChatWithPrompt(`Donne-moi les facultés, grandes écoles, critères d'admission et modalités de préinscription à ${u.nom}.`);
-      });
-      explorerPublicGrid.appendChild(card);
-    });
+    pubList.forEach((u) => explorerPublicGrid.appendChild(buildUniversityImCard(u)));
 
     explorerIpesGrid.innerHTML = "";
-    ipesList.forEach((ip) => {
-      const card = document.createElement("article");
-      card.className = "inst-card";
-      card.innerHTML = `
-        <div>
-          <div class="inst-card-head">
-            <h4>${esc(ip.denomination)}</h4>
-            <span class="meta-tag ipes">IPES MINESUP</span>
-          </div>
-          <p class="inst-desc" style="margin:6px 0;"><strong>${esc(ip.ville)}</strong> (${esc(ip.region)}) · ${esc((ip.diplomes_offerts || []).slice(0, 4).join(", "))}</p>
-        </div>
-        <div class="inst-actions">
-          <button type="button" class="btn-outline-sg exp-fiche-btn">Fiche officielle</button>
-          <button type="button" class="btn-primary-sg exp-chat-btn" style="padding:7px 13px;font-size:12.5px;">Demander à l'IA</button>
-        </div>
-      `;
-      card.querySelector(".exp-fiche-btn").addEventListener("click", () => {
-        window.ScoGuideApp?.openIpesModal(ip.id);
-      });
-      card.querySelector(".exp-chat-btn").addEventListener("click", () => {
-        window.ScoGuideApp?.openChatWithPrompt(`Donne-moi la fiche, les formations clés, frais indicatifs et contacts de ${ip.denomination} (${ip.ville}).`);
-      });
-      explorerIpesGrid.appendChild(card);
-    });
+    ipesList.forEach((ip) => explorerIpesGrid.appendChild(buildIpesImCard(ip)));
   }
 
   async function loadConcoursData(niveau) {
@@ -779,29 +1453,7 @@
       const data = await res.json();
       concoursLoaded = true;
       concoursGrid.innerHTML = "";
-      (data.concours || []).forEach((c) => {
-        const card = document.createElement("article");
-        card.className = "concours-card";
-        card.innerHTML = `
-          <div>
-            <div class="inst-card-head">
-              <h4>${esc(c.nom)}</h4>
-              <span class="meta-tag public">${esc(c.niveau_label)}</span>
-            </div>
-            <p class="concours-meta" style="margin-top:8px;"><strong>Séries :</strong> ${esc(c.series)}</p>
-            <p class="concours-meta"><strong>Période habituelle :</strong> ${esc(c.periode_habituelle)} · <strong>Frais :</strong> ${esc(c.frais_dossier)}</p>
-            <p class="concours-meta"><strong>Domaines :</strong> ${esc(c.domaine)}</p>
-            <p class="concours-meta"><strong>Pièces clés :</strong> ${esc(c.pieces_cles)}</p>
-          </div>
-          <div class="inst-actions">
-            <button type="button" class="btn-primary-sg conc-chat-btn" style="padding:7px 13px;font-size:12.5px;">Préparer ce concours avec l'IA</button>
-          </div>
-        `;
-        card.querySelector(".conc-chat-btn").addEventListener("click", () => {
-          window.ScoGuideApp?.openChatWithPrompt(`Donne-moi les conditions d'admission, épreuves, calendrier actualisé et conseils de préparation pour le concours ${c.nom}.`);
-        });
-        concoursGrid.appendChild(card);
-      });
+      (data.concours || []).forEach((c) => concoursGrid.appendChild(buildConcoursImCard(c)));
     } catch {
       // Ignore
     }
@@ -863,11 +1515,19 @@
     updateGuestIndicators();
     await loadPresetsOnce();
 
+    const currentRoute = resolveRouteFromPath(window.location.pathname);
+
     if (!currentUser) {
       lastProfile = null;
       lastAnalysis = null;
-      if (eventType === "init" || eventType === "logout") {
+      if (eventType === "logout") {
         showLanding();
+      } else if (eventType === "init") {
+        if (currentRoute !== "landing") {
+          showApp(currentRoute, { pushState: false });
+        } else {
+          showLanding({ pushState: false });
+        }
       } else {
         syncDashboardState();
         syncWizardAuthState();
@@ -890,14 +1550,16 @@
     }
 
     const hasSaved = await loadSavedProfileFromServer();
-    if (hasSaved) {
+    if (eventType === "init" && currentRoute !== "landing") {
+      showApp(currentRoute, { pushState: false });
+    } else if (hasSaved) {
       showApp("dashboard");
     } else if (eventType === "login") {
       // Compte existant sans bilan -> Onboarding étape 1/4
       showApp("onboarding");
       setWizardStep(1);
     } else {
-      // Init connecté sans bilan -> Dashboard avec CTA clair vers Onboarding
+      // Init connecté sur / -> Dashboard avec CTA clair vers Onboarding
       showApp("dashboard");
     }
   }
@@ -913,6 +1575,51 @@
   document.addEventListener("click", (e) => {
     const target = e.target;
     if (!(target instanceof Element)) return;
+
+    // Navigation portail public (Accueil / Universités & IPES / Concours)
+    const pubPageBtn = target.closest("[data-public-page]");
+    if (pubPageBtn) {
+      e.preventDefault();
+      const targetPage = pubPageBtn.getAttribute("data-public-page") || "landing";
+      if (!currentUser || targetPage === "landing") {
+        showPublicPage(targetPage);
+      } else {
+        showApp(targetPage);
+      }
+      return;
+    }
+
+    // Boutons génériques d'ouverture de modale auth
+    const authTrigger = target.closest("[data-open-auth]");
+    if (authTrigger) {
+      const mode = authTrigger.getAttribute("data-open-auth") || "register";
+      window.ScoGuideApp?.openAuthModal(mode);
+      return;
+    }
+
+    // Clic sur le logo ScoGuide (Sidebar ou Topbar) :
+    // Invité -> retour vers la Landing Page (/), Connecté -> Tableau de bord
+    const brandHome = target.closest("[data-brand-home]");
+    if (brandHome) {
+      if (!currentUser) {
+        showLanding();
+      } else {
+        showApp("dashboard");
+      }
+      return;
+    }
+
+    // Bouton "Demander à l'IA" depuis les cartes à la une de la Landing Page
+    const lpAskBtn = target.closest("[data-lp-ask]");
+    if (lpAskBtn) {
+      const q = lpAskBtn.getAttribute("data-lp-ask");
+      if (q && window.ScoGuideApp?.openChatWithPrompt) {
+        window.ScoGuideApp.openChatWithPrompt(q);
+      } else {
+        showApp("chat");
+      }
+      return;
+    }
 
     // Boutons d'entrée depuis la Landing Page (mode invité Chat / Explorer / Concours)
     const lpBtn = target.closest("[data-lp-enter]");
@@ -997,7 +1704,7 @@
   ["lp-login-btn", "gate-login-btn", "wiz-gate-login-btn"].forEach((id) => {
     document.getElementById(id)?.addEventListener("click", () => window.ScoGuideApp?.openAuthModal("login"));
   });
-  ["lp-register-btn", "lp-cta-register", "lp-mode-register-btn", "lp-final-register-btn", "gate-register-btn", "wiz-gate-register-btn", "banner-register-btn"].forEach((id) => {
+  ["lp-register-btn", "lp-cta-register", "lp-mode-register-btn", "lp-footer-register-btn", "lp-final-register-btn", "gate-register-btn", "wiz-gate-register-btn", "banner-register-btn"].forEach((id) => {
     document.getElementById(id)?.addEventListener("click", () => window.ScoGuideApp?.openAuthModal("register"));
   });
 
@@ -1059,7 +1766,91 @@
     loadConcoursData(btn.getAttribute("data-conc-lvl") || "");
   });
 
-  // Chargement initial des présets (l'état Landing vs App est piloté par scoguide:auth-changed)
+  // Filtres des pages publiques Annuaire & Concours (selects + pagination par 6)
+  ["pub-exp-region", "pub-exp-univ-jump", "pub-exp-domain", "pub-exp-diploma", "pub-exp-lang"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", () => loadPublicExplorerData(true));
+  });
+  document.getElementById("pub-exp-search")?.addEventListener("input", () => {
+    window.clearTimeout(pubExpSearchTimer);
+    pubExpSearchTimer = window.setTimeout(() => loadPublicExplorerData(true), 220);
+  });
+  document.getElementById("pub-exp-cat-pills")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-pub-cat]");
+    if (!btn) return;
+    pubExpCategory = btn.getAttribute("data-pub-cat") || "public";
+    document.querySelectorAll("#pub-exp-cat-pills .im-pill-tab").forEach((b) => b.classList.toggle("active", b === btn));
+    loadPublicExplorerData(true);
+  });
+  document.getElementById("pub-exp-reset-btn")?.addEventListener("click", () => {
+    ["pub-exp-search", "pub-exp-region", "pub-exp-univ-jump", "pub-exp-domain", "pub-exp-diploma", "pub-exp-lang"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    loadPublicExplorerData(true);
+  });
+
+  document.getElementById("pub-conc-level-pills")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-pub-conc-lvl]");
+    if (!btn) return;
+    document.querySelectorAll("#pub-conc-level-pills .im-pill-tab").forEach((b) => b.classList.toggle("active", b === btn));
+    loadPublicConcoursData(btn.getAttribute("data-pub-conc-lvl") || "");
+  });
+  document.getElementById("pub-conc-search")?.addEventListener("input", () => {
+    pubConcPage = 1;
+    renderPublicConcours();
+  });
+
+  document.getElementById("pub-conc-sync-btn")?.addEventListener("click", async () => {
+    const btn = document.getElementById("pub-conc-sync-btn");
+    const banner = document.getElementById("pub-conc-sync-banner");
+    if (!btn) return;
+    const prevHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="im-spinner" aria-hidden="true"></span><span>Synchronisation web…</span>`;
+    banner?.classList.remove("hidden");
+    beginPublicLoading();
+    try {
+      const res = await fetch("/api/orientation/concours/sync", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        showToast(
+          `Concours actualisés : ${data.total_db} en base (${data.web_upserted || 0} nouveau(x) trouvé(s) sur le web).`,
+          "success"
+        );
+        await loadPublicConcoursData(pubConcLevel);
+      } else {
+        showToast("Impossible d'actualiser les concours depuis le web pour le moment.", "error");
+      }
+    } catch {
+      showToast("Erreur réseau pendant la synchronisation des concours.", "error");
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+      banner?.classList.add("hidden");
+      endPublicLoading();
+    }
+  });
+
+  // Synchronisation navigation Précédent / Suivant du navigateur (History API)
+  window.addEventListener("popstate", () => {
+    const route = resolveRouteFromPath(window.location.pathname);
+    if (route === "landing") {
+      showPublicPage("landing", { pushState: false });
+    } else if (!currentUser && (route === "explorer" || route === "concours")) {
+      showPublicPage(route, { pushState: false });
+    } else {
+      showApp(route, { pushState: false });
+    }
+  });
+
+  // Chargement initial selon la route Django servie (zéro flash)
   loadPresetsOnce();
-  showLanding();
+  const initialRoute = document.body.getAttribute("data-initial-route") || resolveRouteFromPath(window.location.pathname);
+  if (initialRoute === "explorer" || initialRoute === "concours") {
+    showPublicPage(initialRoute, { pushState: false });
+  } else if (initialRoute && initialRoute !== "landing") {
+    showApp(initialRoute, { pushState: false });
+  } else {
+    showPublicPage("landing", { pushState: false });
+  }
 })();

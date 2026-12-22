@@ -1,0 +1,66 @@
+      <!-- PAGE PUBLIQUE : GRANDS CONCOURS NATIONAUX & DÉMARCHES -->
+      <section class="im-page-hero">
+        <div class="im-container im-page-hero-inner">
+          <div class="im-page-hero-copy">
+            <span class="im-page-kicker">Calendrier &amp; Conditions Officielles · Cameroun</span>
+            <h1>Grands Concours Nationaux &amp; Grandes Écoles</h1>
+            <p>
+              Consulte les séries requises, périodes habituelles, frais de dossier et pièces justificatives des grands concours (ENSPY, FMSB, ESSEC, ENAM, ESSTIC, IDE, ENIEG…) et prépare tes épreuves avec l'Assistant IA.
+            </p>
+          </div>
+
+          <div class="im-filter-bar" role="search" aria-label="Filtrer les concours">
+            <div class="im-search-field">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input
+                type="search"
+                id="pub-conc-search"
+                placeholder="Rechercher un concours, une école ou un domaine (ex. ENSPY, Médecine, ENAM, IDE)…"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="im-cat-pills" id="pub-conc-level-pills" role="tablist" aria-label="Niveau requis">
+              <button type="button" class="im-pill-tab active" data-pub-conc-lvl="">Tous niveaux</button>
+              <button type="button" class="im-pill-tab" data-pub-conc-lvl="bepc">BEPC / O-Level</button>
+              <button type="button" class="im-pill-tab" data-pub-conc-lvl="bac">Bac / A-Level</button>
+              <button type="button" class="im-pill-tab" data-pub-conc-lvl="licence">Licence / Master</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="im-catalogue">
+        <div class="im-container im-pub-catalog-stack">
+          <div class="im-cat-head">
+            <div>
+              <h2>Concours &amp; Grandes Écoles en base</h2>
+              <p><strong id="pub-conc-count">0</strong> concours affiché(s) · Base Django synchronisée (MINESUP, MINSANTE, MINFOPRA, MINEFOP)</p>
+            </div>
+            <div class="im-conc-head-tools">
+              <button type="button" class="im-page-btn hidden" id="pub-conc-sync-btn" title="Réservé aux administrateurs : synchroniser les derniers communiqués depuis le web">
+                Actualiser depuis le web
+              </button>
+              <div class="im-pagination" id="pub-conc-pager"></div>
+            </div>
+          </div>
+
+          <div class="im-sync-banner hidden" id="pub-conc-sync-banner" role="status" aria-live="polite">
+            <span class="im-spinner" aria-hidden="true"></span>
+            <span>Recherche en cours des derniers communiqués officiels (MINESUP, MINSANTE, MINFOPRA)…</span>
+          </div>
+
+          <div class="im-cards-grid" id="pub-conc-grid"></div>
+
+          <div class="im-soft-cta-strip">
+            <div>
+              <h3>Un concours manque ou tu veux vérifier une date 2025–2026 ?</h3>
+              <p>L'Assistant IA ScoGuide peut lancer une recherche web en temps réel sur n'importe quel concours officiel au Cameroun.</p>
+            </div>
+            <div class="im-soft-cta-actions">
+              <button type="button" class="im-btn-pill-primary" data-lp-ask="Quels sont les concours officiels actuellement ouverts ou prévus en 2025-2026 au Cameroun (MINESUP, MINSANTE, MINFOPRA) ?">Rechercher avec l'Assistant IA &rarr;</button>
+              <button type="button" class="im-btn-ghost" data-open-auth="register">Faire mon bilan gratuit</button>
+            </div>
+          </div>
+        </div>
+      </section>

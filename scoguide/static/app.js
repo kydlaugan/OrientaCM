@@ -1,4 +1,29 @@
 (() => {
+  // Protection CSRF transparente pour toutes les requêtes mutatives same-origin (/api/...)
+  function getCookie(name) {
+    const parts = (`; ${document.cookie || ""}`).split(`; ${name}=`);
+    if (parts.length === 2) return decodeURIComponent(parts.pop().split(";").shift() || "");
+    return "";
+  }
+
+  const _nativeFetch = window.fetch.bind(window);
+  window.fetch = function scoguideSecureFetch(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const opts = init ? { ...init } : {};
+    const method = (opts.method || (input && input.method) || "GET").toUpperCase();
+    const isSameOriginApi = url.startsWith("/api/") || url.startsWith(`${window.location.origin}/api/`);
+    if (isSameOriginApi && !["GET", "HEAD", "OPTIONS", "TRACE"].includes(method)) {
+      const token = getCookie("csrftoken");
+      if (token) {
+        const headers = new Headers(opts.headers || (input instanceof Request ? input.headers : undefined));
+        if (!headers.has("X-CSRFToken")) headers.set("X-CSRFToken", token);
+        opts.headers = headers;
+      }
+      if (!opts.credentials) opts.credentials = "same-origin";
+    }
+    return _nativeFetch(input, opts);
+  };
+
   let sessionId = localStorage.getItem("orientacm_session") || "";
   let currentUser = null;
   let activeConversationId = null;
@@ -223,6 +248,21 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function safeHttpUrl(raw) {
+    const str = String(raw || "").trim();
+    if (!str) return "";
+    try {
+      const candidate = /^https?:\/\//i.test(str) ? str : (/^[a-z][a-z0-9+.-]*:/i.test(str) ? str : `https://${str}`);
+      const parsed = new URL(candidate);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+    } catch {
+      return "";
+    }
+    return "";
   }
 
   function getInitials(name) {
@@ -868,8 +908,8 @@
             chip.className = "source-chip";
             chip.innerHTML = `${ICON_DOC}<span>${escapeHtml(`Fiche · ${label}`)}</span>`;
             chip.addEventListener("click", () => openIpesModal(src.id));
-          } else if (isWeb) {
-            const href = src.url || src.subtitle;
+          } else if (isWeb && safeHttpUrl(src.url || src.subtitle)) {
+            const href = safeHttpUrl(src.url || src.subtitle);
             chip = document.createElement("a");
             chip.className = "source-chip";
             chip.href = href;
@@ -1554,11 +1594,13 @@
       const sitesHtml = sitesList.length
         ? sitesList
             .map((rawUrl) => {
-              const href = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+              const href = safeHttpUrl(rawUrl);
+              if (!href) return "";
               const label = rawUrl.replace(/^https?:\/\//i, "").replace(/\/$/, "");
               return `<a class="modal-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
             })
-            .join(", ")
+            .filter(Boolean)
+            .join(", ") || "—"
         : "—";
       const refs = ip.references_administratives || {};
 
@@ -1765,8 +1807,8 @@
               chip.className = "source-chip";
               chip.innerHTML = `${ICON_DOC}<span>${escapeHtml(`Fiche · ${label}`)}</span>`;
               chip.addEventListener("click", () => openIpesModal(src.id));
-            } else if (isWeb) {
-              const href = src.url || src.subtitle;
+            } else if (isWeb && safeHttpUrl(src.url || src.subtitle)) {
+              const href = safeHttpUrl(src.url || src.subtitle);
               chip = document.createElement("a");
               chip.className = "source-chip";
               chip.href = href;

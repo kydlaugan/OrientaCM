@@ -6,12 +6,53 @@
     return "";
   }
 
+  // Gestionnaire global de la barre de progression en arrière-plan (#im-top-loader)
+  let _bgFetchCount = 0;
+  let _bgShowTimer = null;
+  function _startGlobalLoader() {
+    _bgFetchCount += 1;
+    if (_bgFetchCount === 1) {
+      window.clearTimeout(_bgShowTimer);
+      _bgShowTimer = window.setTimeout(() => {
+        if (_bgFetchCount > 0) {
+          document.getElementById("im-top-loader")?.classList.remove("hidden");
+        }
+      }, 100);
+    }
+  }
+  function _stopGlobalLoader() {
+    _bgFetchCount = Math.max(0, _bgFetchCount - 1);
+    if (_bgFetchCount === 0) {
+      window.clearTimeout(_bgShowTimer);
+      document.getElementById("im-top-loader")?.classList.add("hidden");
+    }
+  }
+  window.ScoGuideLoader = { start: _startGlobalLoader, stop: _stopGlobalLoader };
+
+  function setButtonLoading(btn, isLoading, loadingLabel) {
+    if (!btn) return;
+    if (isLoading) {
+      if (btn.dataset.origHtml === undefined) {
+        btn.dataset.origHtml = btn.innerHTML;
+      }
+      btn.disabled = true;
+      btn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>${escapeHtml(loadingLabel)}</span>`;
+    } else {
+      btn.disabled = false;
+      if (btn.dataset.origHtml !== undefined) {
+        btn.innerHTML = btn.dataset.origHtml;
+        delete btn.dataset.origHtml;
+      }
+    }
+  }
+
   const _nativeFetch = window.fetch.bind(window);
   window.fetch = function scoguideSecureFetch(input, init) {
     const url = typeof input === "string" ? input : (input && input.url) || "";
     const opts = init ? { ...init } : {};
     const method = (opts.method || (input && input.method) || "GET").toUpperCase();
     const isSameOriginApi = url.startsWith("/api/") || url.startsWith(`${window.location.origin}/api/`);
+    const isLiveReloadPoll = url.includes("/api/dev/version");
     if (isSameOriginApi && !["GET", "HEAD", "OPTIONS", "TRACE"].includes(method)) {
       const token = getCookie("csrftoken");
       if (token) {
@@ -20,6 +61,10 @@
         opts.headers = headers;
       }
       if (!opts.credentials) opts.credentials = "same-origin";
+    }
+    if (isSameOriginApi && !isLiveReloadPoll) {
+      _startGlobalLoader();
+      return _nativeFetch(input, opts).finally(_stopGlobalLoader);
     }
     return _nativeFetch(input, opts);
   };
@@ -91,6 +136,7 @@
   const sidebarLoginBtn = document.getElementById("sidebar-login-btn");
   const topbarLoginBtn = document.getElementById("topbar-login-btn");
   const topbarUsersBtn = document.getElementById("topbar-users-btn");
+  const topbarAdminLink = document.getElementById("topbar-admin-link");
   const accountLoggedInEl = document.getElementById("account-logged-in");
   const accountAvatarEl = document.getElementById("account-avatar");
   const accountNameEl = document.getElementById("account-name");
@@ -981,6 +1027,7 @@
       accountRoleBadgeEl.classList.toggle("hidden", !isAdmin);
       openUsersBtn.classList.toggle("hidden", !isAdmin);
       topbarUsersBtn.classList.toggle("hidden", !isAdmin);
+      topbarAdminLink?.classList.toggle("hidden", !isAdmin);
 
       const firstName = currentUser.full_name.trim().split(/\s+/)[0];
       welcomeTitleEl.textContent = `Bonjour ${firstName}, comment puis-je vous orienter ?`;
@@ -994,7 +1041,9 @@
       sidebarLoginBtn.classList.remove("hidden");
       topbarLoginBtn.classList.remove("hidden");
       accountLoggedInEl.classList.add("hidden");
+      openUsersBtn.classList.add("hidden");
       topbarUsersBtn.classList.add("hidden");
+      topbarAdminLink?.classList.add("hidden");
 
       welcomeTitleEl.textContent = "De quoi as-tu besoin pour avancer ?";
     }
@@ -1052,23 +1101,57 @@
     authModalEl.classList.add("hidden");
   }
 
+  function isValidEmail(raw) {
+    const clean = String(raw || "").trim().toLowerCase();
+    if (!clean || clean.length > 160 || clean.includes("..")) return false;
+    const parts = clean.split("@");
+    if (parts.length !== 2) return false;
+    const [local, domain] = parts;
+    if (!local || local.length > 64 || !domain) return false;
+    const localOk =
+      local.length === 1
+        ? /^[a-z0-9]$/i.test(local)
+        : /^[a-z0-9][a-z0-9._%+-]{0,62}[a-z0-9]$/i.test(local);
+    const domainOk =
+      /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,}$/i.test(
+        domain
+      );
+    return localOk && domainOk;
+  }
+
   async function handleAuthSubmit(e) {
     e.preventDefault();
     hideAlert(authErrorEl);
-    authSubmitBtn.disabled = true;
 
     const isRegister = authMode === "register";
+    const emailVal = authEmailInput.value.trim();
+    const passwordVal = authPasswordInput.value;
+
+    if (!isValidEmail(emailVal)) {
+      showAlert(authErrorEl, "Veuillez saisir une adresse e-mail valide (ex. nom@domaine.com).");
+      authEmailInput.focus();
+      return;
+    }
+
+    if (isRegister && passwordVal.length < 6) {
+      showAlert(authErrorEl, "Le mot de passe doit contenir au moins 6 caractères.");
+      authPasswordInput.focus();
+      return;
+    }
+
+    setButtonLoading(authSubmitBtn, true, isRegister ? "Création du compte…" : "Connexion en cours…");
+
     const endpoint = isRegister ? "/api/auth/register" : "/api/auth/login";
     const payload = isRegister
       ? {
           full_name: authFullnameInput.value.trim(),
-          email: authEmailInput.value.trim(),
-          password: authPasswordInput.value,
+          email: emailVal,
+          password: passwordVal,
           bac_series: authBacInput.value.trim(),
         }
       : {
-          email: authEmailInput.value.trim(),
-          password: authPasswordInput.value,
+          email: emailVal,
+          password: passwordVal,
         };
 
     try {
@@ -1098,7 +1181,8 @@
     } catch (err) {
       showAlert(authErrorEl, `Erreur réseau : ${err.message}`);
     } finally {
-      authSubmitBtn.disabled = false;
+      setButtonLoading(authSubmitBtn, false);
+      authSubmitBtn.textContent = isRegister ? "Créer mon compte" : "Se connecter";
     }
   }
 
@@ -1184,6 +1268,14 @@
 
   async function loadConversations(query = historySearchInput.value.trim()) {
     if (!currentUser) return;
+    if (!conversationsCache.length) {
+      conversationListEl.innerHTML = `
+        <div class="sg-sidebar-loader" role="status">
+          <span class="sg-btn-spinner" aria-hidden="true"></span>
+          <span>Chargement des discussions…</span>
+        </div>
+      `;
+    }
     try {
       const qs = query ? `?q=${encodeURIComponent(query)}` : "";
       const res = await fetch(`/api/conversations${qs}`);
@@ -1198,12 +1290,27 @@
 
   async function openConversation(convId) {
     if (isSending) return;
+    hideWelcomeState();
+    messagesEl.innerHTML = `
+      <div class="sg-inline-loader" role="status" aria-live="polite">
+        <span class="sg-btn-spinner" aria-hidden="true"></span>
+        <span>Chargement de la discussion…</span>
+      </div>
+    `;
     try {
       const res = await fetch(`/api/conversations/${encodeURIComponent(convId)}`);
-      if (!res.ok) return;
+      if (!res.ok) {
+        messagesEl.innerHTML = "";
+        showWelcomeState();
+        return;
+      }
       const data = await res.json();
       const conv = data.conversation;
-      if (!conv) return;
+      if (!conv) {
+        messagesEl.innerHTML = "";
+        showWelcomeState();
+        return;
+      }
 
       activeConversationId = conv.id;
       messagesEl.innerHTML = "";
@@ -1227,7 +1334,8 @@
       renderConversationsList(conversationsCache);
       if (isMobileViewport()) closeMobileSidebar();
     } catch {
-      // Ignore
+      messagesEl.innerHTML = "";
+      showWelcomeState();
     }
   }
 
@@ -1291,7 +1399,7 @@
   async function handleProfileSubmit(e) {
     e.preventDefault();
     hideAlert(profileFeedbackEl);
-    profileSubmitBtn.disabled = true;
+    setButtonLoading(profileSubmitBtn, true, "Enregistrement…");
 
     const payload = {
       full_name: profileFullnameInput.value.trim(),
@@ -1321,7 +1429,7 @@
     } catch (err) {
       showAlert(profileFeedbackEl, `Erreur réseau : ${err.message}`);
     } finally {
-      profileSubmitBtn.disabled = false;
+      setButtonLoading(profileSubmitBtn, false);
     }
   }
 
@@ -1473,7 +1581,7 @@
   async function handleAdminUserSubmit(e) {
     e.preventDefault();
     hideAlert(usersFeedbackEl);
-    adminUserSubmitBtn.disabled = true;
+    setButtonLoading(adminUserSubmitBtn, true, "Enregistrement…");
 
     const editingId = adminUserIdInput.value.trim();
     const payload = {
@@ -1514,7 +1622,7 @@
     } catch (err) {
       showAlert(usersFeedbackEl, `Erreur réseau : ${err.message}`);
     } finally {
-      adminUserSubmitBtn.disabled = false;
+      setButtonLoading(adminUserSubmitBtn, false);
     }
   }
 
@@ -1616,17 +1724,47 @@
         .join("");
 
       let html = `
-        <div class="meta-grid">
-          <div><strong>ID :</strong> ${escapeHtml(ip.id)}</div>
-          <div><strong>Région / Ville :</strong> ${escapeHtml(ip.region)} — ${escapeHtml(ip.ville)}</div>
-          <div><strong>Localisation :</strong> ${escapeHtml(ip.quartier_adresse || ip.ville)}</div>
-          <div><strong>Promoteur :</strong> ${escapeHtml(ip.promoteur || "Non renseigné")}</div>
-          <div><strong>Téléphone(s) :</strong> ${escapeHtml(tels)}</div>
-          <div><strong>Boîte Postale :</strong> ${escapeHtml(ip.contacts?.boite_postale || "—")}</div>
-          <div><strong>E-mail(s) :</strong> ${emailsHtml}</div>
-          <div><strong>Site(s) web :</strong> ${sitesHtml}</div>
-          <div><strong>Langues :</strong> ${escapeHtml((ip.langues || []).join(", ") || "—")}</div>
-          <div><strong>Pages MINESUP :</strong> ${escapeHtml((ip.pages_source || []).join(", ") || "—")}</div>
+        <div class="st-fiche-kpis">
+          <div>
+            <span class="st-fiche-kpi-lbl">Ville</span>
+            <span class="st-fiche-kpi-val">${escapeHtml(ip.ville || "—")}</span>
+          </div>
+          <div>
+            <span class="st-fiche-kpi-lbl">Région</span>
+            <span class="st-fiche-kpi-val">${escapeHtml(ip.region || "—")}</span>
+          </div>
+          <div>
+            <span class="st-fiche-kpi-lbl">Langues</span>
+            <span class="st-fiche-kpi-val">${escapeHtml((ip.langues || []).join(", ") || "—")}</span>
+          </div>
+          <div>
+            <span class="st-fiche-kpi-lbl">Identifiant MINESUP</span>
+            <span class="st-fiche-kpi-val mono">${escapeHtml(ip.id)}</span>
+          </div>
+        </div>
+        <div class="st-fiche-panel">
+          <div class="st-card-head-line" style="margin-bottom:12px;">
+            <span style="font-size:12px;font-weight:500;color:var(--st-on-surface-variant);">Repères &amp; Coordonnées</span>
+            <span class="st-mono" style="font-size:12px;color:var(--st-primary);">IPES Agréé MINESUP</span>
+          </div>
+          <div class="st-fiche-grid-2">
+            <div class="st-fiche-tile">
+              <span>Localisation</span>
+              <strong>${escapeHtml(ip.quartier_adresse || ip.ville || "—")}</strong>
+            </div>
+            <div class="st-fiche-tile">
+              <span>Promoteur</span>
+              <strong>${escapeHtml(ip.promoteur || "Non renseigné")}</strong>
+            </div>
+            <div class="st-fiche-tile">
+              <span>Téléphone(s) / BP</span>
+              <strong class="st-mono">${escapeHtml(tels)}${ip.contacts?.boite_postale ? ` • BP ${escapeHtml(ip.contacts.boite_postale)}` : ""}</strong>
+            </div>
+            <div class="st-fiche-tile">
+              <span>E-mail(s) &amp; Site web</span>
+              <strong>${emailsHtml}${sitesHtml !== "—" ? ` • ${sitesHtml}` : ""}</strong>
+            </div>
+          </div>
         </div>
         ${extraInsights ? `<div class="meta-refs">${extraInsights}</div>` : ""}
         <div class="meta-refs">

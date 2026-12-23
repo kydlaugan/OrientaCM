@@ -207,14 +207,12 @@
 
   function beginPublicLoading() {
     activeBgLoads += 1;
-    document.getElementById("im-top-loader")?.classList.remove("hidden");
+    window.ScoGuideLoader?.start();
   }
 
   function endPublicLoading() {
     activeBgLoads = Math.max(0, activeBgLoads - 1);
-    if (activeBgLoads === 0) {
-      document.getElementById("im-top-loader")?.classList.add("hidden");
-    }
+    window.ScoGuideLoader?.stop();
   }
 
   function renderImGridSkeleton(gridEl, count = 6) {
@@ -416,9 +414,132 @@
     if (wizardProgressFill) {
       wizardProgressFill.style.width = `${wizardStep * 25}%`;
     }
+    const stepCounterEl = document.getElementById("wizard-step-counter");
+    if (stepCounterEl) {
+      stepCounterEl.textContent = `Étape ${wizardStep} sur 4`;
+    }
 
     if (wizardStep === 2) updateLiveWeightedAverage();
     if (wizardStep === 4) renderWizardSummary();
+  }
+
+  function validateWizardStep(step) {
+    if (step === 1) {
+      if (!levelInput?.value || !systemInput?.value) {
+        showParseFeedback("Veuillez sélectionner votre niveau actuel et votre sous-système éducatif.", true);
+        return false;
+      }
+      if (!seriesInput || seriesInput.value.trim().length < 2) {
+        showParseFeedback("Veuillez indiquer votre série ou classe exacte (ex. Terminale C, Bac D, GCE Science) avant de continuer.", true);
+        seriesInput?.focus();
+        return false;
+      }
+      const rawPrev = (prevAvgInput?.value || "").trim();
+      if (rawPrev !== "") {
+        const val = parseFloat(rawPrev);
+        if (Number.isNaN(val) || val < 0 || val > 20) {
+          showParseFeedback("La moyenne antérieure doit être comprise entre 0 et 20.", true);
+          prevAvgInput?.focus();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    if (step === 2) {
+      const rows = Array.from(subjectsTbody.querySelectorAll("tr"));
+      for (const tr of rows) {
+        const matiere = (tr.querySelector(".sub-matiere")?.value || "").trim();
+        const noteEl = tr.querySelector(".sub-note");
+        const coefEl = tr.querySelector(".sub-coef");
+        const rawNote = (noteEl?.value || "").trim();
+        const rawCoef = (coefEl?.value || "").trim();
+        const hasNote = rawNote !== "";
+        const hasCoef = rawCoef !== "";
+
+        if (hasNote && !hasCoef) {
+          showParseFeedback(`Veuillez saisir le coefficient pour « ${matiere || "la matière"} » avant de continuer.`, true);
+          coefEl?.focus();
+          return false;
+        }
+        if (!hasNote && hasCoef) {
+          showParseFeedback(`Veuillez saisir la note (/20) pour « ${matiere || "la matière"} » avant de continuer.`, true);
+          noteEl?.focus();
+          return false;
+        }
+        if (hasNote && hasCoef) {
+          const note = parseFloat(rawNote);
+          const coef = parseFloat(rawCoef);
+          if (!matiere) {
+            showParseFeedback("Veuillez renseigner le nom de chaque matière notée.", true);
+            tr.querySelector(".sub-matiere")?.focus();
+            return false;
+          }
+          if (Number.isNaN(note) || note < 0 || note > 20) {
+            showParseFeedback(`La note de « ${matiere} » doit être comprise entre 0 et 20.`, true);
+            noteEl?.focus();
+            return false;
+          }
+          if (Number.isNaN(coef) || coef <= 0 || coef > 12) {
+            showParseFeedback(`Le coefficient de « ${matiere} » doit être supérieur à 0 (max 12).`, true);
+            coefEl?.focus();
+            return false;
+          }
+        }
+      }
+
+      if (!collectSubjects().length) {
+        showParseFeedback("Veuillez saisir au moins une matière avec sa note (/20) et son coefficient (ou importer votre bulletin) avant de continuer.", true);
+        subjectsTbody.querySelector(".sub-note")?.focus();
+        return false;
+      }
+      return true;
+    }
+
+    if (step === 3) {
+      const hasInterests = (interestsInput?.value || "").trim().length >= 3;
+      if (selectedDomains.size === 0 && !hasInterests) {
+        showParseFeedback("Veuillez sélectionner au moins un domaine qui vous attire ou décrire vos centres d'intérêt avant de continuer.", true);
+        interestsInput?.focus();
+        return false;
+      }
+      return true;
+    }
+
+    if (step === 4) {
+      if (!villeInput || villeInput.value.trim().length < 2) {
+        showParseFeedback("Veuillez renseigner votre ville de résidence ou cible avant de générer vos recommandations.", true);
+        villeInput?.focus();
+        return false;
+      }
+      const budget = parseInt(budgetInput?.value || "0", 10);
+      if (Number.isNaN(budget) || budget < 50000) {
+        showParseFeedback("Veuillez sélectionner un budget annuel valide (minimum 50 000 FCFA).", true);
+        budgetInput?.focus();
+        return false;
+      }
+      return true;
+    }
+
+    return true;
+  }
+
+  function tryGoToWizardStep(targetStep) {
+    const dest = Math.max(1, Math.min(4, Number(targetStep) || 1));
+    if (dest <= wizardStep) {
+      hideParseFeedback();
+      setWizardStep(dest);
+      return true;
+    }
+    for (let s = wizardStep; s < dest; s += 1) {
+      if (s !== wizardStep) setWizardStep(s);
+      if (!validateWizardStep(s)) {
+        return false;
+      }
+    }
+    hideParseFeedback();
+    setWizardStep(dest);
+    return true;
   }
 
   function updateLiveWeightedAverage() {
@@ -453,14 +574,16 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Flexible Subject Table
+  // Flexible Subject Table (notes & coefficients jamais pré-remplis par défaut)
   // ---------------------------------------------------------------------------
-  function addSubjectRow(sub = { matiere: "", note: 12, coef: 2, groupe: "1er Groupe (Sciences)" }) {
+  function addSubjectRow(sub = { matiere: "", note: "", coef: "", groupe: "1er Groupe (Sciences)" }) {
+    const noteVal = sub.note === 0 || (sub.note !== "" && sub.note !== null && sub.note !== undefined) ? sub.note : "";
+    const coefVal = sub.coef !== "" && sub.coef !== null && sub.coef !== undefined ? sub.coef : "";
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><input type="text" class="sub-matiere" placeholder="Ex. Mathématiques, TP, Anglais…" value="${esc(sub.matiere || "")}" required /></td>
-      <td style="width:92px;"><input type="number" class="sub-note" min="0" max="20" step="0.01" value="${esc(sub.note ?? "")}" required /></td>
-      <td style="width:76px;"><input type="number" class="sub-coef" min="0.5" max="12" step="0.5" value="${esc(sub.coef ?? 1)}" /></td>
+      <td><input type="text" class="sub-matiere" placeholder="Ex. Mathématiques, TP, Anglais…" value="${esc(sub.matiere || "")}" /></td>
+      <td style="width:98px;"><input type="number" class="sub-note" min="0" max="20" step="0.01" placeholder="Ex. 14" value="${esc(noteVal)}" /></td>
+      <td style="width:82px;"><input type="number" class="sub-coef" min="0.5" max="12" step="0.5" placeholder="Ex. 4" value="${esc(coefVal)}" /></td>
       <td style="width:205px;"><input type="text" class="sub-groupe" placeholder="Ex. 1er Groupe / Ens. Pro" value="${esc(sub.groupe || "Général")}" /></td>
       <td style="width:36px;text-align:center;"><button type="button" class="sub-del-btn" title="Retirer">&times;</button></td>
     `;
@@ -478,7 +601,7 @@
 
   function setSubjects(list) {
     subjectsTbody.innerHTML = "";
-    (list && list.length ? list : [{ matiere: "Mathématiques", note: 12, coef: 4, groupe: "1er Groupe" }]).forEach((s) =>
+    (list && list.length ? list : [{ matiere: "", note: "", coef: "", groupe: "1er Groupe" }]).forEach((s) =>
       addSubjectRow(s)
     );
     updateLiveWeightedAverage();
@@ -488,10 +611,12 @@
     const items = [];
     Array.from(subjectsTbody.querySelectorAll("tr")).forEach((tr) => {
       const matiere = (tr.querySelector(".sub-matiere")?.value || "").trim();
-      const note = parseFloat(tr.querySelector(".sub-note")?.value || "");
-      const coef = parseFloat(tr.querySelector(".sub-coef")?.value || "1") || 1;
+      const rawNote = (tr.querySelector(".sub-note")?.value || "").trim();
+      const rawCoef = (tr.querySelector(".sub-coef")?.value || "").trim();
+      const note = rawNote === "" ? NaN : parseFloat(rawNote);
+      const coef = rawCoef === "" ? NaN : parseFloat(rawCoef);
       const groupe = (tr.querySelector(".sub-groupe")?.value || "Général").trim() || "Général";
-      if (matiere && !Number.isNaN(note)) {
+      if (matiere && !Number.isNaN(note) && note >= 0 && note <= 20 && !Number.isNaN(coef) && coef > 0) {
         items.push({ matiere, note, coef, groupe });
       }
     });
@@ -521,7 +646,14 @@
     systemInput.value = preset.system || "francophone";
     seriesInput.value = preset.series || "";
     syncChoiceCards();
-    setSubjects(preset.subjects || []);
+    // Prépare uniquement les intitulés et groupes de matières, sans aucune note ni coefficient pré-rempli
+    const blankSubjects = (preset.subjects || []).map((s) => ({
+      matiere: s.matiere || "",
+      note: "",
+      coef: "",
+      groupe: s.groupe || "Général",
+    }));
+    setSubjects(blankSubjects);
   }
 
   function populateProfileForm(profile) {
@@ -582,7 +714,16 @@
   // ---------------------------------------------------------------------------
   async function handleBulletinFile(file) {
     if (!file) return;
-    showParseFeedback(`Analyse du bulletin « ${file.name} » en cours…`);
+    parseFeedbackEl.classList.remove("hidden", "error");
+    parseFeedbackEl.classList.add("is-loading");
+    parseFeedbackEl.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Analyse du bulletin « ${esc(file.name)} » en cours…</span>`;
+    bulletinDropzone?.classList.add("is-loading");
+    const prevBtnHtml = importBulletinBtn?.innerHTML || "Choisir un fichier";
+    if (importBulletinBtn) {
+      importBulletinBtn.disabled = true;
+      importBulletinBtn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Extraction…</span>`;
+    }
+
     const formData = new FormData();
     formData.append("file", file);
     try {
@@ -591,6 +732,7 @@
         body: formData,
       });
       const data = await res.json();
+      parseFeedbackEl.classList.remove("is-loading");
       if (!res.ok || !data.ok) {
         showParseFeedback(data.error || "Impossible de lire ce bulletin.", true);
         return;
@@ -598,11 +740,17 @@
       if (data.series || data.classe) seriesInput.value = data.series || data.classe;
       if (data.moyenne_anterieure) prevAvgInput.value = data.moyenne_anterieure;
       if (Array.isArray(data.subjects) && data.subjects.length) setSubjects(data.subjects);
-      showParseFeedback(`${data.subjects.length} matière(s) extraites (${data.source}). Vérifie puis passe à l'étape suivante.`);
-      showToast(`${data.subjects.length} matières importées depuis ton bulletin.`, "success");
+      showParseFeedback(`${data.subjects.length} matière(s) extraites (${data.source}). Vérifiez puis passez à l'étape suivante.`);
+      showToast(`${data.subjects.length} matières importées depuis votre bulletin.`, "success");
     } catch {
+      parseFeedbackEl.classList.remove("is-loading");
       showParseFeedback("Erreur réseau lors de l'import du bulletin.", true);
     } finally {
+      bulletinDropzone?.classList.remove("is-loading");
+      if (importBulletinBtn) {
+        importBulletinBtn.disabled = false;
+        importBulletinBtn.innerHTML = prevBtnHtml;
+      }
       bulletinInput.value = "";
     }
   }
@@ -796,10 +944,16 @@
       return;
     }
     hideParseFeedback();
-    runAnalysisBtn.disabled = true;
-    const prevTxt = runAnalysisBtn.textContent;
-    runAnalysisBtn.textContent = "Analyse de ton profil en cours…";
+    for (let s = 1; s <= 4; s += 1) {
+      if (!validateWizardStep(s)) {
+        setWizardStep(s);
+        return;
+      }
+    }
     const payload = collectProfilePayload();
+    runAnalysisBtn.disabled = true;
+    const prevHtml = runAnalysisBtn.innerHTML;
+    runAnalysisBtn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Analyse de votre profil en cours…</span>`;
     try {
       const res = await fetch("/api/orientation/analyze", {
         method: "POST",
@@ -814,12 +968,12 @@
       renderDashboard(data.profile || payload, data.analysis);
       switchDashTab("overview");
       showApp("dashboard");
-      showToast("Bilan d'orientation généré et sauvegardé sur ton compte !", "success");
+      showToast("Bilan d'orientation généré et sauvegardé sur votre compte !", "success");
     } catch {
       showParseFeedback("Erreur réseau lors de la génération du bilan.", true);
     } finally {
       runAnalysisBtn.disabled = false;
-      runAnalysisBtn.textContent = prevTxt;
+      runAnalysisBtn.innerHTML = prevHtml;
     }
   }
 
@@ -869,20 +1023,56 @@
     const bodyEl = document.getElementById("modal-body");
     if (!modal || !titleEl || !bodyEl) return;
 
-    titleEl.textContent = `${u.nom} (${u.sigle || ""})`;
+    titleEl.textContent = `${u.nom}${u.sigle ? ` (${u.sigle})` : ""}`;
     const facs = (u.facultes || []).map((f) => `<li>${esc(f)}</li>`).join("");
     const schools = (u.grandes_ecoles_instituts || []).map((g) => `<li>${esc(g)}</li>`).join("");
     bodyEl.innerHTML = `
-      <div class="modal-section">
-        <h4>Informations générales</h4>
-        <p><strong>Ville / Campus :</strong> ${esc(u.ville || "")} · <strong>Région :</strong> ${esc(u.region || "")}</p>
-        <p><strong>Système :</strong> ${esc(u.systeme || "LMD")} · <strong>Droits universitaires :</strong> ~50 000 FCFA / an (indicatif)</p>
-        ${u.site_web ? `<p><strong>Portail :</strong> ${esc(u.site_web)}</p>` : ""}
+      <div class="st-fiche-kpis">
+        <div>
+          <span class="st-fiche-kpi-lbl">Ville</span>
+          <span class="st-fiche-kpi-val">${esc(u.ville || "—")}</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Frais annuels</span>
+          <span class="st-fiche-kpi-val mono">50 000 FCFA</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Système</span>
+          <span class="st-fiche-kpi-val">${esc(u.systeme || "LMD")}</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Région</span>
+          <span class="st-fiche-kpi-val">${esc(u.region || "Cameroun")}</span>
+        </div>
+      </div>
+      <div class="st-fiche-panel">
+        <div class="st-card-head-line" style="margin-bottom:12px;">
+          <span style="font-size:12px;font-weight:500;color:var(--st-on-surface-variant);">Repères d'admission</span>
+          <span class="st-mono" style="font-size:12px;color:var(--st-primary);">Université d'État • MINESUP</span>
+        </div>
+        <div class="st-fiche-grid-2">
+          <div class="st-fiche-tile">
+            <span>Facultés</span>
+            <strong class="st-mono">${(u.facultes || []).length} faculté(s)</strong>
+          </div>
+          <div class="st-fiche-tile">
+            <span>Grandes Écoles &amp; Instituts</span>
+            <strong class="st-mono">${(u.grandes_ecoles_instituts || []).length} école(s)</strong>
+          </div>
+          <div class="st-fiche-tile">
+            <span>Diplômes requis</span>
+            <strong>Baccalauréat / GCE A-Level</strong>
+          </div>
+          <div class="st-fiche-tile">
+            <span>Portail officiel</span>
+            <strong>${esc(u.site_web || "Préinscription universitaire")}</strong>
+          </div>
+        </div>
       </div>
       ${schools ? `<div class="modal-section"><h4>Grandes Écoles &amp; Instituts (${(u.grandes_ecoles_instituts || []).length})</h4><ul class="xai-justifications">${schools}</ul></div>` : ""}
       ${facs ? `<div class="modal-section"><h4>Facultés (${(u.facultes || []).length})</h4><ul class="xai-justifications">${facs}</ul></div>` : ""}
-      <div class="modal-section" style="padding-top:12px;">
-        <button type="button" class="im-foot-cta" id="modal-univ-ask-btn">Poser une question sur ${esc(u.sigle || u.nom)} à l'IA</button>
+      <div class="modal-section" style="padding-top:14px;border-top:1px solid var(--st-outline-variant);display:flex;justify-content:flex-end;">
+        <button type="button" class="st-btn-primary" id="modal-univ-ask-btn">Poser une question sur ${esc(u.sigle || u.nom)} à l'IA</button>
       </div>
     `;
     modal.classList.remove("hidden");
@@ -1062,20 +1252,41 @@
     const safeSrc = safeHttpUrl(c.source_url);
     titleEl.textContent = c.nom || "Détails du concours";
     bodyEl.innerHTML = `
-      <div class="modal-section">
-        <h4>Conditions &amp; Calendrier</h4>
-        <p><strong>Niveau :</strong> ${esc(c.niveau_label || "Officiel")}</p>
-        <p><strong>Séries / diplômes :</strong> ${esc(c.series || "Selon arrêté")}</p>
-        <p><strong>Période habituelle :</strong> ${esc(c.periode_habituelle || "Annuel")}</p>
-        <p><strong>Frais de dossier :</strong> ${esc(c.frais_dossier || "Selon arrêté officiel")}</p>
-        <p><strong>Tutelle :</strong> ${esc(c.tutelle || "MINESUP / Cameroun")}</p>
-        ${c.ville ? `<p><strong>Centres / Ville :</strong> ${esc(c.ville)}</p>` : ""}
-        ${safeSrc ? `<p><strong>Source :</strong> <a class="modal-link" href="${esc(safeSrc)}" target="_blank" rel="noopener noreferrer">${esc(safeSrc)}</a></p>` : ""}
+      <div class="st-fiche-kpis">
+        <div>
+          <span class="st-fiche-kpi-lbl">Niveau</span>
+          <span class="st-fiche-kpi-val">${esc(c.niveau_label || "Officiel")}</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Frais de dossier</span>
+          <span class="st-fiche-kpi-val mono">${esc(c.frais_dossier || "Officiel")}</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Période</span>
+          <span class="st-fiche-kpi-val">${esc(c.periode_habituelle || "Annuel")}</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Tutelle</span>
+          <span class="st-fiche-kpi-val">${esc(c.tutelle || "MINESUP")}</span>
+        </div>
+      </div>
+      <div class="st-fiche-panel">
+        <div class="st-fiche-grid-2">
+          <div class="st-fiche-tile">
+            <span>Séries / Diplômes acceptés</span>
+            <strong>${esc(c.series || "Selon arrêté officiel")}</strong>
+          </div>
+          <div class="st-fiche-tile">
+            <span>Centres / Ville</span>
+            <strong>${esc(c.ville || "Centres nationaux")}</strong>
+          </div>
+        </div>
       </div>
       ${c.domaine ? `<div class="modal-section"><h4>Domaines &amp; Filières</h4><p>${esc(c.domaine)}</p></div>` : ""}
       ${c.pieces_cles ? `<div class="modal-section"><h4>Pièces clés du dossier</h4><p>${esc(c.pieces_cles)}</p></div>` : ""}
-      <div class="modal-section" style="padding-top:12px;">
-        <button type="button" class="im-foot-cta" id="modal-conc-ask-btn">Préparer ce concours avec l'IA</button>
+      ${safeSrc ? `<div class="modal-section"><p><strong>Source officielle :</strong> <a class="modal-link" href="${esc(safeSrc)}" target="_blank" rel="noopener noreferrer">${esc(safeSrc)}</a></p></div>` : ""}
+      <div class="modal-section" style="padding-top:14px;border-top:1px solid var(--st-outline-variant);display:flex;justify-content:flex-end;">
+        <button type="button" class="st-btn-primary" id="modal-conc-ask-btn">Préparer ce concours avec l'IA</button>
       </div>
     `;
     modal.classList.remove("hidden");
@@ -1400,6 +1611,10 @@
     const region = explorerRegionSelect.value || "";
     const cat = explorerCatSelect.value || "all";
     const q = (explorerSearchInput.value || "").trim();
+    explorerPublicWrap.classList.toggle("hidden", cat === "ipes");
+    explorerIpesWrap.classList.toggle("hidden", cat === "public");
+    if (cat !== "ipes") renderImGridSkeleton(explorerPublicGrid, 6);
+    if (cat !== "public") renderImGridSkeleton(explorerIpesGrid, 6);
     try {
       const params = new URLSearchParams();
       if (region) params.set("region", region);
@@ -1446,6 +1661,7 @@
   }
 
   async function loadConcoursData(niveau) {
+    renderImGridSkeleton(concoursGrid, 6);
     try {
       const url = niveau ? `/api/orientation/concours?niveau=${encodeURIComponent(niveau)}` : "/api/orientation/concours";
       const res = await fetch(url);
@@ -1648,7 +1864,7 @@
 
     const stepJumpBtn = target.closest("[data-step-jump]");
     if (stepJumpBtn) {
-      setWizardStep(Number(stepJumpBtn.getAttribute("data-step-jump")));
+      tryGoToWizardStep(Number(stepJumpBtn.getAttribute("data-step-jump")));
       return;
     }
 
@@ -1711,8 +1927,8 @@
   sidebarBackLandingBtn?.addEventListener("click", showLanding);
 
   // Wizard controls
-  wizardPrevBtn?.addEventListener("click", () => setWizardStep(wizardStep - 1));
-  wizardNextBtn?.addEventListener("click", () => setWizardStep(wizardStep + 1));
+  wizardPrevBtn?.addEventListener("click", () => tryGoToWizardStep(wizardStep - 1));
+  wizardNextBtn?.addEventListener("click", () => tryGoToWizardStep(wizardStep + 1));
   budgetInput?.addEventListener("input", () => {
     budgetDisplay.textContent = formatFcfa(budgetInput.value);
     if (wizardStep === 4) renderWizardSummary();
@@ -1842,6 +2058,180 @@
       showApp(route, { pushState: false });
     }
   });
+
+  // ---------------------------------------------------------------------------
+  // Stitch Landing Interactive Mini-Orientator, Subsystem Toggle & AI Preview
+  // ---------------------------------------------------------------------------
+  const STITCH_GUEST_PROGRAMS = [
+    {
+      title: "Génie Informatique",
+      school: "ENSP Yaoundé (Polytechnique)",
+      series: ["C", "TI", "GCE-SCI"],
+      domain: "tech",
+      dot: "st-dot-tech",
+      fee: "50 000 FCFA/an",
+      matchHigh: "95%",
+      matchMid: "82%",
+      matchLow: "70%",
+      prompt: "Quelles sont les conditions d'admission et épreuves pour faire Génie Informatique à l'ENSP Yaoundé ?",
+    },
+    {
+      title: "Médecine Générale",
+      school: "FMSB Yaoundé (UY1)",
+      series: ["D", "C", "GCE-SCI"],
+      domain: "health",
+      dot: "st-dot-health",
+      fee: "50 000 FCFA/an",
+      matchHigh: "93%",
+      matchMid: "79%",
+      matchLow: "66%",
+      prompt: "Comment réussir le concours national de Médecine (FMSB Yaoundé) et quelles sont les séries acceptées ?",
+    },
+    {
+      title: "Sciences Économiques & Gestion",
+      school: "ESSEC Douala",
+      series: ["C", "D", "A4", "GCE-ART"],
+      domain: "econ",
+      dot: "st-dot-econ",
+      fee: "50 000 FCFA/an",
+      matchHigh: "91%",
+      matchMid: "84%",
+      matchLow: "75%",
+      prompt: "Quelles sont les filières et conditions d'entrée à l'ESSEC de Douala ?",
+    },
+    {
+      title: "Génie Logiciel & Réseaux (BTS/Ing.)",
+      school: "IUC Douala (IPES Agréé)",
+      series: ["C", "D", "TI", "GCE-SCI"],
+      domain: "tech",
+      dot: "st-dot-tech",
+      fee: "~450 000 FCFA/an",
+      matchHigh: "92%",
+      matchMid: "87%",
+      matchLow: "80%",
+      prompt: "Présente-moi les filières Informatique, frais et diplômes (BTS/HND/Ingénieur) à l'IUC Douala.",
+    },
+    {
+      title: "Droit Public & Carrières",
+      school: "Université de Yaoundé II (Soa)",
+      series: ["A4", "GCE-ART"],
+      domain: "econ",
+      dot: "st-dot-law",
+      fee: "50 000 FCFA/an",
+      matchHigh: "94%",
+      matchMid: "88%",
+      matchLow: "81%",
+      prompt: "Quels sont les débouchés et conditions d'inscription en Droit à l'Université de Yaoundé II (Soa) ?",
+    },
+    {
+      title: "Computer Engineering (BSc/BEng)",
+      school: "University of Buea (COT / FET)",
+      series: ["GCE-SCI", "C", "TI"],
+      domain: "tech",
+      dot: "st-dot-tech",
+      fee: "50 000 FCFA/an",
+      matchHigh: "92%",
+      matchMid: "83%",
+      matchLow: "74%",
+      prompt: "What are the admission requirements and faculties for Computer Engineering at University of Buea?",
+    },
+  ];
+
+  function renderGuestOrientator() {
+    const serieEl = document.getElementById("guest-serie");
+    const gradeEl = document.getElementById("guest-grade");
+    const domainEl = document.getElementById("guest-domain");
+    const resultsEl = document.getElementById("guest-results");
+    if (!serieEl || !gradeEl || !domainEl || !resultsEl) return;
+
+    const serie = serieEl.value;
+    const grade = gradeEl.value;
+    const domain = domainEl.value;
+
+    let filtered = STITCH_GUEST_PROGRAMS.filter(
+      (p) => p.series.includes(serie) && (domain === "all" || p.domain === domain)
+    );
+    if (filtered.length < 3) {
+      const fallback = STITCH_GUEST_PROGRAMS.filter(
+        (p) => (domain === "all" || p.domain === domain) && !filtered.includes(p)
+      );
+      filtered = filtered.concat(fallback).slice(0, 3);
+    } else {
+      filtered = filtered.slice(0, 3);
+    }
+
+    resultsEl.innerHTML = filtered
+      .map((item) => {
+        const score = grade === "14" ? item.matchHigh : grade === "12" ? item.matchMid : item.matchLow;
+        return `
+          <button type="button" class="st-mini-match" data-lp-ask="${esc(item.prompt)}">
+            <div class="st-mini-match-top">
+              <span class="st-dot st-dot-lg ${item.dot}" aria-hidden="true"></span>
+              <span class="st-match-badge">${esc(score)}</span>
+            </div>
+            <div>
+              <h3>${esc(item.title)}</h3>
+              <p>${esc(item.school)}</p>
+            </div>
+            <span class="st-mini-match-fee">${esc(item.fee)}</span>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  const STITCH_AI_PREVIEWS = {
+    poly: {
+      q: "Avec un Bac D, puis-je présenter le concours de l'ENSP Yaoundé ?",
+      a: "Oui, le concours d'entrée en 1ère année à l'ENSP Yaoundé est ouvert aux titulaires des Baccalauréats C, D, E, F et TI (ainsi qu'aux détenteurs du GCE A-Level en Mathématiques et Physique). Les épreuves de mathématiques et physique étant sélectives, une moyenne scientifique solide (≥ 13/20) est recommandée.",
+      src: "Source : Référentiel MINESUP • Concours ENSP Yaoundé",
+    },
+    buea: {
+      q: "Quels sont les frais et conditions d'admission à l'Université de Buéa ?",
+      a: "L'Université de Buéa est une université d'État publique : les droits universitaires sont de 50 000 FCFA par an pour les facultés classiques. Elle accueille les titulaires du GCE A-Level ainsi que les bacheliers francophones (avec équivalence et maîtrise fonctionnelle de l'anglais).",
+      src: "Source : Référentiel MINESUP • Universités d'État",
+    },
+    ipes: {
+      q: "Quels IPES agréés proposent Génie Logiciel ou Réseaux à Douala ?",
+      a: "À Douala, plusieurs IPES agréés par le MINESUP proposent Génie Logiciel et Réseaux en BTS, HND, Licence Pro ou Cycle Ingénieur, notamment l'IUC (Logbessou), l'IUG, l'ESG/ISTA et l'ISTAMA. Les frais indicatifs varient généralement entre 350 000 et 650 000 FCFA/an selon le cycle.",
+      src: "Source : Répertoire officiel MINESUP • 413 IPES",
+    },
+  };
+
+  ["guest-serie", "guest-grade", "guest-domain"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", renderGuestOrientator);
+  });
+
+  document.querySelectorAll("[data-st-subsys]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sys = btn.getAttribute("data-st-subsys");
+      document.querySelectorAll("[data-st-subsys]").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      const serieEl = document.getElementById("guest-serie");
+      if (serieEl) {
+        serieEl.value = sys === "EN" ? "GCE-SCI" : "C";
+        renderGuestOrientator();
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-st-ai-preview]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-st-ai-preview");
+      const entry = STITCH_AI_PREVIEWS[key];
+      if (!entry) return;
+      document.querySelectorAll("[data-st-ai-preview]").forEach((b) => b.classList.toggle("active", b === btn));
+      const qEl = document.getElementById("guest-q");
+      const aEl = document.getElementById("guest-a");
+      const sEl = document.getElementById("guest-source");
+      if (qEl) qEl.textContent = entry.q;
+      if (aEl) aEl.textContent = entry.a;
+      if (sEl) sEl.textContent = entry.src;
+    });
+  });
+
+  renderGuestOrientator();
 
   // Chargement initial selon la route Django servie (zéro flash)
   loadPresetsOnce();

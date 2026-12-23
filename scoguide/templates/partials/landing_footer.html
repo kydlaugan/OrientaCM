@@ -1,50 +1,26 @@
 {% load scoguide_tags %}
-    <footer class="im-footer im-footer-dark">
-      <div class="im-container">
-        <section class="im-footer-invite" aria-labelledby="im-footer-title">
-          <div class="im-footer-invite-copy">
-            <span class="im-footer-kicker">On avance ensemble</span>
-            <h2 id="im-footer-title">Un avenir qui vous ressemble commence ici.</h2>
-            <p>
-              Élève, étudiant ou parent : trouve des pistes claires pour choisir sereinement la suite au Cameroun.
-            </p>
+    <footer class="im-footer st-footer">
+      <div class="st-footer-grid">
+        <div class="st-footer-col">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="{% asset_url 'scoguide-icon.png' %}" alt="ScoGuide" class="st-footer-logo-img" width="30" height="30" />
+            <span class="st-brand-name" style="font-size:17px;">SCO<span class="brand-gold">GUIDE</span></span>
           </div>
-          <div class="im-footer-actions">
-            <button type="button" class="im-footer-cta-gold" id="lp-footer-register-btn">
-              Faire mon bilan gratuit
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-            <button type="button" class="im-footer-cta-outline" data-lp-enter="chat">
-              Poser une question
-            </button>
-          </div>
-        </section>
-
-        <div class="im-footer-grid">
-          <div class="im-footer-col im-footer-about">
-            <div class="im-footer-brand">
-              <span class="im-footer-logo-chip">
-                <img src="{% asset_url 'scoguide-icon.png' %}" alt="" width="30" height="30" />
-              </span>
-              <span class="im-footer-wordmark">SCO<span class="brand-gold">GUIDE</span></span>
-            </div>
-            <p class="im-footer-desc">
-              Des informations officielles et des recommandations sur mesure pour réussir votre orientation scolaire et universitaire au Cameroun.
-            </p>
-            <span class="im-footer-languages">Pour chaque parcours · FR &amp; EN</span>
-          </div>
-
-          <nav class="im-footer-col" aria-label="Explorer ScoGuide">
-            <h3>Explorer ScoGuide</h3>
-            <button type="button" data-lp-enter="explorer">Universités &amp; instituts</button>
-            <button type="button" data-lp-enter="concours">Concours &amp; admissions</button>
-            <button type="button" data-lp-enter="chat">Assistant d'orientation IA</button>
-          </nav>
+          <p>
+            ScoGuide accompagne les élèves et parents francophones (BEPC, Bac) et anglophones (GCE O/A-Level) dans leur orientation au Cameroun. En s'appuyant sur les 11 universités d'État, 413 IPES agréés MINESUP et concours nationaux, la plateforme croise vos notes, vos ambitions et votre budget en FCFA pour vous guider vers les bons choix.
+          </p>
         </div>
 
-        <div class="im-footer-bottom">
-          <span>© 2025–2026 ScoGuide Cameroun. Tous droits réservés.</span>
-          <span>S'orienter aujourd'hui, réaliser demain.</span>
+        <div class="st-footer-col">
+          <h3>Services</h3>
+          <button type="button" data-open-auth="register">Tableau de bord &amp; Bilan</button>
+          <button type="button" data-lp-enter="chat">Assistant IA</button>
+          <button type="button" data-lp-enter="explorer">Catalogue du supérieur</button>
+          <button type="button" data-lp-enter="concours">Calendrier des concours</button>
         </div>
+      </div>
+
+      <div class="st-footer-bottom">
+        <span>© 2025–2026 ScoGuide</span>
       </div>
     </footer>

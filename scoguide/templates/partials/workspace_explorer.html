@@ -1,36 +1,35 @@
       <!-- ===================================================================
-           VUE 3 : EXPLORATEUR ÉTABLISSEMENTS (11 UNIV. D'ÉTAT + 413 IPES)
+           VUE 3 : CATALOGUE DU SUPÉRIEUR (Connecté — Stitch CatalogueSuperieur)
            =================================================================== -->
-      <section class="workspace-view hidden" id="view-explorer" aria-label="Explorateur d'établissements">
+      <section class="workspace-view hidden" id="view-explorer" aria-label="Catalogue du supérieur">
         <div class="dashboard-container">
           <div class="dash-card">
             <div class="dash-card-head">
               <div>
-                <span class="app-page-kicker">Explorer les possibilités</span>
-                <h3>Explore les établissements au Cameroun</h3>
-                <p>Compare les universités publiques et les instituts privés par région, ville ou domaine d'études.</p>
+                <h3>Universités d'État &amp; IPES agréés MINESUP</h3>
+                <p>Filtrez les établissements par région, statut ou mot-clé et consultez chaque fiche officielle.</p>
               </div>
               <div class="explorer-filters">
-                <select id="explorer-region-select" aria-label="Filtrer par région">
+                <select id="explorer-region-select" class="st-select" aria-label="Filtrer par région">
                   <option value="">Toutes les régions (10)</option>
                 </select>
-                <select id="explorer-cat-select" aria-label="Filtrer par type">
+                <select id="explorer-cat-select" class="st-select" aria-label="Filtrer par type">
                   <option value="all">Public + IPES</option>
                   <option value="public">Universités d'État (11)</option>
                   <option value="ipes">IPES autorisés MINESUP</option>
                 </select>
-                <input type="search" id="explorer-search-input" placeholder="Rechercher une école, ville, filière…" aria-label="Rechercher" />
+                <input type="search" id="explorer-search-input" class="st-input" placeholder="Ex. Polytechnique, Buéa, Douala…" aria-label="Rechercher" />
               </div>
             </div>
 
             <div class="explorer-section" id="explorer-public-wrap">
-              <h4 class="explorer-subhead">Universités d'État publiques <span class="badge-count" id="explorer-pub-count">0</span></h4>
-              <div class="institutions-grid" id="explorer-public-grid"></div>
+              <h4 class="explorer-subhead">Universités d'État publiques <span class="badge-count st-mono" id="explorer-pub-count">0</span></h4>
+              <div class="im-cards-grid" id="explorer-public-grid"></div>
             </div>
 
             <div class="explorer-section" id="explorer-ipes-wrap">
-              <h4 class="explorer-subhead">IPES autorisés MINESUP <span class="badge-count" id="explorer-ipes-count">0</span></h4>
-              <div class="institutions-grid" id="explorer-ipes-grid"></div>
+              <h4 class="explorer-subhead">IPES autorisés MINESUP <span class="badge-count st-mono" id="explorer-ipes-count">0</span></h4>
+              <div class="im-cards-grid" id="explorer-ipes-grid"></div>
             </div>
           </div>
         </div>

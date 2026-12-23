@@ -1,8 +1,8 @@
 {% load scoguide_tags %}
       <!-- ===================================================================
-           VUE 2 : WIZARD D'ONBOARDING / BILAN ÉTAPE PAR ÉTAPE (4 ÉTAPES)
+           VUE 2 : PROFIL D'ORIENTATION ÉTAPE PAR ÉTAPE (Stitch ProfilOrientation.html)
            =================================================================== -->
-      <section class="workspace-view hidden" id="view-onboarding" aria-label="Bilan d'orientation étape par étape">
+      <section class="workspace-view hidden" id="view-onboarding" aria-label="Profil d'orientation étape par étape">
         <div class="wizard-shell">
           <!-- Gate si invité -->
           <div class="gate-card hidden" id="wizard-guest-gate">
@@ -11,25 +11,26 @@
               alt="ScoGuide"
               class="gate-icon"
             />
-            <h2>Inscris-toi pour enregistrer ton bilan d'orientation</h2>
-            <p>Ton profil scolaire, tes notes et tes recommandations personnalisées sont liés à ton compte personnel ScoGuide.</p>
+            <h2>Créez un compte pour enregistrer votre profil d'orientation</h2>
+            <p>Votre parcours secondaire, vos notes et vos recommandations personnalisées sont sauvegardés en toute sécurité sur votre compte ScoGuide.</p>
             <div class="gate-actions">
-              <button type="button" class="btn-primary-sg" id="wiz-gate-register-btn">Créer un compte</button>
-              <button type="button" class="btn-outline-sg" id="wiz-gate-login-btn">Se connecter</button>
+              <button type="button" class="st-btn-primary" id="wiz-gate-register-btn">Créer mon profil</button>
+              <button type="button" class="st-btn-outline" id="wiz-gate-login-btn">Connexion</button>
             </div>
           </div>
 
           <!-- Wizard 4 étapes (connecté) -->
           <div class="wizard-card hidden" id="wizard-main-card">
-            <div class="wizard-intro">
-              <span class="app-page-kicker">Ton projet, étape par étape</span>
-              <p>Prends quelques instants pour nous parler de ton parcours. Tu pourras modifier tes réponses plus tard.</p>
+            <div class="wizard-intro" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <span class="app-page-kicker" id="wizard-step-counter">Étape 1 sur 4</span>
+              <span style="font-size:12px;color:var(--st-on-surface-variant);">Personnalisation du tableau de bord</span>
             </div>
+
             <div class="wizard-progress-track" aria-hidden="true">
               <div class="wizard-progress-fill" id="wizard-progress-fill" style="width: 25%"></div>
             </div>
 
-            <div class="wizard-stepper" role="tablist" aria-label="Étapes du bilan">
+            <div class="wizard-stepper" role="tablist" aria-label="Étapes du profil">
               <button type="button" class="step-dot active" data-step-jump="1"><span>1</span> Scolarité</button>
               <button type="button" class="step-dot" data-step-jump="2"><span>2</span> Notes &amp; Bulletin</button>
               <button type="button" class="step-dot" data-step-jump="3"><span>3</span> Préférences</button>
@@ -39,17 +40,40 @@
             <div class="dash-feedback hidden" id="dash-parse-feedback" role="status" aria-live="polite"></div>
 
             <form id="orientation-profile-form" class="wizard-form">
-              <!-- ÉTAPE 1 : Scolarité & Niveau -->
+              <!-- ÉTAPE 1 : Sous-système & Parcours -->
               <div class="wizard-step" data-step="1">
                 <div class="wizard-step-head">
-                  <span class="step-kicker">Étape 1 sur 4 · Profil académique</span>
-                  <h2>Où en es-tu dans ton parcours scolaire ?</h2>
-                  <p>Indique ton niveau et ta série pour recevoir des pistes adaptées à ton parcours.</p>
+                  <span class="step-kicker">Étape 1 sur 4 · Parcours secondaire</span>
+                  <h2>Votre parcours au secondaire</h2>
+                  <p>Sélectionnez votre niveau actuel, votre sous-système éducatif camerounais (OBC / GCE) et votre série.</p>
                 </div>
 
                 <div class="wizard-fields">
                   <div class="field-group">
-                    <label>Ton niveau actuel</label>
+                    <label>Sous-système éducatif</label>
+                    <div class="choice-cards-grid cols-3" id="system-choice-cards">
+                      <button type="button" class="choice-card compact active" data-sys-val="francophone">
+                        <strong>Sous-système Francophone</strong>
+                        <span>Baccalauréat (OBC) — Séries A, C, D, E, TI, F, G</span>
+                      </button>
+                      <button type="button" class="choice-card compact" data-sys-val="anglophone">
+                        <strong>Sous-système Anglophone</strong>
+                        <span>GCE O/A-Level (GCE Board) — Sciences, Arts, Commercial</span>
+                      </button>
+                      <button type="button" class="choice-card compact" data-sys-val="bilingue">
+                        <strong>Parcours Bilingue</strong>
+                        <span>FR &amp; EN — Établissements bilingues</span>
+                      </button>
+                    </div>
+                    <select id="prof-system" class="hidden" aria-hidden="true">
+                      <option value="francophone" selected>Francophone</option>
+                      <option value="anglophone">Anglophone</option>
+                      <option value="bilingue">Bilingue (FR + EN)</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label>Votre niveau actuel</label>
                     <div class="choice-cards-grid cols-2" id="level-choice-cards">
                       <button type="button" class="choice-card" data-level-val="college_bepc">
                         <strong>Collège · 3ème / BEPC</strong>
@@ -77,56 +101,41 @@
                   </div>
 
                   <div class="field-group">
-                    <label>Sous-système éducatif</label>
-                    <div class="choice-cards-grid cols-3" id="system-choice-cards">
-                      <button type="button" class="choice-card compact active" data-sys-val="francophone"><strong>Francophone</strong><span>Bac · BTS · LMD</span></button>
-                      <button type="button" class="choice-card compact" data-sys-val="anglophone"><strong>Anglophone</strong><span>GCE · HND · BSc</span></button>
-                      <button type="button" class="choice-card compact" data-sys-val="bilingue"><strong>Bilingue</strong><span>FR &amp; EN</span></button>
-                    </div>
-                    <select id="prof-system" class="hidden" aria-hidden="true">
-                      <option value="francophone" selected>Francophone</option>
-                      <option value="anglophone">Anglophone</option>
-                      <option value="bilingue">Bilingue (FR + EN)</option>
-                    </select>
-                  </div>
-
-                  <div class="field-group">
                     <label for="dash-preset-select">Modèle de matières (pré-remplit automatiquement l'étape 2)</label>
                     <select id="dash-preset-select"></select>
                   </div>
 
                   <div class="form-grid-2">
                     <div class="field-group">
-                      <label for="prof-series">Série ou classe exacte</label>
-                      <input type="text" id="prof-series" placeholder="Ex. Terminale D, Seconde F4, GCE Science…" value="Bac D" required />
+                      <label for="prof-series">Série ou spécialité exacte</label>
+                      <input type="text" id="prof-series" placeholder="Ex. Terminale C, Bac D, GCE Science…" value="Bac D" required />
                     </div>
                     <div class="field-group">
                       <label for="prof-prev-avg">Moyenne antérieure / Probatoire (/20, optionnel)</label>
-                      <input type="number" id="prof-prev-avg" min="0" max="20" step="0.01" placeholder="Ex. 11.80 (mesure ta progression)" />
+                      <input type="number" id="prof-prev-avg" class="font-mono" min="0" max="20" step="0.01" placeholder="Ex. 12.50" />
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- ÉTAPE 2 : Notes par matière & groupe / Import Bulletin -->
+              <!-- ÉTAPE 2 : Résultats académiques & Import Bulletin -->
               <div class="wizard-step hidden" data-step="2">
                 <div class="wizard-step-head">
-                  <span class="step-kicker">Étape 2 sur 4 · Mes résultats</span>
-                  <h2>Renseigne tes notes par matière et par groupe</h2>
-                  <p>Ajoute tes notes pour mieux faire ressortir tes points forts et les matières qui t'intéressent.</p>
+                  <span class="step-kicker">Étape 2 sur 4 · Résultats académiques</span>
+                  <h2>Vos résultats par matière</h2>
+                  <p>Importez une photo ou un CSV de votre bulletin, ou saisissez vos moyennes pour calculer votre compatibilité avec les concours.</p>
                 </div>
 
-                <!-- Zone Drag & Drop Import Bulletin -->
                 <div class="bulletin-dropzone" id="bulletin-dropzone" role="button" tabindex="0">
                   <input type="file" id="bulletin-file-input" class="hidden" accept="image/jpeg,image/png,image/webp,.csv,.txt,.json" />
                   <div class="dropzone-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <span class="material-symbols-outlined ms-24" style="color:var(--st-primary);">upload_file</span>
                   </div>
                   <div class="dropzone-copy">
                     <strong>Importer un bulletin (Photo JPG/PNG ou CSV/TXT)</strong>
-                    <span>Glisse ton bulletin ici ou clique pour extraire tes matières automatiquement</span>
+                    <span>Glissez votre bulletin ici ou cliquez pour extraire automatiquement vos matières</span>
                   </div>
-                  <button type="button" class="btn-outline-sg" id="import-bulletin-btn">Choisir un fichier</button>
+                  <button type="button" class="st-btn-outline" id="import-bulletin-btn">Choisir un fichier</button>
                 </div>
 
                 <div class="wizard-bulletin-bar">
@@ -134,7 +143,7 @@
                     <strong>Moyenne pondérée calculée :</strong>
                     <span class="live-avg-badge" id="wizard-live-avg">— / 20</span>
                   </div>
-                  <button type="button" class="btn-outline-sg" id="add-subject-btn">+ Ajouter une matière</button>
+                  <button type="button" class="st-btn-outline" id="add-subject-btn">+ Ajouter une matière</button>
                 </div>
 
                 <div class="subjects-table-wrap">
@@ -156,14 +165,14 @@
               <!-- ÉTAPE 3 : Préférences & Objectifs -->
               <div class="wizard-step hidden" data-step="3">
                 <div class="wizard-step-head">
-                  <span class="step-kicker">Étape 3 sur 4 · Goûts &amp; Affinités</span>
-                  <h2>Tes centres d'intérêt &amp; ambitions</h2>
-                  <p>Choisis les domaines qui t'inspirent et exprime librement tes envies : ScoGuide évalue leur cohérence avec chaque cursus.</p>
+                  <span class="step-kicker">Étape 3 sur 4 · Domaines &amp; Ambitions</span>
+                  <h2>Vos objectifs d'études</h2>
+                  <p>Sélectionnez vos domaines d'intérêt et le type de parcours souhaité pour affiner votre classement.</p>
                 </div>
 
                 <div class="wizard-fields">
                   <div class="field-group">
-                    <label>Domaines qui t'attirent (clique pour sélectionner)</label>
+                    <label>Domaines qui vous attirent (cliquez pour sélectionner)</label>
                     <div class="domain-chips" id="dash-domain-chips"></div>
                   </div>
 
@@ -171,13 +180,13 @@
                     <label>Type de parcours privilégié</label>
                     <div class="choice-cards-grid cols-2" id="track-choice-cards">
                       <button type="button" class="choice-card compact active" data-track-val="equilibre">
-                        <strong>Équilibré (Public + IPES)</strong><span>Comparer les meilleures pistes</span>
+                        <strong>Équilibré (Public + IPES)</strong><span>Comparer toutes les meilleures pistes</span>
                       </button>
                       <button type="button" class="choice-card compact" data-track-val="universite_etat">
-                        <strong>Université d'État &amp; Concours</strong><span>Droits 50 000 FCFA/an &amp; grandes écoles</span>
+                        <strong>Université d'État &amp; Concours</strong><span>50 000 FCFA/an &amp; grandes écoles publiques</span>
                       </button>
                       <button type="button" class="choice-card compact" data-track-val="court_pro">
-                        <strong>Cursus court &amp; pratique</strong><span>BTS / HND / IUT · Insertion rapide</span>
+                        <strong>Cursus court &amp; pratique</strong><span>BTS / HND / DUT · Insertion rapide</span>
                       </button>
                       <button type="button" class="choice-card compact" data-track-val="ingenieur_cpge">
                         <strong>Parcours long d'excellence</strong><span>CPGE, Cycle Ingénieur &amp; Master</span>
@@ -192,41 +201,41 @@
                   </div>
 
                   <div class="field-group">
-                    <label for="prof-interests">Décris librement tes passions ou ton métier rêvé</label>
+                    <label for="prof-interests">Décrivez librement vos passions ou votre métier visé</label>
                     <div class="interest-quick-chips">
                       <button type="button" class="mini-prompt-chip" data-interest-snip="J'aime coder des applications, l'informatique, la cybersécurité et l'intelligence artificielle.">Tech &amp; Code</button>
                       <button type="button" class="mini-prompt-chip" data-interest-snip="Je veux soigner des patients, travailler en hôpital, médecine ou sciences infirmières.">Santé &amp; Soins</button>
-                      <button type="button" class="mini-prompt-chip" data-interest-snip="J'aime les chantiers, l'architecture, le génie civil et la construction pratique.">BTP &amp; Terrain</button>
-                      <button type="button" class="mini-prompt-chip" data-interest-snip="Je m'intéresse à la finance, la comptabilité, la banque et la création d'entreprise.">Finance &amp; Business</button>
+                      <button type="button" class="mini-prompt-chip" data-interest-snip="J'aime les chantiers, l'architecture, le génie civil et la construction pratique.">BTP &amp; Génie Civil</button>
+                      <button type="button" class="mini-prompt-chip" data-interest-snip="Je m'intéresse à la finance, la comptabilité, la banque et la création d'entreprise.">Finance &amp; Gestion</button>
                     </div>
                     <textarea
                       id="prof-interests"
                       rows="3"
-                      placeholder="Ex. : J'aime résoudre des problèmes pratiques, créer des applications, ou aider les gens dans le domaine médical…"
+                      placeholder="Ex. : Je souhaite devenir ingénieur logiciel, médecin ou analyste financier…"
                     ></textarea>
                   </div>
                 </div>
               </div>
 
-              <!-- ÉTAPE 4 : Finances familiales & Proximité -->
+              <!-- ÉTAPE 4 : Budget annuel & Ville -->
               <div class="wizard-step hidden" data-step="4">
                 <div class="wizard-step-head">
-                  <span class="step-kicker">Étape 4 sur 4</span>
-                  <h2>Finances familiales &amp; proximité géographique</h2>
-                  <p>Ces deux critères garantissent des recommandations réalistes et soutenables pour ta famille.</p>
+                  <span class="step-kicker">Étape 4 sur 4 · Budget &amp; Localisation</span>
+                  <h2>Budget annuel &amp; mobilité</h2>
+                  <p>Ces critères garantissent des recommandations réalistes en FCFA et adaptées à votre ville de résidence.</p>
                 </div>
 
                 <div class="wizard-fields">
                   <div class="field-group">
-                    <label for="prof-budget">Budget annuel de scolarité max : <strong id="prof-budget-display">500 000 FCFA</strong></label>
+                    <label for="prof-budget">Budget scolarité annuel maximal : <strong class="st-mono" id="prof-budget-display" style="color:var(--st-primary);">500 000 FCFA</strong></label>
                     <div class="budget-presets">
-                      <button type="button" class="pill-btn" data-budget-val="100000">Public (~50k–100k)</button>
-                      <button type="button" class="pill-btn" data-budget-val="400000">Économique (400k)</button>
+                      <button type="button" class="pill-btn" data-budget-val="100000">Public (50k–100k)</button>
+                      <button type="button" class="pill-btn" data-budget-val="450000">Modéré (450k)</button>
                       <button type="button" class="pill-btn" data-budget-val="750000">Standard (750k)</button>
-                      <button type="button" class="pill-btn" data-budget-val="2000000">Excellence (2M+)</button>
+                      <button type="button" class="pill-btn" data-budget-val="2000000">Privé / Excellence (2M+)</button>
                     </div>
                     <input type="range" id="prof-budget" min="50000" max="3000000" step="50000" value="500000" />
-                    <div class="range-hints">
+                    <div class="range-hints st-mono">
                       <span>50 000 FCFA</span>
                       <span>1 500 000 FCFA</span>
                       <span>3 000 000 FCFA</span>
@@ -236,13 +245,13 @@
                   <div class="form-grid-2">
                     <div class="field-group">
                       <label for="prof-ville">Ville de résidence / cible</label>
-                      <input type="text" id="prof-ville" list="cm-cities-datalist" placeholder="Ex. Yaoundé, Douala, Buea…" value="Yaoundé" />
+                      <input type="text" id="prof-ville" list="cm-cities-datalist" placeholder="Ex. Yaoundé, Douala, Buéa…" value="Yaoundé" />
                       <datalist id="cm-cities-datalist">
                         <option value="Yaoundé"></option>
                         <option value="Douala"></option>
                         <option value="Bafoussam"></option>
                         <option value="Dschang"></option>
-                        <option value="Buea"></option>
+                        <option value="Buéa"></option>
                         <option value="Bamenda"></option>
                         <option value="Ngaoundéré"></option>
                         <option value="Garoua"></option>
@@ -272,10 +281,10 @@
 
               <!-- Footer de navigation du Wizard -->
               <div class="wizard-footer">
-                <button type="button" class="btn-outline-sg hidden" id="wizard-prev-btn">&larr; Précédent</button>
+                <button type="button" class="st-btn-outline hidden" id="wizard-prev-btn">Retour</button>
                 <div class="wizard-footer-right">
-                  <button type="button" class="btn-primary-sg" id="wizard-next-btn">Continuer &rarr;</button>
-                  <button type="submit" class="btn-primary-sg hidden" id="run-analysis-btn">
+                  <button type="button" class="st-btn-primary" id="wizard-next-btn">Continuer</button>
+                  <button type="submit" class="st-btn-primary hidden" id="run-analysis-btn">
                     Générer mes recommandations
                   </button>
                 </div>

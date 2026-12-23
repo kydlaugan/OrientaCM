@@ -1,37 +1,33 @@
-      <!-- PAGE PUBLIQUE : ANNUAIRE ORGANISÉ & PAGINÉ (UNIVERSITÉS D'ÉTAT / IPES) -->
+      <!-- PAGE PUBLIQUE : CATALOGUE DU SUPÉRIEUR (Stitch CatalogueSuperieur.html) -->
       <section class="im-page-hero">
         <div class="im-container im-page-hero-inner">
           <div class="im-page-hero-top">
             <div class="im-page-hero-copy">
-              <span class="im-page-kicker">Étudier au Cameroun</span>
-              <h1>Trouve un établissement qui te correspond</h1>
+              <h1>Universités d'État &amp; IPES agréés MINESUP</h1>
               <p>
-                Compare les universités publiques et les instituts privés par ville, domaine ou diplôme. Besoin d'un coup de main ? L'assistant est là pour te guider.
+                Comparez les 11 universités publiques et les 413 instituts privés par ville, région, domaine ou diplôme, ou comparez-les directement avec l'assistant IA.
               </p>
             </div>
 
-            <!-- Onglets propres : 1 seul catalogue structuré affiché à la fois -->
             <div class="im-cat-pills im-cat-switcher" id="pub-exp-cat-pills" role="tablist" aria-label="Type d'établissement">
               <button type="button" class="im-pill-tab active" data-pub-cat="public">Universités publiques (11)</button>
-              <button type="button" class="im-pill-tab" data-pub-cat="ipes">Instituts privés agréés (413)</button>
+              <button type="button" class="im-pill-tab" data-pub-cat="ipes">IPES agréés (413)</button>
             </div>
           </div>
 
-          <!-- Barre de filtres structurée avec <select> clairs -->
           <div class="im-filter-bar" role="search" aria-label="Filtrer les établissements">
             <div class="im-search-field">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span class="material-symbols-outlined ms-18" style="color:var(--st-on-surface-variant);" aria-hidden="true">search</span>
               <input
                 type="search"
                 id="pub-exp-search"
-                placeholder="Rechercher par nom, sigle ou ville (ex. Yaoundé I, IUC, Douala)…"
+                placeholder="Ex. Polytechnique, Buéa, Douala, IUC, Médecine…"
                 autocomplete="off"
               />
             </div>
 
-            <!-- Accès direct rapide pour les Universités d'État -->
             <select id="pub-exp-univ-jump" class="im-select" aria-label="Choisir une université d'État">
-              <option value="">Accès rapide : toutes les universités (11)</option>
+              <option value="">Toutes les universités (11)</option>
             </select>
 
             <select id="pub-exp-region" class="im-select" aria-label="Filtrer par région">
@@ -48,7 +44,6 @@
               <option value="Sud">Sud</option>
             </select>
 
-            <!-- Filtres avancés dédiés aux IPES (masqués sur l'onglet Universités d'État) -->
             <select id="pub-exp-domain" class="im-select hidden" aria-label="Filtrer par domaine">
               <option value="">Tous les domaines</option>
             </select>
@@ -64,31 +59,29 @@
               <option value="bilingue">Bilingue</option>
             </select>
 
-            <button type="button" class="im-reset-btn hidden" id="pub-exp-reset-btn">Réinitialiser</button>
+            <button type="button" class="st-btn-outline hidden" id="pub-exp-reset-btn">Réinitialiser</button>
           </div>
         </div>
       </section>
 
       <section class="im-catalogue">
         <div class="im-container im-pub-catalog-stack">
-          <!-- Bloc Universités d'État (6 par page + pagination propre) -->
           <div id="pub-exp-public-wrap">
             <div class="im-cat-head">
               <div>
                 <h2>Universités publiques</h2>
-                <p><strong id="pub-exp-public-count">11</strong> université(s) · Droits universitaires publics (~50 000 FCFA / an)</p>
+                <p><strong id="pub-exp-public-count" class="st-mono">11</strong> université(s) · Droits universitaires publics (<span class="st-mono">50 000 FCFA/an</span>)</p>
               </div>
               <div class="im-pagination" id="pub-exp-public-pager"></div>
             </div>
             <div class="im-cards-grid" id="pub-exp-public-grid"></div>
           </div>
 
-          <!-- Bloc IPES Agréés MINESUP (6 par page + pagination propre) -->
           <div id="pub-exp-ipes-wrap" class="hidden">
             <div class="im-cat-head">
               <div>
-                <h2>Instituts privés d'enseignement supérieur</h2>
-                <p><strong id="pub-exp-ipes-count">413</strong> établissement(s) correspondant(s)</p>
+                <h2>Instituts privés agréés MINESUP (IPES)</h2>
+                <p><strong id="pub-exp-ipes-count" class="st-mono">413</strong> établissement(s) correspondant(s)</p>
               </div>
               <div class="im-pagination" id="pub-exp-ipes-pager"></div>
             </div>
@@ -96,15 +89,14 @@
             <div class="im-pagination-bottom" id="pub-exp-ipes-pager-bottom"></div>
           </div>
 
-          <!-- Encart discret vers le bilan personnalisé -->
           <div class="im-soft-cta-strip">
             <div>
-              <h3>Besoin d'aide pour choisir parmi ces établissements ?</h3>
-              <p>Crée un compte gratuit pour croiser tes notes, le budget familial et ta ville et recevoir des recommandations sur mesure.</p>
+              <h3>Besoin d'aide pour comparer ces établissements ?</h3>
+              <p>Créez un compte gratuit pour croiser vos notes, votre budget en FCFA et votre ville, ou comparez directement avec l'assistant IA.</p>
             </div>
             <div class="im-soft-cta-actions">
-              <button type="button" class="im-btn-pill-primary" data-open-auth="register">Faire mon bilan gratuit &rarr;</button>
-              <button type="button" class="im-btn-ghost" data-lp-enter="chat">Poser une question à l'IA</button>
+              <button type="button" class="st-btn-primary" data-open-auth="register">Faire mon bilan gratuit</button>
+              <button type="button" class="st-btn-outline" data-lp-enter="chat">Comparer avec l'IA</button>
             </div>
           </div>
         </div>

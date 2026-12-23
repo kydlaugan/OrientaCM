@@ -1,102 +1,193 @@
 {% load scoguide_tags %}
-      <section class="im-hero im-hero-editorial">
-        <div class="im-container im-hero-grid">
-          <div class="im-hero-copy">
-            <span class="im-hero-kicker-pill">
-              <span class="im-kicker-dot" aria-hidden="true"></span>
-              Orientation scolaire, post-Bac &amp; concours · Cameroun 2025–2026
-            </span>
+      <section class="st-hero">
+        <!-- Subtle engraved decorative stem crossing seam -->
+        <svg aria-hidden="true" class="st-botanical-svg" viewBox="0 0 180 240" fill="none">
+          <path d="M24 240 C34 170, 58 110, 96 36" stroke="currentColor" stroke-width="1.2"></path>
+          <path d="M52 162 C26 144, 18 122, 34 108 C50 116, 56 140, 52 162Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M72 114 C102 104, 122 116, 118 134 C98 138, 80 128, 72 114Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M88 68 C64 56, 58 34, 72 22 C86 32, 92 50, 88 68Z" stroke="currentColor" stroke-width="1"></path>
+        </svg>
 
-            <h1 class="im-hero-title">
-              Trouvez votre orientation idéale avec <span class="im-hero-accent">ScoGuide</span>
+        <div class="st-container st-hero-grid">
+          <!-- Colonne gauche : Titre éditorial + Repères + Mini-orientateur interactif -->
+          <div class="st-hero-left">
+            <h1 class="st-hero-title">
+              Préparez votre entrée dans le <em>supérieur au Cameroun</em> avec clarté.
             </h1>
 
-            <p class="im-hero-subtitle">
-              Découvrez les universités d'État, les IPES agréés et les concours nationaux, puis obtenez des recommandations claires selon vos résultats, votre ville et votre budget.
+            <p class="st-hero-subtitle">
+              Explorez les filières des 11 universités d'État, des grandes écoles et des 413 IPES agréés MINESUP selon votre série du Baccalauréat ou du GCE A-Level. Simulez vos pistes et échangez avec l'assistant IA dès maintenant.
             </p>
 
-            <div class="im-hero-ctas">
-              <button type="button" class="im-cta-gold" id="lp-cta-register">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-                <span class="im-cta-text">
-                  <small>Gratuit · 4 étapes</small>
-                  <strong>Faire mon bilan</strong>
-                </span>
-              </button>
-
-              <button type="button" class="im-cta-navy" data-lp-enter="chat">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                <span class="im-cta-text">
-                  <small>Sans inscription</small>
-                  <strong>Mode Invité (Chat IA)</strong>
-                </span>
-              </button>
+            <!-- Bandeau repères clés (aéré) -->
+            <div class="st-hero-proof" aria-label="Chiffres clés ScoGuide">
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-tech" aria-hidden="true"></span>
+                <span><strong>11</strong> Universités d'État</span>
+              </span>
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-gold" aria-hidden="true"></span>
+                <span><strong>413</strong> IPES agréés MINESUP</span>
+              </span>
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                <span><strong>29+</strong> Concours nationaux</span>
+              </span>
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-health" aria-hidden="true"></span>
+                <span><strong>10</strong> Régions couvertes</span>
+              </span>
             </div>
 
-            <div class="im-hero-proof-row">
-              <div class="im-hero-proof-item">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0C6CCC" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                <span>Référentiel officiel MINESUP</span>
+            <!-- Mini-orientateur rapide (aperçu invité) -->
+            <div id="orientateur" class="st-orientator-card">
+              <div class="st-orientator-head">
+                <h2>Mini-orientateur rapide (aperçu invité)</h2>
+                <span class="st-orientator-meta">3 recommandations sur 15+</span>
               </div>
-              <div class="im-hero-proof-item">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FC9C0C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                <span>10 régions · FR &amp; EN</span>
+
+              <div class="st-orientator-fields">
+                <label class="st-field">
+                  <span class="st-field-label">Série / Examen</span>
+                  <select id="guest-serie" class="st-select">
+                    <option value="C">Bac C (Maths / Physique)</option>
+                    <option value="D">Bac D (SVT / Chimie)</option>
+                    <option value="A4">Bac A4 (Lettres / Langues)</option>
+                    <option value="TI">Bac TI (Tech. Info)</option>
+                    <option value="GCE-SCI">GCE A-Level Sciences</option>
+                    <option value="GCE-ART">GCE A-Level Arts</option>
+                  </select>
+                </label>
+
+                <label class="st-field">
+                  <span class="st-field-label">Moyenne estimée</span>
+                  <select id="guest-grade" class="st-select">
+                    <option value="14">14,0+ / 20 (Mention Bien)</option>
+                    <option value="12">12,0 – 13,9 / 20 (Assez Bien)</option>
+                    <option value="10">10,0 – 11,9 / 20 (Passable)</option>
+                  </select>
+                </label>
+
+                <label class="st-field">
+                  <span class="st-field-label">Domaine visé</span>
+                  <select id="guest-domain" class="st-select">
+                    <option value="all">Tous les domaines</option>
+                    <option value="tech">Ingénierie &amp; Tech</option>
+                    <option value="health">Médecine &amp; Santé</option>
+                    <option value="econ">Économie &amp; Gestion</option>
+                  </select>
+                </label>
               </div>
-              <div class="im-hero-proof-item">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                <span>100% Gratuit</span>
+
+              <!-- 3 cartes générées en direct par dashboard.js -->
+              <div id="guest-results" class="st-guest-results"></div>
+
+              <div class="st-orientator-foot">
+                <span>Créez un compte gratuit pour analyser votre bulletin complet, votre budget et vos 6 indicateurs.</span>
+                <button type="button" class="st-btn-gold" id="lp-cta-register">
+                  <span>Faire mon bilan complet</span>
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">arrow_forward</span>
+                </button>
               </div>
             </div>
           </div>
 
-          <aside class="im-hero-portal" aria-label="Accès rapide au portail ScoGuide">
-            <div class="im-portal-head">
-              <img
-                src="{% asset_url 'scoguide-logo.png' %}"
-                alt="ScoGuide — S'oriente aujourd'hui, réalise demain !"
-                class="im-portal-logo"
-              />
-              <span class="im-portal-status">
-                <span class="im-live-dot" aria-hidden="true"></span>
-                Cameroun · 2025–2026
-              </span>
-            </div>
-
-            <div class="im-portal-body">
-              <span class="im-portal-eyebrow">Accès direct aux référentiels</span>
-
-              <div class="im-portal-list">
-                <button type="button" class="im-portal-row" data-lp-enter="explorer">
-                  <span class="im-portal-num">11</span>
-                  <span class="im-portal-text">
-                    <strong>Universités d'État publiques</strong>
-                    <small>Yaoundé I &amp; II, Douala, Dschang, Buea, Bamenda… · 50 000 FCFA/an</small>
-                  </span>
-                  <span class="im-portal-arrow" aria-hidden="true">&rarr;</span>
-                </button>
-
-                <button type="button" class="im-portal-row" data-lp-enter="explorer">
-                  <span class="im-portal-num">413</span>
-                  <span class="im-portal-text">
-                    <strong>IPES agréés MINESUP</strong>
-                    <small>BTS, HND, Licence Pro, Cycles Ingénieurs dans les 10 régions</small>
-                  </span>
-                  <span class="im-portal-arrow" aria-hidden="true">&rarr;</span>
-                </button>
-
-                <button type="button" class="im-portal-row" data-lp-enter="concours">
-                  <span class="im-portal-num">29</span>
-                  <span class="im-portal-text">
-                    <strong>Concours nationaux &amp; Grandes Écoles</strong>
-                    <small>ENSPY, FMSB, ENAM, ESSEC, IDE, IAI, Polytechniques…</small>
-                  </span>
-                  <span class="im-portal-arrow" aria-hidden="true">&rarr;</span>
-                </button>
+          <!-- Colonne droite : Cartographie vectorielle du supérieur + Rail Concours -->
+          <aside class="st-hero-right" aria-label="Cartographie du supérieur et prochains concours">
+            <div class="st-card">
+              <div class="st-card-head-line">
+                <img
+                  src="{% asset_url 'scoguide-logo.png' %}"
+                  alt="ScoGuide — S'oriente aujourd'hui, réalise demain !"
+                  class="st-portal-logo"
+                />
+                <span class="st-pill-neutral">Référentiel MINESUP</span>
               </div>
 
-              <button type="button" class="im-portal-ask" data-lp-enter="chat">
-                <span>Poser une question à l'Assistant d'orientation</span>
-                <span aria-hidden="true">&rarr;</span>
+              <div class="st-schematic-box">
+                <div class="st-schematic-top">
+                  <div class="st-schematic-node">
+                    <span class="st-mono" style="font-size:11.5px;font-weight:700;color:var(--st-primary-container);">OBC • FR</span>
+                    <strong>Baccalauréat</strong>
+                    <small>Séries A, C, D, E, TI, F, G</small>
+                  </div>
+                  <div class="st-schematic-node">
+                    <span class="st-mono" style="font-size:11.5px;font-weight:700;color:var(--st-gold-ink);">GCE • EN</span>
+                    <strong>GCE A-Level</strong>
+                    <small>Sciences, Arts, Tech</small>
+                  </div>
+                </div>
+
+                <svg aria-hidden="true" class="st-schematic-lines" viewBox="0 0 320 32" fill="none">
+                  <path d="M80 0 V14 H240 V0" stroke="currentColor" stroke-width="1.5"></path>
+                  <path d="M160 14 V30" stroke="currentColor" stroke-width="1.5"></path>
+                  <circle cx="160" cy="14" r="3.5" fill="#F8A000"></circle>
+                </svg>
+
+                <div class="st-schematic-metrics">
+                  <button type="button" class="st-schematic-stat" data-lp-enter="explorer">
+                    <strong>11</strong>
+                    <span>Univ. d'État</span>
+                  </button>
+                  <button type="button" class="st-schematic-stat" data-lp-enter="explorer">
+                    <strong>413</strong>
+                    <span>IPES agréés</span>
+                  </button>
+                  <button type="button" class="st-schematic-stat" data-lp-enter="concours">
+                    <strong>29+</strong>
+                    <span>Concours</span>
+                  </button>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:12.5px;color:var(--st-on-surface-variant);">Yaoundé • Douala • Buéa • Dschang • Bamenda</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--cat-sciences);">
+                  <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                  <span>Données officielles</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Prochains concours nationaux -->
+            <div id="concours" class="st-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <h3 style="font-size:16.5px;font-weight:700;color:var(--st-primary);margin:0;">Prochains concours nationaux</h3>
+                <button type="button" class="st-link-arrow" style="font-size:13px;" data-lp-enter="concours">Tout voir</button>
+              </div>
+              <ul class="st-concours-list">
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-tech" aria-hidden="true"></span>
+                    <span>ENSP Yaoundé (Polytechnique)</span>
+                  </div>
+                  <span class="st-mono" style="font-size:12.5px;font-weight:600;color:var(--st-on-surface-variant);">Mai – Juil</span>
+                </li>
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-health" aria-hidden="true"></span>
+                    <span>Examen National Médecine (FMSB)</span>
+                  </div>
+                  <span class="st-mono" style="font-size:12.5px;font-weight:600;color:var(--st-on-surface-variant);">Août – Sept</span>
+                </li>
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-econ" aria-hidden="true"></span>
+                    <span>ESSEC Douala (Filière Gestion)</span>
+                  </div>
+                  <span class="st-mono" style="font-size:12.5px;font-weight:600;color:var(--st-on-surface-variant);">Juil – Sept</span>
+                </li>
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                    <span>IUT de Douala &amp; FASA Dschang</span>
+                  </div>
+                  <span class="st-mono" style="font-size:12.5px;font-weight:600;color:var(--st-on-surface-variant);">Août – Sept</span>
+                </li>
+              </ul>
+              <button type="button" class="st-btn-outline" style="width:100%;" data-lp-enter="chat">
+                <span class="material-symbols-outlined ms-18" aria-hidden="true">smart_toy</span>
+                <span>Poser une question à l'Assistant IA</span>
               </button>
             </div>
           </aside>

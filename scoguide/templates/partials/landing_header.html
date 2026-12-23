@@ -1,28 +1,36 @@
 {% load scoguide_tags %}
-    <header class="lp-header im-header">
-      <div class="im-container im-header-inner">
-        <a href="{% url 'scoguide_web:index' %}" class="im-brand" id="lp-brand-link" data-public-page="landing">
+    <header class="lp-header im-header st-masthead">
+      <div class="st-masthead-top">
+        <a href="{% url 'scoguide_web:index' %}" class="st-brand" id="lp-brand-link" data-public-page="landing">
           <img
             src="{% asset_url 'scoguide-icon.png' %}"
             alt="ScoGuide"
             class="im-brand-icon"
           />
-          <span class="im-brand-wordmark">SCO<span class="brand-gold">GUIDE</span></span>
+          <span class="st-brand-name">SCO<span class="brand-gold">GUIDE</span></span>
         </a>
 
-        <nav class="im-nav" aria-label="Navigation principale">
-          <button type="button" class="im-nav-link" data-public-page="landing">Accueil</button>
-          <button type="button" class="im-nav-link" data-lp-enter="explorer" data-public-nav="explorer">Universités &amp; instituts</button>
-          <button type="button" class="im-nav-link" data-lp-enter="concours" data-public-nav="concours">Concours</button>
-          <button type="button" class="im-nav-link" data-lp-enter="chat" data-public-nav="chat">Assistant IA</button>
-        </nav>
+        <div class="st-subsystem-toggle" role="group" aria-label="Sous-système éducatif">
+          <button type="button" id="btn-sys-fr" class="st-subsys-btn active" data-st-subsys="FR">Francophone (Bac)</button>
+          <button type="button" id="btn-sys-en" class="st-subsys-btn" data-st-subsys="EN">Anglophone (GCE)</button>
+        </div>
 
-        <div class="im-header-actions">
-          <button type="button" class="im-btn-ghost" id="lp-login-btn">Connexion</button>
-          <button type="button" class="im-btn-pill-primary" id="lp-register-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
-            <span>Créer un compte</span>
-          </button>
+        <div class="st-masthead-actions">
+          <button type="button" class="st-btn-outline" id="lp-login-btn">Connexion</button>
+          <button type="button" class="st-btn-primary" id="lp-register-btn">Créer mon profil</button>
         </div>
       </div>
+
+      <!-- Bandeau de navigation éditoriale secondaire -->
+      <nav class="st-nav-strip" aria-label="Navigation principale">
+        <div class="st-nav-strip-inner">
+          <div class="st-nav-links">
+            <button type="button" class="im-nav-link active" data-public-page="landing">Accueil</button>
+            <button type="button" class="im-nav-link" data-lp-enter="explorer" data-public-nav="explorer">Universités &amp; Grandes Écoles</button>
+            <button type="button" class="im-nav-link" data-lp-enter="chat" data-public-nav="chat">Assistant IA</button>
+            <button type="button" class="im-nav-link" data-lp-enter="concours" data-public-nav="concours">Calendrier des Concours</button>
+          </div>
+          <span class="st-nav-ticker">11 Universités d'État • 413 IPES agréés</span>
+        </div>
+      </nav>
     </header>

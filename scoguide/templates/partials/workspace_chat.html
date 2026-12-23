@@ -1,164 +1,144 @@
 {% load scoguide_tags %}
       <!-- ===================================================================
-           VUE 3 : ASSISTANT IA (CHAT SCOGUIDE — INVITÉ INFO OU CONNECTÉ)
+           VUE 3 : ASSISTANT IA D'ORIENTATION (Stitch AssistantIA.html)
            =================================================================== -->
       <div class="workspace-view chat-view hidden" id="view-chat">
         <!-- Bandeau discret affiché uniquement en mode invité -->
         <div class="guest-chat-banner hidden" id="guest-chat-banner">
           <span>
-            <strong>Mode invité :</strong> accès libre aux informations (universités, IPES, filières, concours).
-            Crée un compte pour débloquer ton <strong>bilan personnalisé &amp; tes recommandations sur mesure</strong>.
+            <strong>Mode invité :</strong> accès libre aux informations officielles (11 Universités d'État, 413 IPES, concours).
+            Créez un profil gratuit pour personnaliser les réponses selon vos notes et votre budget.
           </span>
-          <button type="button" class="btn-primary-sg btn-xs-sg" id="banner-register-btn">Créer un compte</button>
+          <button type="button" class="st-btn-primary btn-xs-sg" id="banner-register-btn">Créer mon profil</button>
         </div>
-      <!-- Flux des messages + écran d'accueil -->
-      <div class="chat-scroll" id="chat-scroll">
-        <div class="chat-container">
-          <!-- Écran d'accueil (masqué dès le 1er message) -->
-          <section class="welcome-state" id="welcome-state" aria-label="Accueil ScoGuide">
-            <img
-              src="{% asset_url 'scoguide-icon.png' %}"
-              alt="ScoGuide"
-              class="welcome-icon-img"
-            />
-            <span class="app-page-kicker welcome-kicker">Un espace pour tes questions</span>
-            <h2 class="welcome-title" id="welcome-title">De quoi as-tu besoin pour avancer ?</h2>
-            <p class="welcome-subtitle">
-              Une question sur les études, une formation ou un concours ? Échangez avec l'assistant pour explorer vos options au Cameroun.
-            </p>
 
-            <div class="starter-grid">
-              <button type="button" class="starter-card prompt-item" data-q="Liste-moi les 11 Universités d'État du Cameroun avec leurs grandes écoles clés et frais officiels.">
-                <span class="starter-title">11 Universités d'État</span>
-                <span class="starter-desc">Liste officielle, grandes écoles &amp; droits (50 000 FCFA)</span>
-              </button>
-              <button type="button" class="starter-card prompt-item" data-q="Quelles IPES proposent Génie Logiciel ou Réseaux et Sécurité en BTS ou Licence Professionnelle à Douala ?">
-                <span class="starter-title">Informatique &amp; Réseaux</span>
-                <span class="starter-desc">BTS et Licence Pro autorisés à Douala</span>
-              </button>
-              <button type="button" class="starter-card prompt-item" data-q="Je suis en 3ème et j'hésite entre Seconde C, D et TI au Cameroun. Comment choisir ma série ?">
-                <span class="starter-title">Choix de série au Lycée</span>
-                <span class="starter-desc">Comparer A4, C, D, TI et filières techniques</span>
-              </button>
-              <button type="button" class="starter-card prompt-item" data-q="I have GCE A-Level and want to study Nursing or Accounting (HND) in Buea or Bamenda. Which authorized IPES can I choose?">
-                <span class="starter-title">HND Programs (English)</span>
-                <span class="starter-desc">Nursing or Accounting in Buea &amp; Bamenda</span>
-              </button>
-            </div>
-          </section>
+        <!-- Flux des messages + écran d'accueil -->
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-container">
+            <section class="welcome-state" id="welcome-state" aria-label="Accueil Assistant IA ScoGuide">
+              <img
+                src="{% asset_url 'scoguide-icon.png' %}"
+                alt="ScoGuide"
+                class="welcome-icon-img"
+              />
+              <span class="app-page-kicker welcome-kicker">Bilingue FR / EN • Référentiel MINESUP</span>
+              <h2 class="welcome-title" id="welcome-title">Assistant virtuel d'orientation</h2>
+              <p class="welcome-subtitle">
+                Posez vos questions sur les concours nationaux, les universités d'État, les 413 IPES agréés, les frais en FCFA ou les équivalences Bac / GCE.
+              </p>
 
-          <!-- Fil de conversation -->
-          <section class="messages" id="messages" aria-live="polite"></section>
-        </div>
-      </div>
-
-      <!-- Zone de saisie basse centrée -->
-      <div class="composer-area">
-        <button
-          type="button"
-          class="scroll-bottom-btn hidden"
-          id="scroll-bottom-btn"
-          aria-label="Revenir en bas de la conversation"
-          title="Revenir en bas"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-
-        <div class="composer-container">
-          <!-- Rappels des filtres actifs -->
-          <div class="active-filters hidden" id="active-filters" aria-label="Filtres actifs"></div>
-
-          <!-- Menu contextuel des commandes slash (/) et modèles rapides -->
-          <div class="slash-menu hidden" id="slash-menu" role="listbox" aria-label="Raccourcis de saisie"></div>
-
-          <form class="composer-box" id="chat-form">
-            <input
-              type="file"
-              id="composer-file-input"
-              class="hidden"
-              accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"
-            />
-
-            <div class="composer-attachment hidden" id="composer-attachment" aria-live="polite"></div>
-            <div class="composer-feedback hidden" id="composer-feedback" role="status" aria-live="polite"></div>
-
-            <textarea
-              id="user-input"
-              rows="1"
-              placeholder="Posez votre question ou tapez / pour un modèle (ex. : Bac C, génie logiciel à Douala)…"
-              aria-label="Votre message"
-              maxlength="2000"
-            ></textarea>
-
-            <div class="composer-toolbar">
-              <div class="composer-tools-left">
-                <button
-                  type="button"
-                  class="composer-tool-btn"
-                  id="attach-file-btn"
-                  title="Joindre un fichier texte (.txt, .md, .csv, .json)"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
-                  </svg>
-                  <span class="tool-label">Joindre</span>
+              <div class="starter-grid">
+                <button type="button" class="starter-card prompt-item" data-q="Quelle est la différence entre l'ENSP Yaoundé et l'IUT de Douala pour faire de l'informatique ?">
+                  <span class="starter-title">ENSP Yaoundé vs IUT Douala</span>
+                  <span class="starter-desc">Comparer cycle Ingénieur (5 ans) et DUT / Licence Pro</span>
                 </button>
-
-                <button
-                  type="button"
-                  class="composer-tool-btn"
-                  id="templates-toggle-btn"
-                  aria-expanded="false"
-                  aria-controls="slash-menu"
-                  title="Modèles de questions rapides (/)"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="4" y1="9" x2="20" y2="9"></line>
-                    <line x1="4" y1="15" x2="20" y2="15"></line>
-                    <line x1="10" y1="3" x2="8" y2="21"></line>
-                    <line x1="16" y1="3" x2="14" y2="21"></line>
-                  </svg>
-                  <span class="tool-label">Modèles</span>
+                <button type="button" class="starter-card prompt-item" data-q="Quelles IPES proposent Génie Logiciel ou Réseaux et Sécurité en BTS ou Licence Professionnelle à Douala ?">
+                  <span class="starter-title">Informatique &amp; Réseaux à Douala</span>
+                  <span class="starter-desc">IPES agréés MINESUP en BTS, HND &amp; Licence Pro</span>
+                </button>
+                <button type="button" class="starter-card prompt-item" data-q="Quelles pièces préparer et quelles conditions pour le concours national de Médecine (FMSB) ?">
+                  <span class="starter-title">Concours Médecine (FMSB)</span>
+                  <span class="starter-desc">Séries éligibles, calendrier et dossier officiel</span>
+                </button>
+                <button type="button" class="starter-card prompt-item" data-q="I have GCE A-Level and want to study Computer Engineering or Nursing in Buea or Bamenda. What are my options?">
+                  <span class="starter-title">GCE A-Level &amp; Anglophone System</span>
+                  <span class="starter-desc">UB, UBa &amp; authorized HND programs (English)</span>
                 </button>
               </div>
+            </section>
 
-              <div class="composer-tools-right">
-                <span class="char-counter hidden" id="char-counter" aria-live="polite">0 / 2000</span>
-
-                <button
-                  type="button"
-                  class="composer-clear-btn hidden"
-                  id="clear-input-btn"
-                  aria-label="Effacer la saisie"
-                  title="Effacer la saisie"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </button>
-
-                <button
-                  type="submit"
-                  id="send-btn"
-                  class="send-btn"
-                  aria-label="Envoyer le message"
-                  title="Envoyer"
-                  disabled
-                >
-                  <svg class="send-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="12" y1="19" x2="12" y2="5"></line>
-                    <polyline points="5 12 12 5 19 12"></polyline>
-                  </svg>
-                  <svg class="stop-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <rect x="4" y="4" width="16" height="16" rx="2.5"></rect>
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </form>
+            <!-- Fil de conversation -->
+            <section class="messages" id="messages" aria-live="polite"></section>
+          </div>
         </div>
-      </div>
+
+        <!-- Zone de saisie basse centrée -->
+        <div class="composer-area">
+          <button
+            type="button"
+            class="scroll-bottom-btn hidden"
+            id="scroll-bottom-btn"
+            aria-label="Revenir en bas de la conversation"
+            title="Revenir en bas"
+          >
+            <span class="material-symbols-outlined ms-18" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+
+          <div class="composer-container">
+            <div class="active-filters hidden" id="active-filters" aria-label="Filtres actifs"></div>
+            <div class="slash-menu hidden" id="slash-menu" role="listbox" aria-label="Raccourcis de saisie"></div>
+
+            <form class="composer-box" id="chat-form">
+              <input
+                type="file"
+                id="composer-file-input"
+                class="hidden"
+                accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json"
+              />
+
+              <div class="composer-attachment hidden" id="composer-attachment" aria-live="polite"></div>
+              <div class="composer-feedback hidden" id="composer-feedback" role="status" aria-live="polite"></div>
+
+              <textarea
+                id="user-input"
+                rows="1"
+                placeholder="Posez votre question sur les filières, concours, frais en FCFA ou tapez / pour un modèle…"
+                aria-label="Votre message"
+                maxlength="2000"
+              ></textarea>
+
+              <div class="composer-toolbar">
+                <div class="composer-tools-left">
+                  <button
+                    type="button"
+                    class="composer-tool-btn"
+                    id="attach-file-btn"
+                    title="Joindre un fichier texte (.txt, .md, .csv, .json)"
+                  >
+                    <span class="material-symbols-outlined ms-16" aria-hidden="true">attach_file</span>
+                    <span class="tool-label">Joindre</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="composer-tool-btn"
+                    id="templates-toggle-btn"
+                    aria-expanded="false"
+                    aria-controls="slash-menu"
+                    title="Modèles de questions rapides (/)"
+                  >
+                    <span class="material-symbols-outlined ms-16" aria-hidden="true">bolt</span>
+                    <span class="tool-label">Modèles</span>
+                  </button>
+                </div>
+
+                <div class="composer-tools-right">
+                  <span class="char-counter hidden" id="char-counter" aria-live="polite">0 / 2000</span>
+
+                  <button
+                    type="button"
+                    class="composer-clear-btn hidden"
+                    id="clear-input-btn"
+                    aria-label="Effacer la saisie"
+                    title="Effacer la saisie"
+                  >
+                    <span class="material-symbols-outlined ms-16" aria-hidden="true">close</span>
+                  </button>
+
+                  <button
+                    type="submit"
+                    id="send-btn"
+                    class="send-btn"
+                    aria-label="Envoyer le message"
+                    title="Envoyer"
+                    disabled
+                  >
+                    <span class="material-symbols-outlined ms-18 send-icon" aria-hidden="true">send</span>
+                    <span class="material-symbols-outlined ms-16 stop-icon" aria-hidden="true">stop</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
       </div><!-- /#view-chat -->

@@ -1,446 +1,474 @@
 {% load scoguide_tags %}
-      <!-- 0. BANDEAU CHIFFRES CLÉS MARINE (Contraste & rythme éditorial) -->
-      <section class="im-stats-band" aria-label="Chiffres clés de l'enseignement supérieur au Cameroun">
-        <div class="im-container im-stats-grid">
-          <div class="im-stat-item">
-            <strong class="im-stat-value">11</strong>
-            <span class="im-stat-label">Universités d'État publiques</span>
+      <!-- 1. LES TROIS PILIERS DE VOTRE ORIENTATION -->
+      <section class="st-band-low" id="comment-ca-marche">
+        <div class="st-container">
+          <div class="st-section-head">
+            <div>
+              <span class="st-section-eyebrow">
+                <span class="st-dot st-dot-gold" aria-hidden="true"></span>
+                <span>Méthode ScoGuide</span>
+              </span>
+              <h2 class="st-display-md">Les trois piliers de votre orientation</h2>
+            </div>
+            <p class="st-section-sub">
+              Des données vérifiées auprès du MINESUP et des établissements camerounais, accessibles gratuitement en aperçu ou en suivi complet.
+            </p>
           </div>
-          <div class="im-stat-item">
-            <strong class="im-stat-value">413</strong>
-            <span class="im-stat-label">IPES agréés par le MINESUP</span>
-          </div>
-          <div class="im-stat-item">
-            <strong class="im-stat-value">29</strong>
-            <span class="im-stat-label">Concours nationaux &amp; grandes écoles</span>
-          </div>
-          <div class="im-stat-item">
-            <strong class="im-stat-value">10</strong>
-            <span class="im-stat-label">Régions couvertes · FR &amp; EN</span>
+
+          <div class="st-pillars-grid">
+            <article class="st-pillar-cell">
+              <div class="st-pillar-top">
+                <span class="st-pillar-icon" aria-hidden="true">
+                  <span class="material-symbols-outlined ms-24">account_balance</span>
+                </span>
+                <span class="st-mono" style="font-size:12px;font-weight:600;color:var(--st-on-surface-variant);">Catalogue</span>
+              </div>
+              <h3>Base complète du supérieur</h3>
+              <p>
+                Frais de scolarité indicatifs en FCFA, prérequis Bac ou GCE A-Level, débouchés locaux et 424 établissements de Yaoundé à Maroua.
+              </p>
+              <button type="button" class="st-link-arrow" data-lp-enter="explorer">
+                <span>Parcourir les écoles</span>
+                <span class="material-symbols-outlined ms-16" aria-hidden="true">arrow_forward</span>
+              </button>
+            </article>
+
+            <article class="st-pillar-cell">
+              <div class="st-pillar-top">
+                <span class="st-pillar-icon" style="background:var(--st-gold-soft);color:var(--st-gold-ink);" aria-hidden="true">
+                  <span class="material-symbols-outlined ms-24">smart_toy</span>
+                </span>
+                <span class="st-mono" style="font-size:12px;font-weight:600;color:var(--st-on-surface-variant);">IA 24/7</span>
+              </div>
+              <h3>Assistant virtuel par chat</h3>
+              <p>
+                Posez vos questions en français ou en anglais sur les équivalences, bourses d'études, séries requises et stratégies de concours.
+              </p>
+              <button type="button" class="st-link-arrow" data-lp-enter="chat">
+                <span>Ouvrir le chat IA</span>
+                <span class="material-symbols-outlined ms-16" aria-hidden="true">arrow_forward</span>
+              </button>
+            </article>
+
+            <article class="st-pillar-cell">
+              <div class="st-pillar-top">
+                <span class="st-pillar-icon" aria-hidden="true">
+                  <span class="material-symbols-outlined ms-24">recommend</span>
+                </span>
+                <span class="st-mono" style="font-size:12px;font-weight:600;color:var(--st-on-surface-variant);">Suivi</span>
+              </div>
+              <h3>Tableau de bord personnalisé</h3>
+              <p>
+                Importez votre bulletin ou saisissez vos notes pour recevoir un classement sur mesure des filières et établissements adaptés.
+              </p>
+              <button type="button" class="st-link-arrow" data-open-auth="register">
+                <span>Créer mon bilan</span>
+                <span class="material-symbols-outlined ms-16" aria-hidden="true">arrow_forward</span>
+              </button>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- 1. CATALOGUE : ÉTABLISSEMENTS & PARCOURS À LA UNE -->
-      <section class="im-catalogue" id="etablissements">
-        <div class="im-container">
-          <div class="im-cat-head">
+      <!-- 2. ÉTABLISSEMENTS & PARCOURS PHARES AU CAMEROUN (Grille aérée 3x2) -->
+      <section class="st-band-surface" id="etablissements">
+        <div class="st-container">
+          <div class="st-section-head">
             <div>
-              <h2>Établissements &amp; Parcours à la une</h2>
-              <p>424 établissements recensés (11 Universités d'État + 413 IPES agréés — sélection de 5)</p>
+              <span class="st-section-eyebrow">
+                <span class="st-dot st-dot-tech" aria-hidden="true"></span>
+                <span>Sélection du répertoire officiel</span>
+              </span>
+              <h2 class="st-display-md">Établissements &amp; grandes écoles à la une</h2>
+              <p class="st-section-sub">
+                Un aperçu des pôles publics et IPES agréés MINESUP les plus demandés au Cameroun, avec leurs frais indicatifs et voies d'accès.
+              </p>
             </div>
-            <button type="button" class="im-filter-pill" data-lp-enter="explorer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <span>Rechercher &amp; Filtrer dans l'annuaire</span>
-              <span aria-hidden="true">&rarr;</span>
+            <button type="button" class="st-btn-outline" data-lp-enter="explorer">
+              <span>Explorer les 424 établissements</span>
+              <span class="material-symbols-outlined ms-16" aria-hidden="true">arrow_forward</span>
             </button>
           </div>
 
-          <div class="im-cards-grid">
-            <!-- Carte 1 : Université de Yaoundé I -->
-            <article class="im-card im-card-public">
-              <div class="im-card-head">
-                <div class="im-card-author">
-                  <div class="im-avatar">UY1</div>
-                  <div class="im-author-meta">
-                    <h3>Université de Yaoundé I</h3>
-                    <span class="im-badge">Université d'État</span>
-                  </div>
+          <div class="st-featured-grid">
+            <article class="st-school-card">
+              <div>
+                <div class="st-school-card-top">
+                  <span class="st-pill-neutral"><span class="st-dot st-dot-tech" aria-hidden="true"></span><span>Grande École Publique</span></span>
+                  <span class="st-mono" style="font-size:12px;color:var(--st-on-surface-variant);">Yaoundé</span>
                 </div>
-                <span class="im-type-chip">Public</span>
-              </div>
-
-              <div class="im-card-editorial-band">
-                <span class="im-editorial-kicker">Ngoa-Ekellé · Centre</span>
-                <strong>Sciences · Médecine (FMSB) · Polytechnique (ENSPY)</strong>
-              </div>
-
-              <div class="im-card-body">
-                <div class="im-card-loc-price">
-                  <span class="im-loc">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    Yaoundé (Ngoa-Ekellé)
-                  </span>
-                  <strong class="im-price">50 000 FCFA / an</strong>
-                </div>
-                <p class="im-card-desc">
-                  Pôle historique d'excellence académique : Faculté des Sciences, Lettres, ENSPY, FMSB et ENS sous le système LMD.
-                </p>
-                <div class="im-card-tags">
-                  <span>Bac C, D, TI, A4</span>
-                  <span>LMD</span>
+                <h3 style="margin-top:14px;">Polytechnique de Yaoundé (ENSP)</h3>
+                <p>École nationale d'ingénieurs de conception (5 ans) : Génie Informatique, Civil, Électrique et Télécoms sur concours.</p>
+                <div class="st-school-tags">
+                  <span>Bac C, D, E, TI</span>
+                  <span>GCE A-Level</span>
                   <span>Concours</span>
                 </div>
               </div>
-
-              <div class="im-card-foot">
-                <span class="im-foot-info">Pré-inscription en ligne</span>
-                <button type="button" class="im-foot-cta" data-lp-ask="Quelles sont les filières et conditions d'admission à l'Université de Yaoundé I (Ngoa-Ekellé) ?">
-                  Demander à l'IA
-                </button>
+              <div class="st-school-foot">
+                <span class="st-mono" style="font-size:13px;font-weight:700;color:var(--st-primary);">50 000 FCFA/an</span>
+                <button type="button" class="st-link-arrow" style="font-size:13px;" data-lp-ask="Comment préparer et réussir le concours de l'ENSP Yaoundé (Polytechnique) ?">Demander à l'IA &rarr;</button>
               </div>
             </article>
 
-            <!-- Carte 2 : IUC Douala -->
-            <article class="im-card im-card-ipes">
-              <div class="im-card-head">
-                <div class="im-card-author">
-                  <div class="im-avatar">IUC</div>
-                  <div class="im-author-meta">
-                    <h3>Institut Universitaire de la Côte</h3>
-                    <span class="im-badge">IPES Agréé MINESUP</span>
-                  </div>
+            <article class="st-school-card">
+              <div>
+                <div class="st-school-card-top">
+                  <span class="st-pill-mint"><span class="st-dot st-dot-gold" aria-hidden="true"></span><span>IPES Agréé MINESUP</span></span>
+                  <span class="st-mono" style="font-size:12px;color:var(--st-on-surface-variant);">Douala</span>
                 </div>
-                <span class="im-type-chip">Privé</span>
-              </div>
-
-              <div class="im-card-editorial-band">
-                <span class="im-editorial-kicker">Logbessou · Littoral</span>
-                <strong>Ingénieur · BTS / HND · Commerce &amp; Digital</strong>
-              </div>
-
-              <div class="im-card-body">
-                <div class="im-card-loc-price">
-                  <span class="im-loc">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    Douala (Logbessou)
-                  </span>
-                  <strong class="im-price">~450 000 FCFA / an</strong>
-                </div>
-                <p class="im-card-desc">
-                  Grand pôle technologique bilingue à Douala : Génie Logiciel, Génie Civil, Réseaux, Commerce, Classes Préparatoires et cycles Ingénieurs.
-                </p>
-                <div class="im-card-tags">
+                <h3 style="margin-top:14px;">Institut Universitaire de la Côte (IUC)</h3>
+                <p>Grand pôle technologique bilingue à Logbessou : Génie Logiciel, Réseaux, Génie Civil, Commerce, Prépa et cycles Ingénieurs.</p>
+                <div class="st-school-tags">
                   <span>BTS / HND</span>
                   <span>Licence Pro</span>
-                  <span>Ingénieur</span>
+                  <span>Bilingue</span>
                 </div>
               </div>
-
-              <div class="im-card-foot">
-                <span class="im-foot-info">FR &amp; EN · Bilingue</span>
-                <button type="button" class="im-foot-cta" data-lp-ask="Présente-moi les filières, tarifs indicatifs et conditions d'entrée à l'IUC Douala.">
-                  Demander à l'IA
-                </button>
+              <div class="st-school-foot">
+                <span class="st-mono" style="font-size:13px;font-weight:700;color:var(--st-primary);">~450 000 FCFA/an</span>
+                <button type="button" class="st-link-arrow" style="font-size:13px;" data-lp-ask="Présente-moi les filières, tarifs indicatifs et conditions d'entrée à l'IUC Douala.">Demander à l'IA &rarr;</button>
               </div>
             </article>
 
-            <!-- Carte 3 : ENSPY -->
-            <article class="im-card im-card-public">
-              <div class="im-card-head">
-                <div class="im-card-author">
-                  <div class="im-avatar">ENSPY</div>
-                  <div class="im-author-meta">
-                    <h3>Polytechnique de Yaoundé</h3>
-                    <span class="im-badge">Grande École Publique</span>
-                  </div>
+            <article class="st-school-card">
+              <div>
+                <div class="st-school-card-top">
+                  <span class="st-pill-neutral"><span class="st-dot st-dot-health" aria-hidden="true"></span><span>Santé &amp; Médecine</span></span>
+                  <span class="st-mono" style="font-size:12px;color:var(--st-on-surface-variant);">Yaoundé</span>
                 </div>
-                <span class="im-type-chip">Concours</span>
-              </div>
-
-              <div class="im-card-editorial-band">
-                <span class="im-editorial-kicker">Yaoundé · Concours National</span>
-                <strong>Génie Informatique · Civil · Électrique · Mécanique</strong>
-              </div>
-
-              <div class="im-card-body">
-                <div class="im-card-loc-price">
-                  <span class="im-loc">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    Yaoundé (UY1)
-                  </span>
-                  <strong class="im-price">50 000 FCFA / an</strong>
-                </div>
-                <p class="im-card-desc">
-                  École nationale d'ingénieurs de référence en Afrique Centrale, accessible sur concours sélectif après un Bac scientifique ou GCE A-Level.
-                </p>
-                <div class="im-card-tags">
-                  <span>Bac C, D, E, TI</span>
-                  <span>GCE A-Level</span>
-                  <span>5 ans</span>
+                <h3 style="margin-top:14px;">Faculté de Médecine (FMSB — UY1)</h3>
+                <p>Médecine Générale, Pharmacie et Odontostomatologie accessibles via l'examen national unifié d'aptitude.</p>
+                <div class="st-school-tags">
+                  <span>Bac C, D</span>
+                  <span>GCE Bio/Chem</span>
+                  <span>7 ans</span>
                 </div>
               </div>
-
-              <div class="im-card-foot">
-                <span class="im-foot-info">Concours Mai – Juillet</span>
-                <button type="button" class="im-foot-cta" data-lp-ask="Comment préparer et réussir le concours de l'ENSPY (Polytechnique Yaoundé) ?">
-                  Demander à l'IA
-                </button>
+              <div class="st-school-foot">
+                <span class="st-mono" style="font-size:13px;font-weight:700;color:var(--st-primary);">50 000 FCFA/an</span>
+                <button type="button" class="st-link-arrow" style="font-size:13px;" data-lp-ask="Quelles sont les conditions et épreuves du concours national de Médecine (FMSB) au Cameroun ?">Demander à l'IA &rarr;</button>
               </div>
             </article>
 
-            <!-- Carte 4 : Université de Buea -->
-            <article class="im-card im-card-public">
-              <div class="im-card-head">
-                <div class="im-card-author">
-                  <div class="im-avatar">UB</div>
-                  <div class="im-author-meta">
-                    <h3>University of Buea</h3>
-                    <span class="im-badge">Université d'État</span>
-                  </div>
+            <article class="st-school-card">
+              <div>
+                <div class="st-school-card-top">
+                  <span class="st-pill-neutral"><span class="st-dot st-dot-tech" aria-hidden="true"></span><span>Université d'État • EN</span></span>
+                  <span class="st-mono" style="font-size:12px;color:var(--st-on-surface-variant);">Buéa</span>
                 </div>
-                <span class="im-type-chip">Anglophone</span>
-              </div>
-
-              <div class="im-card-editorial-band">
-                <span class="im-editorial-kicker">Molyko · Sud-Ouest</span>
-                <strong>Engineering (FET) · Health Sciences · ASTI</strong>
-              </div>
-
-              <div class="im-card-body">
-                <div class="im-card-loc-price">
-                  <span class="im-loc">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    Buea (Molyko)
-                  </span>
-                  <strong class="im-price">50 000 FCFA / an</strong>
-                </div>
-                <p class="im-card-desc">
-                  Université publique de tradition anglo-saxonne réputée pour l'ingénierie logicielle, la santé, les sciences et la traduction (ASTI).
-                </p>
-                <div class="im-card-tags">
+                <h3 style="margin-top:14px;">University of Buea (COT &amp; FET)</h3>
+                <p>Université publique anglo-saxonne réputée pour l'ingénierie logicielle, les sciences de la santé et la traduction (ASTI).</p>
+                <div class="st-school-tags">
                   <span>GCE A-Level</span>
                   <span>Bac accepté</span>
                   <span>BSc / BEng</span>
                 </div>
               </div>
-
-              <div class="im-card-foot">
-                <span class="im-foot-info">Système anglo-saxon</span>
-                <button type="button" class="im-foot-cta" data-lp-ask="Quelles sont les conditions d'admission et facultés phares à l'Université de Buea ?">
-                  Demander à l'IA
-                </button>
+              <div class="st-school-foot">
+                <span class="st-mono" style="font-size:13px;font-weight:700;color:var(--st-primary);">50 000 FCFA/an</span>
+                <button type="button" class="st-link-arrow" style="font-size:13px;" data-lp-ask="Quelles sont les conditions d'admission et facultés phares à l'Université de Buéa ?">Demander à l'IA &rarr;</button>
               </div>
             </article>
 
-            <!-- Carte 5 : Institut Saint Jean (ISJ) -->
-            <article class="im-card im-card-ipes">
-              <div class="im-card-head">
-                <div class="im-card-author">
-                  <div class="im-avatar">ISJ</div>
-                  <div class="im-author-meta">
-                    <h3>Institut Saint Jean (ISJ)</h3>
-                    <span class="im-badge">IPES Agréé MINESUP</span>
-                  </div>
+            <article class="st-school-card">
+              <div>
+                <div class="st-school-card-top">
+                  <span class="st-pill-neutral"><span class="st-dot st-dot-econ" aria-hidden="true"></span><span>Économie &amp; Gestion</span></span>
+                  <span class="st-mono" style="font-size:12px;color:var(--st-on-surface-variant);">Douala</span>
                 </div>
-                <span class="im-type-chip">Privé</span>
-              </div>
-
-              <div class="im-card-editorial-band">
-                <span class="im-editorial-kicker">Eyang · Yaoundé</span>
-                <strong>Ingénieur Informatique · Management · Prépa</strong>
-              </div>
-
-              <div class="im-card-body">
-                <div class="im-card-loc-price">
-                  <span class="im-loc">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    Yaoundé (Eyang)
-                  </span>
-                  <strong class="im-price">~900 000 FCFA / an</strong>
+                <h3 style="margin-top:14px;">ESSEC de Douala</h3>
+                <p>Grande école publique de commerce, finance, audit et entrepreneuriat au cœur du bassin économique et portuaire de Douala.</p>
+                <div class="st-school-tags">
+                  <span>Bac A4, C, D, G</span>
+                  <span>Concours</span>
+                  <span>Insertion forte</span>
                 </div>
-                <p class="im-card-desc">
-                  Formation d'ingénieurs et de managers avec double diplomation internationale, forte insertion professionnelle et campus dédié.
+              </div>
+              <div class="st-school-foot">
+                <span class="st-mono" style="font-size:13px;font-weight:700;color:var(--st-primary);">50 000 FCFA/an</span>
+                <button type="button" class="st-link-arrow" style="font-size:13px;" data-lp-ask="Quelles sont les filières et conditions du concours d'entrée à l'ESSEC de Douala ?">Demander à l'IA &rarr;</button>
+              </div>
+            </article>
+
+            <article class="st-school-card">
+              <div>
+                <div class="st-school-card-top">
+                  <span class="st-pill-neutral"><span class="st-dot st-dot-sciences" aria-hidden="true"></span><span>Université d'État • Bilingue</span></span>
+                  <span class="st-mono" style="font-size:12px;color:var(--st-on-surface-variant);">Dschang</span>
+                </div>
+                <h3 style="margin-top:14px;">Université de Dschang (FASA &amp; IUT)</h3>
+                <p>Référence nationale en agronomie, génie rural, sciences biomédicales et technologies industrielles dans la région de l'Ouest.</p>
+                <div class="st-school-tags">
+                  <span>Système LMD</span>
+                  <span>Bilingue</span>
+                  <span>Agronomie &amp; Tech</span>
+                </div>
+              </div>
+              <div class="st-school-foot">
+                <span class="st-mono" style="font-size:13px;font-weight:700;color:var(--st-primary);">50 000 FCFA/an</span>
+                <button type="button" class="st-link-arrow" style="font-size:13px;" data-lp-ask="Présente-moi les facultés, la FASA et les modalités d'admission à l'Université de Dschang.">Demander à l'IA &rarr;</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. APERÇU DE L'ASSISTANT IA (Mode Invité) -->
+      <section class="st-band-low" id="assistant-apercu">
+        <div class="st-container st-split-5-7">
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <span class="st-pill-mint" style="width:fit-content;">
+              <span class="st-dot st-dot-gold" aria-hidden="true"></span>
+              <span>Aperçu interactif — Mode Invité</span>
+            </span>
+            <h2 class="st-display-md">Testez l'assistant d'orientation avant de vous inscrire</h2>
+            <p class="st-section-sub" style="margin:0;">
+              Cliquez sur une question fréquente ci-dessous pour découvrir comment l'assistant IA répond en s'appuyant sur le Répertoire officiel MINESUP.
+            </p>
+            <div class="st-chip-row" style="padding-top:6px;">
+              <button type="button" class="st-chip-pill active" data-st-ai-preview="poly">Bac D : puis-je tenter Polytechnique ?</button>
+              <button type="button" class="st-chip-pill" data-st-ai-preview="buea">Frais et admission à l'Université de Buéa ?</button>
+              <button type="button" class="st-chip-pill" data-st-ai-preview="ipes">Meilleurs IPES en Informatique à Douala ?</button>
+            </div>
+          </div>
+
+          <div class="st-card">
+            <div class="st-card-head-line">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="st-brand-badge" style="width:30px;height:30px;border-radius:9999px;" aria-hidden="true">
+                  <span class="material-symbols-outlined ms-16">smart_toy</span>
+                </span>
+                <strong style="font-size:15.5px;font-weight:700;color:var(--st-primary);">ScoGuide IA — Mode Invité</strong>
+              </div>
+              <span class="st-mono" style="font-size:12px;font-weight:600;color:var(--cat-sciences);">En ligne • FR / EN</span>
+            </div>
+
+            <div class="st-preview-chat-box">
+              <div class="st-bubble-user" id="guest-q">
+                Avec un Bac D, puis-je présenter le concours de l'ENSP Yaoundé ?
+              </div>
+              <div class="st-bubble-ai">
+                <p id="guest-a" style="margin:0;">
+                  Oui, le concours d'entrée en 1ère année à l'ENSP Yaoundé est ouvert aux titulaires des Baccalauréats C, D, E, F et TI (ainsi qu'aux détenteurs du GCE A-Level en Mathématiques et Physique). Toutefois, les épreuves de mathématiques et physique sont exigeantes : nous recommandons une moyenne minimale de 13/20 en matières scientifiques.
                 </p>
-                <div class="im-card-tags">
-                  <span>Cycle Ingénieur</span>
-                  <span>Management</span>
-                  <span>International</span>
-                </div>
+                <span class="st-bubble-source" id="guest-source">Source : Référentiel MINESUP • Concours ENSP</span>
               </div>
+            </div>
 
-              <div class="im-card-foot">
-                <span class="im-foot-info">Concours &amp; dossier</span>
-                <button type="button" class="im-foot-cta" data-lp-ask="Quelles sont les filières, frais et modalités d'entrée à l'Institut Saint Jean (ISJ) Yaoundé ?">
-                  Demander à l'IA
-                </button>
-              </div>
-            </article>
+            <div class="st-orientator-foot">
+              <span>Historique illimité et conseils personnalisés selon vos notes avec un compte gratuit.</span>
+              <button type="button" class="st-btn-primary" data-lp-enter="chat">Continuer dans le chat complet</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- Carte 6 : Carte Pointillée Découverte -->
-            <button type="button" class="im-card-more" data-lp-enter="explorer">
-              <div class="im-more-circle">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              </div>
-              <span class="im-more-kicker">Annuaire ScoGuide</span>
-              <h3>Voir plus d'établissements</h3>
-              <p>Découvrez l'intégralité des 11 Universités d'État et 413 IPES vérifiés avec tous les filtres par région et diplôme.</p>
-              <span class="im-more-pill">
-                <span>Explorer le catalogue</span>
-                <span aria-hidden="true">&rarr;</span>
+      <!-- 4. GRANDS DOMAINES D'ÉTUDES AU CAMEROUN (Grille aérée 3x2) -->
+      <section class="st-band-surface" id="filieres">
+        <div class="st-container">
+          <div class="st-section-head">
+            <div>
+              <span class="st-section-eyebrow">
+                <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                <span>Filières &amp; débouchés</span>
               </span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. COMMENT ÇA MARCHE (Fond blanc net — 3 étapes) -->
-      <section class="im-band-white" id="comment-ca-marche">
-        <div class="im-container">
-          <div class="im-section-header">
-            <div>
-              <h2>Comment fonctionne ScoGuide ?</h2>
-              <p>Un parcours simple en 3 étapes pour obtenir des recommandations adaptées à ton niveau et à ton budget.</p>
+              <h2 class="st-display-md">Grands domaines d'études au Cameroun</h2>
+              <p class="st-section-sub">Repérez les secteurs porteurs et les frais indicatifs, puis cliquez sur un domaine pour interroger immédiatement l'Assistant IA.</p>
             </div>
-          </div>
-
-          <div class="im-steps-grid">
-            <article class="im-step-box">
-              <span class="im-step-num">01</span>
-              <h3>Renseigne ton parcours</h3>
-              <p>Indique ta classe ou série (3ème/BEPC, Lycée Général ou Technique, Bac, GCE O/A-Level ou parcours sans Bac) ainsi que ta ville.</p>
-            </article>
-            <article class="im-step-box">
-              <span class="im-step-num">02</span>
-              <h3>Importe ton bulletin &amp; budget</h3>
-              <p>Dépose une photo de ton bulletin ou saisis tes notes par matière. Repère tes points forts et explore des options adaptées à ton budget.</p>
-            </article>
-            <article class="im-step-box">
-              <span class="im-step-num">03</span>
-              <h3>Reçois ton bilan justifié</h3>
-              <p>Découvre des formations et des établissements qui te correspondent, avec des explications claires. Tu peux aussi poser tes questions à l'assistant.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. EXPLORER PAR GRANDE FILIÈRE (Fond ivoire chaud — identité or & marine) -->
-      <section class="im-band-warm" id="filieres">
-        <div class="im-container">
-          <div class="im-section-header">
-            <div>
-              <h2>Explorer par domaine d'études</h2>
-              <p>Clique sur un domaine pour interroger immédiatement l'Assistant IA sur les meilleures écoles et débouchés au Cameroun.</p>
-            </div>
-            <button type="button" class="im-filter-pill" data-lp-enter="concours">
+            <button type="button" class="st-link-arrow" data-lp-enter="concours">
               <span>Voir les concours nationaux</span>
-              <span aria-hidden="true">&rarr;</span>
+              <span class="material-symbols-outlined ms-16" aria-hidden="true">arrow_forward</span>
             </button>
           </div>
 
-          <div class="im-domains-grid">
-            <button type="button" class="im-domain-card" data-lp-ask="Quelles sont les meilleures écoles publiques et IPES pour faire Informatique, Génie Logiciel et Réseaux au Cameroun ?">
-              <span class="im-domain-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-              </span>
-              <strong>Informatique &amp; Tech</strong>
-              <span>Génie Logiciel, Réseaux, IA, Cybersécurité</span>
+          <div class="st-domains-6">
+            <button type="button" class="st-domain-tile" data-lp-ask="Quelles sont les meilleures écoles publiques et IPES pour faire Informatique, Génie Logiciel et Ingénierie au Cameroun ?">
+              <div class="st-domain-tile-head">
+                <div class="st-domain-tile-title">
+                  <span class="st-dot st-dot-lg st-dot-tech" aria-hidden="true"></span>
+                  <strong>Ingénierie &amp; Tech</strong>
+                </div>
+                <span class="material-symbols-outlined ms-18" style="color:var(--st-primary-container);" aria-hidden="true">arrow_outward</span>
+              </div>
+              <p>Génie Logiciel, Cybersécurité, Réseaux, BTP et Énergie : ENSP, IUT Douala, IUC, SUP'PTIC, COT Buéa.</p>
+              <span class="st-domain-tile-fee"><span>50k – 650k FCFA/an</span><span>Public &amp; IPES</span></span>
             </button>
 
-            <button type="button" class="im-domain-card" data-lp-ask="Comment faire Médecine, Pharmacie ou Sciences Infirmières au Cameroun (FMSB, concours IDE et IPES santé) ?">
-              <span class="im-domain-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-              </span>
-              <strong>Santé &amp; Médecine</strong>
-              <span>FMSB, Pharmacie, Sciences Infirmières, IDE</span>
+            <button type="button" class="st-domain-tile" data-lp-ask="Comment faire Médecine, Pharmacie ou Sciences Infirmières au Cameroun (FMSB, concours IDE et IPES santé) ?">
+              <div class="st-domain-tile-head">
+                <div class="st-domain-tile-title">
+                  <span class="st-dot st-dot-lg st-dot-health" aria-hidden="true"></span>
+                  <strong>Médecine &amp; Santé</strong>
+                </div>
+                <span class="material-symbols-outlined ms-18" style="color:var(--st-primary-container);" aria-hidden="true">arrow_outward</span>
+              </div>
+              <p>Médecine Générale, Pharmacie, Sciences Infirmières et Laboratoires : FMSB Yaoundé, FMSP Douala, FHS Buéa, IDE.</p>
+              <span class="st-domain-tile-fee"><span>50k – 1,2M FCFA/an</span><span>Concours &amp; BTS</span></span>
             </button>
 
-            <button type="button" class="im-domain-card" data-lp-ask="Quelles formations et écoles choisir en Génie Civil, BTP, Architecture et Énergie au Cameroun ?">
-              <span class="im-domain-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
-              </span>
-              <strong>Génie Civil &amp; Industrie</strong>
-              <span>ENSPY, ENSTP, BTP, Électrotechnique, Mécanique</span>
+            <button type="button" class="st-domain-tile" data-lp-ask="Quelles sont les meilleures filières et écoles de Commerce, Comptabilité, Finance et Gestion au Cameroun (ESSEC, UCAC, IPES) ?">
+              <div class="st-domain-tile-head">
+                <div class="st-domain-tile-title">
+                  <span class="st-dot st-dot-lg st-dot-econ" aria-hidden="true"></span>
+                  <strong>Économie &amp; Gestion</strong>
+                </div>
+                <span class="material-symbols-outlined ms-18" style="color:var(--st-primary-container);" aria-hidden="true">arrow_outward</span>
+              </div>
+              <p>Finance, Comptabilité, Banque, Marketing et Logistique : ESSEC Douala, FSEG, UCAC, IRIC et IPES commerciaux.</p>
+              <span class="st-domain-tile-fee"><span>50k – 850k FCFA/an</span><span>LMD &amp; Grandes Écoles</span></span>
             </button>
 
-            <button type="button" class="im-domain-card" data-lp-ask="Quelles sont les meilleures filières et écoles de Commerce, Comptabilité, Finance et Management au Cameroun (ESSEC, IPES) ?">
-              <span class="im-domain-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>
-              </span>
-              <strong>Commerce &amp; Finance</strong>
-              <span>ESSEC, Comptabilité, Banque, Marketing, Logistique</span>
+            <button type="button" class="st-domain-tile" data-lp-ask="Quelles formations suivre en Sciences fondamentales, Agronomie, Agro-industrie et Environnement au Cameroun (FASA Dschang, ENSAI) ?">
+              <div class="st-domain-tile-head">
+                <div class="st-domain-tile-title">
+                  <span class="st-dot st-dot-lg st-dot-sciences" aria-hidden="true"></span>
+                  <strong>Sciences &amp; Agronomie</strong>
+                </div>
+                <span class="material-symbols-outlined ms-18" style="color:var(--st-primary-container);" aria-hidden="true">arrow_outward</span>
+              </div>
+              <p>Agronomie, Agro-industrie, Mathématiques, Chimie et Géosciences : FASA Dschang, ENSAI Ngaoundéré, Facultés des Sciences.</p>
+              <span class="st-domain-tile-fee"><span>50k FCFA/an (Public)</span><span>Forte demande</span></span>
             </button>
 
-            <button type="button" class="im-domain-card" data-lp-ask="Quels parcours suivre en Droit, Sciences Politiques, Administration et Journalisme au Cameroun (UY2, ENAM, ESSTIC) ?">
-              <span class="im-domain-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-              </span>
-              <strong>Droit, Admin &amp; Médias</strong>
-              <span>Université de Yaoundé II, ENAM, ESSTIC, IRIC</span>
+            <button type="button" class="st-domain-tile" data-lp-ask="Quels parcours suivre en Droit, Sciences Politiques, Administration et Journalisme au Cameroun (UY2, ENAM, ESSTIC) ?">
+              <div class="st-domain-tile-head">
+                <div class="st-domain-tile-title">
+                  <span class="st-dot st-dot-lg st-dot-law" aria-hidden="true"></span>
+                  <strong>Droit, Admin &amp; Médias</strong>
+                </div>
+                <span class="material-symbols-outlined ms-18" style="color:var(--st-primary-container);" aria-hidden="true">arrow_outward</span>
+              </div>
+              <p>Droit Public/Privé, Diplomatie, Administration et Journalisme : FSJP Soa, ENAM, ESSTIC, IRIC et FALSH.</p>
+              <span class="st-domain-tile-fee"><span>50k – 450k FCFA/an</span><span>Séries A4 &amp; GCE</span></span>
             </button>
 
-            <button type="button" class="im-domain-card" data-lp-ask="Quelles formations courtes et professionnalisantes (BTS, HND, CQP, DQP, Agriculture) offrent une insertion rapide au Cameroun ?">
-              <span class="im-domain-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              </span>
-              <strong>Parcours Courts &amp; Pro</strong>
-              <span>BTS, HND, MINEFOP (CQP/DQP), Agro-industrie</span>
+            <button type="button" class="st-domain-tile" data-lp-ask="Quelles formations courtes et professionnalisantes (BTS, HND, CQP, DQP) offrent une insertion rapide au Cameroun ?">
+              <div class="st-domain-tile-head">
+                <div class="st-domain-tile-title">
+                  <span class="st-dot st-dot-lg st-dot-gold" aria-hidden="true"></span>
+                  <strong>Parcours Courts &amp; Pro</strong>
+                </div>
+                <span class="material-symbols-outlined ms-18" style="color:var(--st-primary-container);" aria-hidden="true">arrow_outward</span>
+              </div>
+              <p>Insertion rapide en 1 à 2 ans (avec ou sans Bac) : BTS, HND, DUT, certificats MINEFOP (CQP/DQP) et métiers techniques.</p>
+              <span class="st-domain-tile-fee"><span>150k – 450k FCFA/an</span><span>Insertion rapide</span></span>
             </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. INVITÉ VS COMPTE PERSONNEL (Fond blanc net) -->
-      <section class="im-band-white" id="modes">
-        <div class="im-container">
-          <div class="im-section-header">
-            <div>
-              <h2>Mode Invité ou Compte Personnel</h2>
-              <p>Consulte l'information librement en invité, ou crée un compte gratuit pour débloquer ton bilan personnalisé.</p>
-            </div>
-          </div>
-
-          <div class="im-modes-grid">
-            <article class="im-mode-box">
-              <span class="im-mode-tag">Sans inscription</span>
-              <h3>Mode Invité (Information)</h3>
-              <p>Accès libre et immédiat aux données officielles de l'enseignement au Cameroun.</p>
-              <ul>
-                <li class="ok">Chat libre avec l'Assistant IA (écoles, filières, concours)</li>
-                <li class="ok">Annuaire des 11 Universités d'État et 413 IPES MINESUP</li>
-                <li class="ok">Calendrier et pièces des concours nationaux</li>
-                <li class="no">Pas de recommandation personnalisée par notes et budget</li>
-              </ul>
-              <button type="button" class="im-btn-outline-full" data-lp-enter="chat">
-                Ouvrir le Chat en mode invité
-              </button>
-            </article>
-
-            <article class="im-mode-box featured">
-              <span class="im-mode-tag accent">Recommandé · 100% Gratuit</span>
-              <h3>Compte Personnel ScoGuide</h3>
-              <p>Un accompagnement complet, chiffré et sauvegardé dans ton espace personnel.</p>
-              <ul>
-                <li class="ok">Import de bulletin (photo/CSV) &amp; repérage de tes points forts</li>
-                <li class="ok">Recommandations personnalisées de cursus, universités et IPES (6 indicateurs)</li>
-                <li class="ok">Assistant IA qui connaît ton profil, tes notes et ton budget</li>
-                <li class="ok">Sauvegarde permanente de ton bilan et de tes discussions</li>
-              </ul>
-              <button type="button" class="im-btn-gold-full" id="lp-mode-register-btn">
-                Créer mon compte gratuit &rarr;
-              </button>
-            </article>
           </div>
         </div>
       </section>
 
-      <!-- 5. QUESTIONS FRÉQUENTES (Fond #F5F7FA — accordéon natif) -->
-      <section class="im-band-soft" id="faq">
-        <div class="im-container">
-          <div class="im-section-header">
-            <div>
-              <h2>Questions fréquentes</h2>
-              <p>L'essentiel à savoir avant de démarrer ton bilan sur ScoGuide.</p>
+      <!-- 5. MODE INVITÉ VS COMPTE ÉLÈVE -->
+      <section class="st-band-low" id="modes">
+        <div class="st-container st-split-5-7 st-split-5-7-top">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <span class="st-section-eyebrow">
+              <span class="st-dot st-dot-gold" aria-hidden="true"></span>
+              <span>Deux façons d'utiliser ScoGuide</span>
+            </span>
+            <h2 class="st-display-md">Commencez sans compte, approfondissez gratuitement</h2>
+            <p class="st-section-sub" style="margin:0;">
+              Les informations essentielles restent libres d'accès pour tous les élèves et parents. La création d'un profil gratuit débloque le calcul complet de compatibilité, l'import de bulletin et la sauvegarde de vos échanges.
+            </p>
+            <div style="padding-top:10px;">
+              <button type="button" class="st-btn-gold" id="lp-mode-register-btn">
+                <span>Créer mon profil élève</span>
+                <span class="material-symbols-outlined ms-18" aria-hidden="true">arrow_forward</span>
+              </button>
             </div>
           </div>
 
-          <div class="im-faq-grid">
-            <details class="im-faq-item" open>
-              <summary>ScoGuide est-il vraiment gratuit pour les élèves et parents ?</summary>
-              <p>Oui, créer un compte, importer un bulletin, faire ton bilan et poser tes questions à l'assistant est entièrement gratuit.</p>
-            </details>
-            <details class="im-faq-item">
-              <summary>Est-ce adapté au système anglophone (GCE) et aux élèves sans Bac ?</summary>
-              <p>Oui. ScoGuide couvre les séries francophones (3ème/BEPC, A4, C, D, TI, E, F, CG…), le GCE O-Level / A-Level et les formations professionnalisantes MINEFOP sans Bac (CQP, DQP, Capacité en Droit).</p>
-            </details>
-            <details class="im-faq-item">
-              <summary>Comment le bilan repère-t-il mes points forts ?</summary>
-              <p>ScoGuide prend en compte tes résultats dans chaque matière pour faire ressortir tes points forts, au-delà de ta moyenne générale.</p>
-            </details>
-            <details class="im-faq-item">
-              <summary>Pourquoi créer un compte pour les recommandations personnalisées ?</summary>
-              <p>Le mode invité donne un accès libre à l'information générale. Un compte gratuit permet de sécuriser ton dossier scolaire, calculer tes scores d'orientation détaillés et sauvegarder tes échanges.</p>
-            </details>
+          <div class="st-compare-2">
+            <article class="st-compare-card">
+              <div class="st-card-head-line">
+                <h3 style="font-size:17px;font-weight:700;margin:0;color:var(--st-primary);">Mode Invité</h3>
+                <span class="st-mono" style="font-size:12px;font-weight:600;color:var(--st-on-surface-variant);">Sans inscription</span>
+              </div>
+              <ul class="st-check-list">
+                <li><span class="material-symbols-outlined ms-18" aria-hidden="true">check</span><span>Mini-orientateur rapide par série et moyenne</span></li>
+                <li><span class="material-symbols-outlined ms-18" aria-hidden="true">check</span><span>Chat libre avec l'Assistant IA (écoles &amp; concours)</span></li>
+                <li><span class="material-symbols-outlined ms-18" aria-hidden="true">check</span><span>Catalogue complet (11 Univ. d'État &amp; 413 IPES)</span></li>
+                <li><span class="material-symbols-outlined ms-18" aria-hidden="true">check</span><span>Calendrier des concours nationaux</span></li>
+              </ul>
+              <button type="button" class="st-btn-outline" style="margin-top:auto;" data-lp-enter="chat">Ouvrir le Chat invité</button>
+            </article>
+
+            <article class="st-compare-card featured">
+              <div class="st-card-head-line">
+                <h3 style="font-size:17px;font-weight:700;margin:0;color:var(--st-primary);">Compte Élève</h3>
+                <span class="st-pill-mint">100% Gratuit</span>
+              </div>
+              <ul class="st-check-list">
+                <li><span class="material-symbols-outlined ms-18" aria-hidden="true">check</span><span>Import de bulletin (photo/CSV) &amp; forces cachées</span></li>
+                <li><span class="material-symbols-outlined ms-18" aria-hidden="true">check</span><span>Tableau de bord complet (6 indicateurs XAI)</span></li>
+                <li><span class="material-symbols-outlined ms-18" aria-hidden="true">check</span><span>Filtrage par budget familial en FCFA &amp; ville</span></li>
+                <li><span class="material-symbols-outlined ms-18" aria-hidden="true">check</span><span>Chat IA personnalisé avec mémoire du profil</span></li>
+              </ul>
+              <button type="button" class="st-btn-primary" style="margin-top:auto;" id="lp-footer-register-btn">Créer mon compte gratuit</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. QUESTIONS FRÉQUENTES -->
+      <section class="st-band-surface" id="faq">
+        <div class="st-container">
+          <div class="st-faq-wrap">
+            <div style="text-align:center;">
+              <span class="st-section-eyebrow" style="justify-content:center;">
+                <span class="st-dot st-dot-tech" aria-hidden="true"></span>
+                <span>Aide &amp; Repères</span>
+              </span>
+              <h2 class="st-display-md">Questions fréquentes sur le supérieur</h2>
+            </div>
+            <div class="st-faq-list">
+              <details class="st-faq-item" open>
+                <summary>Quels sont les frais de scolarité dans les 11 universités d'État ?</summary>
+                <p>
+                  Pour les facultés classiques des 11 universités d'État (Yaoundé I &amp; II, Douala, Buéa, Dschang, Ngaoundéré, Maroua, Bamenda, Bertoua, Ebolowa, Garoua), les droits universitaires annuels sont de 50 000 FCFA, payables en une ou deux tranches.
+                </p>
+              </details>
+              <details class="st-faq-item">
+                <summary>Un élève francophone peut-il s'inscrire à l'Université de Buéa ou de Bamenda ?</summary>
+                <p>
+                  Oui. Les titulaires du Baccalauréat peuvent postuler à Buéa ou Bamenda (et inversement les titulaires du GCE A-Level peuvent intégrer Yaoundé I, Douala ou Dschang), sous réserve des prérequis de matières scientifiques ou littéraires.
+                </p>
+              </details>
+              <details class="st-faq-item">
+                <summary>Est-ce adapté au système anglophone (GCE) et aux élèves sans Bac ?</summary>
+                <p>
+                  Oui. ScoGuide couvre les séries francophones (3ème/BEPC, A4, C, D, TI, E, F, CG…), le GCE O-Level / A-Level et les formations professionnalisantes MINEFOP sans Bac (CQP, DQP, Capacité en Droit).
+                </p>
+              </details>
+              <details class="st-faq-item">
+                <summary>Comment fonctionne l'assistant IA d'orientation ?</summary>
+                <p>
+                  L'assistant s'appuie sur le Répertoire officiel MINESUP (413 IPES + 11 Universités d'État), vos notes et votre budget pour comparer les formations et vous aider à construire un plan A et un plan B réalistes.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. BANDEAU FINAL D'APPEL À L'ACTION (Marine + Or du logo ScoGuide) -->
+      <section class="st-final-cta-band" aria-labelledby="st-final-cta-title">
+        <div class="st-container st-final-cta-inner">
+          <div class="st-final-cta-copy">
+            <span class="st-mono" style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#f8a000;">S'orienter aujourd'hui, réaliser demain</span>
+            <h2 id="st-final-cta-title">Prêt à construire un projet d'études clair et réaliste au Cameroun ?</h2>
+            <p>
+              Démarrez votre bilan en 4 étapes gratuites ou posez immédiatement vos questions à l'assistant d'orientation ScoGuide.
+            </p>
+          </div>
+          <div class="st-final-cta-actions">
+            <button type="button" class="st-btn-gold" id="lp-final-register-btn">
+              <span>Faire mon bilan gratuit</span>
+              <span class="material-symbols-outlined ms-18" aria-hidden="true">arrow_forward</span>
+            </button>
+            <button type="button" class="st-btn-outline-light" data-lp-enter="chat">
+              <span>Poser une question à l'IA</span>
+            </button>
           </div>
         </div>
       </section>

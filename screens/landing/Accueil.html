@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CapSup Cameroun — Orientation scolaire &amp; universitaire</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Masthead -->
+  <header class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="Accueil.html" class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+        </span>
+        <span data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface tracking-tight">CapSup <em class="italic text-light-primary">Cameroun</em></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-full p-1">
+        <button type="button" id="btn-sys-fr" onclick="setSubsystem('FR')" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Francophone (Bac)</button>
+        <button type="button" id="btn-sys-en" onclick="setSubsystem('EN')" class="px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Anglophone (GCE)</button>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../dashboard/TableauDeBord.html" class="px-gutter-md py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Connexion</span>
+        </a>
+        <a href="../inscription/ProfilOrientation.html" class="px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Créer mon profil</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Secondary Editorial Nav Strip -->
+    <nav aria-label="Navigation principale" class="border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-2 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#orientateur" class="font-label text-label-sm text-light-primary border-b-2 border-light-primary pb-1">Simulateur gratuit</a>
+          <a href="../catalogue/CatalogueSuperieur.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface pb-1">Universités &amp; Grandes Écoles</a>
+          <a href="#assistant-apercu" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface pb-1">Assistant IA</a>
+          <a href="#concours" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface pb-1">Calendrier des Concours</a>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">11 Universités d'État • 45+ Grandes Écoles</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section with Botanical Stem & Offset Hairline Frame -->
+    <section class="relative border-b border-light-outline-variant overflow-hidden">
+      <!-- Subtle engraved botanical stem crossing seam -->
+      <svg aria-hidden="true" class="hidden lg:block absolute -left-8 bottom-0 w-48 h-64 text-light-outline-variant opacity-50 pointer-events-none" viewBox="0 0 180 240" fill="none">
+        <path d="M24 240 C34 170, 58 110, 96 36" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M52 162 C26 144, 18 122, 34 108 C50 116, 56 140, 52 162Z" stroke="currentColor" stroke-width="1"/>
+        <path d="M72 114 C102 104, 122 116, 118 134 C98 138, 80 128, 72 114Z" stroke="currentColor" stroke-width="1"/>
+        <path d="M88 68 C64 56, 58 34, 72 22 C86 32, 92 50, 88 68Z" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Editorial Headline + Guest Mini-Orientator -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">Accès libre sans inscription</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Session 2026–2027</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Préparez votre entrée dans le <em class="italic text-light-primary">supérieur au Cameroun</em> avec clarté.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Explorez les filières des universités publiques, grandes écoles et instituts privés selon votre série du Baccalauréat ou vos matières du GCE A-Level. Testez notre simulateur et notre assistant IA dès maintenant.
+          </p>
+
+          <!-- Interactive Limited Guest Orientator -->
+          <div id="orientateur" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mini-orientateur rapide (aperçu invité)</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">3 recommandations sur 15+</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Série / Examen</span>
+                <select id="guest-serie" onchange="updateGuestMatches()" class="w-full rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface py-2 px-3 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="C">Bac C (Maths / Physique)</option>
+                  <option value="D">Bac D (SVT / Chimie)</option>
+                  <option value="A4">Bac A4 (Lettres / Langues)</option>
+                  <option value="GCE-SCI">GCE A-Level Sciences</option>
+                  <option value="GCE-ART">GCE A-Level Arts</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Moyenne estimée</span>
+                <select id="guest-grade" onchange="updateGuestMatches()" class="w-full rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface py-2 px-3 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="14">14,0+ / 20 (Mention Bien)</option>
+                  <option value="12">12,0 – 13,9 / 20 (Assez Bien)</option>
+                  <option value="10">10,0 – 11,9 / 20 (Passable)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Domaine visé</span>
+                <select id="guest-domain" onchange="updateGuestMatches()" class="w-full rounded-sm border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface py-2 px-3 focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">Tous les domaines</option>
+                  <option value="tech">Ingénierie &amp; Tech</option>
+                  <option value="health">Médecine &amp; Santé</option>
+                  <option value="econ">Économie &amp; Gestion</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- 3 Live Guest Matches -->
+            <div id="guest-results" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-xs">
+              <!-- Populated by JS on load -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Créez un compte gratuit pour débloquer l'analyse complète et le suivi des concours.</span>
+              <a href="../dashboard/TableauDeBord.html" class="inline-flex items-center gap-1.5 text-light-primary hover:underline font-label text-label-lg">
+                <span data-design-text-token="label-lg">Accéder au tableau de bord</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Academic Pathway Schematic & Concours Rail -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="relative p-gutter-lg border border-light-outline-variant bg-light-surface-container-lowest rounded-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cartographie du supérieur</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Guide 2026</span>
+            </div>
+
+            <!-- Vector Architectural Pathway Diagram -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-2.5 flex flex-col gap-1">
+                  <span class="font-mono text-mono-sm text-light-primary">OBC • FR</span>
+                  <span class="font-title text-title-md text-light-on-surface">Baccalauréat</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Séries A, C, D, E, TI</span>
+                </div>
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-2.5 flex flex-col gap-1">
+                  <span class="font-mono text-mono-sm text-light-primary">GCE • EN</span>
+                  <span class="font-title text-title-md text-light-on-surface">GCE A-Level</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Sciences, Arts, Tech</span>
+                </div>
+              </div>
+
+              <!-- Connecting Vector Lines -->
+              <svg aria-hidden="true" class="w-full h-8 text-light-primary" viewBox="0 0 320 32" fill="none">
+                <path d="M80 0 V14 H240 V0" stroke="currentColor" stroke-width="1.25"/>
+                <path d="M160 14 V30" stroke="currentColor" stroke-width="1.25"/>
+                <circle cx="160" cy="14" r="3" fill="currentColor"/>
+              </svg>
+
+              <div class="grid grid-cols-3 gap-gutter-xs text-center">
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-2">
+                  <span class="font-display text-headline-md text-light-on-surface tabular-nums block">11</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Univ. d'État</span>
+                </div>
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-2">
+                  <span class="font-display text-headline-md text-light-on-surface tabular-nums block">45+</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Grandes Écoles</span>
+                </div>
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-2">
+                  <span class="font-display text-headline-md text-light-on-surface tabular-nums block">10</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Régions</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Yaoundé • Douala • Buéa • Dschang</span>
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary">
+                <span class="w-2 h-2 rounded-full bg-cat-sciences" aria-hidden="true"></span>
+                <span>Données MINESUP</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Compact Concours Ticker Rail -->
+          <div id="concours" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prochains concours nationaux</h3>
+              <a href="../catalogue/CatalogueSuperieur.html" class="font-label text-label-sm text-light-primary hover:underline">Tout voir</a>
+            </div>
+            <ul class="divide-y divide-light-outline-variant">
+              <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cat-tech" aria-hidden="true"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">ENSP Yaoundé (Polytechnique)</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18 Juil 2026</span>
+              </li>
+              <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cat-health" aria-hidden="true"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Examen National Médecine (FMSB)</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">29 Août 2026</span>
+              </li>
+              <li class="py-2.5 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cat-econ" aria-hidden="true"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">ESSEC Douala (Filière Gestion)</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">04 Sept 2026</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Pillar Services Band (Unboxed Hairline Columns) -->
+    <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-section">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Les trois piliers de votre orientation</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
+            Des données vérifiées auprès du MINESUP et des établissements camerounais, accessibles gratuitement en aperçu.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-light-outline-variant bg-light-surface-container-lowest">
+          <div class="p-gutter-lg border-r border-b border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">account_balance</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Catalogue</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Base complète du supérieur</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Frais de scolarité en FCFA, prérequis Bac ou GCE A-Level, débouchés locaux et localisations de Yaoundé à Maroua.
+            </p>
+            <a href="../catalogue/CatalogueSuperieur.html" class="mt-auto font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-1">
+              <span>Parcourir les écoles</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="p-gutter-lg border-r border-b border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">IA 24/7</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Assistant virtuel par chat</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Posez vos questions en français ou en anglais sur les équivalences, bourses d'études, séries requises et stratégies de concours.
+            </p>
+            <a href="../assistant-ia/AssistantIA.html" class="mt-auto font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-1">
+              <span>Ouvrir le chat IA</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="p-gutter-lg border-r border-b border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">recommend</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Suivi</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tableau de bord personnalisé</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Recevez un classement sur mesure des filières adaptées à vos notes, suivez les dates limites et préparez vos dossiers.
+            </p>
+            <a href="../dashboard/TableauDeBord.html" class="mt-auto font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-1">
+              <span>Voir un exemple</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest AI Chat Teaser Band -->
+    <section id="assistant-apercu" class="border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant w-fit font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-cat-sciences" aria-hidden="true"></span>
+            <span>Aperçu limité — 2 questions offertes</span>
+          </span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Testez l'assistant d'orientation avant de vous inscrire</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Sélectionnez une question fréquente ci-contre pour voir comment notre assistant IA répond en tenant compte du contexte académique camerounais.
+          </p>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+            <button type="button" onclick="previewAiAnswer('poly')" class="px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+              Bac D : puis-je tenter Polytechnique ?
+            </button>
+            <button type="button" onclick="previewAiAnswer('buea')" class="px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+              Frais et admission à l'Université de Buéa ?
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_toy</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">CapSup IA — Mode Invité</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">1 / 2 essais restants</span>
+          </div>
+
+          <div id="guest-chat-box" class="flex flex-col gap-gutter-md">
+            <div class="self-end max-w-md bg-light-primary text-light-on-primary rounded-md px-gutter-md py-2.5">
+              <p id="guest-q" data-design-text-token="body-md" class="font-body text-body-md">Avec un Bac D, puis-je présenter le concours de l'ENSP Yaoundé ?</p>
+            </div>
+            <div class="self-start max-w-xl bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-3 flex flex-col gap-gutter-xs">
+              <p id="guest-a" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                Oui, le concours d'entrée en 1ère année à l'ENSP Yaoundé est ouvert aux titulaires des Baccalauréats C, D, E, F et TI (ainsi qu'aux détenteurs du GCE A-Level en Mathématiques et Physique). Toutefois, les épreuves de mathématiques et physique sont exigeantes : nous recommandons une moyenne minimale de 13/20 en matières scientifiques.
+              </p>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Source : Arrêté MINESUP • Concours ENSP</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Historique illimité et conseils personnalisés avec un compte.</span>
+            <a href="../assistant-ia/AssistantIA.html" class="px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+              Continuer dans le chat complet
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Domains Panorama (5 Category Swatches) -->
+    <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Grands domaines d'études au Cameroun</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Repérez les débouchés porteurs et les frais indicatifs par secteur.</p>
+          </div>
+          <a href="../catalogue/CatalogueSuperieur.html" class="font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-1">
+            <span>Explorer tout le catalogue</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+          <a href="../catalogue/CatalogueSuperieur.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cat-tech" aria-hidden="true"></span>
+              <span class="font-title text-title-md text-light-on-surface">Ingénierie &amp; Tech</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">ENSP, IUT Douala, SUP'PTIC, COT Buéa.</p>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-2 border-t border-light-outline-variant">50k – 650k FCFA/an</span>
+          </a>
+
+          <a href="../catalogue/CatalogueSuperieur.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cat-health" aria-hidden="true"></span>
+              <span class="font-title text-title-md text-light-on-surface">Médecine &amp; Santé</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">FMSB Yaoundé, FMSP Douala, FHS Buéa.</p>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-2 border-t border-light-outline-variant">50k – 1,2M FCFA/an</span>
+          </a>
+
+          <a href="../catalogue/CatalogueSuperieur.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cat-econ" aria-hidden="true"></span>
+              <span class="font-title text-title-md text-light-on-surface">Économie &amp; Gestion</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance">ESSEC Douala, FSEG, UCAC, IRIC.</p>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-2 border-t border-light-outline-variant">50k – 850k FCFA/an</span>
+          </a>
+
+          <a href="../catalogue/CatalogueSuperieur.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cat-sciences" aria-hidden="true"></span>
+              <span class="font-title text-title-md text-light-on-surface">Sciences &amp; Agro</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">FASA Dschang, ENSAI Ngaoundéré.</p>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-2 border-t border-light-outline-variant">50k FCFA/an (Public)</span>
+          </a>
+
+          <a href="../catalogue/CatalogueSuperieur.html" class="bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cat-law" aria-hidden="true"></span>
+              <span class="font-title text-title-md text-light-on-surface">Droit &amp; Lettres</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">FSJP Soa, FALSH UY1, ESSTIC.</p>
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums pt-2 border-t border-light-outline-variant">50k – 450k FCFA/an</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest vs Full Account Access Comparison -->
+    <section class="border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Commencez sans compte, approfondissez gratuitement</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Les informations essentielles restent libres d'accès pour tous les élèves. La création d'un profil débloque le calcul complet de compatibilité et le suivi des concours.
+          </p>
+          <div class="pt-gutter-sm">
+            <a href="../inscription/ProfilOrientation.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+              <span>Créer mon profil élève</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface">Mode Invité</h3>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Sans inscription</span>
+            </div>
+            <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface-variant">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check</span><span>3 suggestions rapides par série</span></li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check</span><span>2 questions d'essai à l'assistant IA</span></li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check</span><span>Consultation du calendrier des concours</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface">Compte Élève</h3>
+              <span class="font-mono text-mono-sm text-light-primary">100% Gratuit</span>
+            </div>
+            <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check</span><span>Tableau de bord complet (15+ filières)</span></li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check</span><span>Chat IA illimité avec mémoire du profil</span></li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check</span><span>Alertes personnalisées et suivi de dossiers</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-lg">
+        <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-center">Questions fréquentes sur le supérieur</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <details class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md" open>
+            <summary class="font-title text-title-md text-light-on-surface cursor-pointer">Quels sont les frais de scolarité dans les 11 universités d'État ?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant pt-2 text-pretty">
+              Pour les facultés classiques des universités d'État (Yaoundé I &amp; II, Douala, Buéa, Dschang, Ngaoundéré, Maroua, Bamenda, Bertoua, Ebolowa, Garoua), les droits universitaires annuels sont de 50 000 FCFA, payables en une ou deux tranches.
+            </p>
+          </details>
+          <details class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <summary class="font-title text-title-md text-light-on-surface cursor-pointer">Un élève francophone peut-il s'inscrire à l'Université de Buéa ou de Bamenda ?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant pt-2 text-pretty">
+              Oui. Les titulaires du Baccalauréat peuvent postuler à Buéa ou Bamenda (et inversement les titulaires du GCE A-Level peuvent intégrer Yaoundé I, Douala ou Dschang), sous réserve des prérequis de matières scientifiques ou littéraires.
+            </p>
+          </details>
+          <details class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <summary class="font-title text-title-md text-light-on-surface cursor-pointer">Comment fonctionne l'assistant IA d'orientation ?</summary>
+            <p class="font-body text-body-md text-light-on-surface-variant pt-2 text-pretty">
+              L'assistant s'appuie sur votre série, vos notes et la base actualisée des concours et arrêtés du MINESUP pour comparer les formations et vous aider à préparer un plan A et un plan B.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4-Column Editorial Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+      <div class="col-span-2 md:col-span-1 flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">CapSup Cameroun</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Plateforme d'orientation universitaire pour les élèves francophones et anglophones du Cameroun.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface mb-1">Services</span>
+        <a href="../dashboard/TableauDeBord.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Tableau de bord</a>
+        <a href="../assistant-ia/AssistantIA.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Assistant IA</a>
+        <a href="../catalogue/CatalogueSuperieur.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary">Catalogue du supérieur</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface mb-1">Systèmes</span>
+        <span class="font-body text-body-md text-light-on-surface-variant">Baccalauréat (OBC)</span>
+        <span class="font-body text-body-md text-light-on-surface-variant">GCE A-Level (GCE Board)</span>
+        <span class="font-body text-body-md text-light-on-surface-variant">Bourses MINESUP</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface mb-1">Villes couvertes</span>
+        <span class="font-body text-body-md text-light-on-surface-variant">Yaoundé &amp; Douala</span>
+        <span class="font-body text-body-md text-light-on-surface-variant">Buéa, Dschang &amp; Bamenda</span>
+        <span class="font-body text-body-md text-light-on-surface-variant">Ngaoundéré &amp; Maroua</span>
+      </div>
+    </div>
+    <div class="border-t border-light-outline-variant py-gutter-md px-gutter-lg max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">© 2026 CapSup Cameroun. Données indicatives d'orientation.</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">FR / EN</span>
+    </div>
+  </footer>
+
+  <script>
+    const guestPrograms = [
+      { title: "Génie Informatique", school: "ENSP Yaoundé", series: ["C", "GCE-SCI"], domain: "tech", color: "bg-cat-tech", fee: "50 000 FCFA/an", matchHigh: "95%", matchMid: "82%" },
+      { title: "Médecine Générale", school: "FMSB Yaoundé", series: ["D", "C", "GCE-SCI"], domain: "health", color: "bg-cat-health", fee: "50 000 FCFA/an", matchHigh: "93%", matchMid: "79%" },
+      { title: "Sciences Économiques", school: "ESSEC Douala", series: ["C", "D", "A4", "GCE-ART"], domain: "econ", color: "bg-cat-econ", fee: "50 000 FCFA/an", matchHigh: "91%", matchMid: "84%" },
+      { title: "Génie Civil & BTP", school: "IUT de Douala", series: ["C", "D", "GCE-SCI"], domain: "tech", color: "bg-cat-tech", fee: "50 000 FCFA/an", matchHigh: "90%", matchMid: "85%" },
+      { title: "Droit Public & Carrières", school: "Université de Yaoundé II", series: ["A4", "GCE-ART"], domain: "econ", color: "bg-cat-law", fee: "50 000 FCFA/an", matchHigh: "94%", matchMid: "88%" },
+      { title: "Computer Science (BSc)", school: "Université de Buéa", series: ["GCE-SCI", "C"], domain: "tech", color: "bg-cat-tech", fee: "50 000 FCFA/an", matchHigh: "92%", matchMid: "81%" }
+    ];
+
+    function updateGuestMatches() {
+      const serie = document.getElementById('guest-serie').value;
+      const grade = document.getElementById('guest-grade').value;
+      const domain = document.getElementById('guest-domain').value;
+      const container = document.getElementById('guest-results');
+
+      let filtered = guestPrograms.filter(p => (p.series.includes(serie) || serie === 'all') && (domain === 'all' || p.domain === domain));
+      if (filtered.length < 3) {
+        filtered = guestPrograms.filter(p => domain === 'all' || p.domain === domain).slice(0, 3);
+      } else {
+        filtered = filtered.slice(0, 3);
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const score = grade === '14' ? item.matchHigh : item.matchMid;
+        return `
+          <article class="border border-light-outline-variant rounded-sm p-3 bg-light-surface flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="w-2.5 h-2.5 rounded-full ${item.color} mt-1 shrink-0" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-2 py-0.5 rounded-full tabular-nums">${score}</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface">${item.title}</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">${item.school}</p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums pt-1 border-t border-light-outline-variant">${item.fee}</span>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setSubsystem(sys) {
+      const btnFr = document.getElementById('btn-sys-fr');
+      const btnEn = document.getElementById('btn-sys-en');
+      const serieSelect = document.getElementById('guest-serie');
+      if (sys === 'FR') {
+        btnFr.className = 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        btnEn.className = 'px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        serieSelect.value = 'C';
+      } else {
+        btnEn.className = 'px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+        btnFr.className = 'px-3 py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        serieSelect.value = 'GCE-SCI';
+      }
+      updateGuestMatches();
+    }
+
+    function previewAiAnswer(topic) {
+      const q = document.getElementById('guest-q');
+      const a = document.getElementById('guest-a');
+      if (topic === 'poly') {
+        q.textContent = "Avec un Bac D, puis-je présenter le concours de l'ENSP Yaoundé ?";
+        a.textContent = "Oui, le concours d'entrée en 1ère année à l'ENSP Yaoundé est ouvert aux titulaires des Baccalauréats C, D, E, F et TI (ainsi qu'aux détenteurs du GCE A-Level en Mathématiques et Physique). Toutefois, les épreuves de mathématiques et physique sont exigeantes : nous recommandons une moyenne minimale de 13/20 en matières scientifiques.";
+      } else {
+        q.textContent = "Quels sont les frais et conditions d'admission à l'Université de Buéa ?";
+        a.textContent = "À l'Université de Buéa (UB), les droits universitaires pour les facultés classiques sont fixés à 50 000 FCFA par an. L'admission requiert au minimum 2 matières au GCE A-Level (hors Religious Studies) et 4 matières au GCE O-Level incluant l'anglais. Les programmes comme le College of Technology (COT) recrutent sur concours.";
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', updateGuestMatches);
+  </script>
+</body>
+</html>

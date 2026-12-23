@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue du Supérieur — CapSup Cameroun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex">
+
+  <!-- Shared Persistent Left Sidebar (240px) -->
+  <aside class="w-60 shrink-0 border-r border-light-outline-variant bg-light-surface-container-lowest min-h-screen hidden lg:flex flex-col justify-between p-gutter-md">
+    <div class="flex flex-col gap-gutter-lg">
+      <a href="../landing/Accueil.html" class="flex items-center gap-gutter-sm px-2 pt-1">
+        <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">CapSup <em class="italic text-light-primary">CM</em></span>
+      </a>
+
+      <nav aria-label="Navigation applicative" class="flex flex-col gap-1">
+        <a href="../dashboard/TableauDeBord.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="../assistant-ia/AssistantIA.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+          <span>Assistant IA</span>
+        </a>
+        <a href="CatalogueSuperieur.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          <span>Établissements</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Student Profile Card -->
+    <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-lg">AN</span>
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Amina Ndi</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Terminale C • Yaoundé</p>
+        </div>
+      </div>
+      <div class="mt-2 bg-light-surface-container-low border border-light-outline-variant rounded-sm px-2.5 py-1.5 flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Moyenne</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">14,2 / 20</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Shared Top Bar -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Catalogue du supérieur</h1>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+          <span>6 établissements affichés</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../assistant-ia/AssistantIA.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-lg">Comparer avec l'IA</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Search & Filter Bar -->
+      <section aria-label="Filtres du catalogue" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <label class="md:col-span-6 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Rechercher une université, école ou ville</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3">search</span>
+              <input id="cat-search" oninput="filterCatalog()" type="search" placeholder="Ex. Polytechnique, Buéa, Douala, Médecine..." class="w-full pl-9 pr-3 py-2 rounded-sm bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Sous-système</span>
+            <select id="cat-system" onchange="filterCatalog()" class="w-full py-2 px-3 rounded-sm bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">Tous (FR &amp; EN)</option>
+              <option value="FR">Francophone (Bac)</option>
+              <option value="EN">Anglophone (GCE)</option>
+              <option value="BIL">Bilingue</option>
+            </select>
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Domaine</span>
+            <select id="cat-domain" onchange="filterCatalog()" class="w-full py-2 px-3 rounded-sm bg-light-surface border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="all">Tous les domaines</option>
+              <option value="tech">Ingénierie &amp; Tech</option>
+              <option value="health">Médecine &amp; Santé</option>
+              <option value="econ">Économie &amp; Gestion</option>
+              <option value="sciences">Sciences &amp; Agro</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Institutions Grid -->
+      <section id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Item 1 -->
+        <article data-system="BIL" data-domain="tech" data-text="ensp polytechnique yaounde ingenierie informatique" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                <span class="w-2 h-2 rounded-full bg-cat-tech" aria-hidden="true"></span>
+                <span>Ingénierie</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Yaoundé</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">École Nationale Supérieure Polytechnique (ENSP)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Génie Informatique, Génie Civil, Électrique et Télécoms. Recrutement sur concours (Bac C, D, E, TI ou GCE A-Level).
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">50 000 FCFA/an</span>
+            <a href="../detail-ecole/FicheEtablissement.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline">Voir la fiche &rarr;</a>
+          </footer>
+        </article>
+
+        <!-- Item 2 -->
+        <article data-system="EN" data-domain="tech" data-text="universite de buea ub anglophone gce computer science" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                <span class="w-2 h-2 rounded-full bg-cat-tech" aria-hidden="true"></span>
+                <span>Tech &amp; Sciences</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Buéa</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Université de Buéa (UB) — College of Technology</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              BSc Computer Engineering, Software Engineering et Sciences. Système anglo-saxon (GCE A-Level ou équivalence Bac).
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">50 000 FCFA/an</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Anglophone • Public</span>
+          </footer>
+        </article>
+
+        <!-- Item 3 -->
+        <article data-system="BIL" data-domain="health" data-text="fmsb medecine pharmacie yaounde sante" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                <span class="w-2 h-2 rounded-full bg-cat-health" aria-hidden="true"></span>
+                <span>Santé</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Yaoundé</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Faculté de Médecine et des Sciences Biomédicales (FMSB)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Médecine Générale, Pharmacie et Odontostomatologie. Concours national unifié ouvert aux séries C, D et GCE A-Level Bio/Chem.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">50 000 FCFA/an</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Public • Concours</span>
+          </footer>
+        </article>
+
+        <!-- Item 4 -->
+        <article data-system="FR" data-domain="econ" data-text="essec douala gestion finance commerce" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                <span class="w-2 h-2 rounded-full bg-cat-econ" aria-hidden="true"></span>
+                <span>Économie</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Douala</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ESSEC de Douala — Sciences Économiques &amp; Commerce</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Filières Finance, Marketing, Audit et Entrepreneuriat. Forte proximité avec le tissu économique et portuaire de Douala.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">50 000 FCFA/an</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Public • Concours</span>
+          </footer>
+        </article>
+
+        <!-- Item 5 -->
+        <article data-system="BIL" data-domain="sciences" data-text="universite de dschang fasa agronomie sciences" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                <span class="w-2 h-2 rounded-full bg-cat-sciences" aria-hidden="true"></span>
+                <span>Agronomie</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Dschang</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Université de Dschang — FASA (Agronomie)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Référence nationale en agronomie, foresterie, génie rural et agro-économie. Cadre d'études bilingue dans l'Ouest.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">50 000 FCFA/an</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Bilingue • Concours</span>
+          </footer>
+        </article>
+
+        <!-- Item 6 -->
+        <article data-system="FR" data-domain="tech" data-text="iut douala dut genie informatique industriel" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                <span class="w-2 h-2 rounded-full bg-cat-tech" aria-hidden="true"></span>
+                <span>Technologie</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Douala</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">IUT de Douala — DUT &amp; Licence Technologique</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Génie Informatique, Génie Thermique, Génie Électrique. Formation courte (2–3 ans) orientée vers l'emploi immédiat.
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">50 000 FCFA/an</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Public • Dossier/Concours</span>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function filterCatalog() {
+      const q = document.getElementById('cat-search').value.toLowerCase().trim();
+      const sys = document.getElementById('cat-system').value;
+      const dom = document.getElementById('cat-domain').value;
+
+      document.querySelectorAll('#catalog-grid article').forEach(card => {
+        const matchText = !q || card.dataset.text.includes(q) || card.textContent.toLowerCase().includes(q);
+        const matchSys = sys === 'all' || card.dataset.system === sys || card.dataset.system === 'BIL';
+        const matchDom = dom === 'all' || card.dataset.domain === dom;
+        if (matchText && matchSys && matchDom) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

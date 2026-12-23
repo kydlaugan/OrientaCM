@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENSP Yaoundé — Fiche Établissement — CapSup Cameroun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex">
+
+  <!-- Shared Persistent Left Sidebar (240px) -->
+  <aside class="w-60 shrink-0 border-r border-light-outline-variant bg-light-surface-container-lowest min-h-screen hidden lg:flex flex-col justify-between p-gutter-md">
+    <div class="flex flex-col gap-gutter-lg">
+      <a href="../landing/Accueil.html" class="flex items-center gap-gutter-sm px-2 pt-1">
+        <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">CapSup <em class="italic text-light-primary">CM</em></span>
+      </a>
+
+      <nav aria-label="Navigation applicative" class="flex flex-col gap-1">
+        <a href="../dashboard/TableauDeBord.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="../assistant-ia/AssistantIA.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+          <span>Assistant IA</span>
+        </a>
+        <a href="../catalogue/CatalogueSuperieur.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          <span>Établissements</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Student Profile Card -->
+    <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-lg">AN</span>
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Amina Ndi</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Terminale C • Yaoundé</p>
+        </div>
+      </div>
+      <div class="mt-2 bg-light-surface-container-low border border-light-outline-variant rounded-sm px-2.5 py-1.5 flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Moyenne</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">14,2 / 20</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Contextual Detail Header -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../catalogue/CatalogueSuperieur.html" class="inline-flex items-center gap-1 text-light-on-surface-variant hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Catalogue</span>
+        </a>
+        <span class="text-light-outline-variant" aria-hidden="true">/</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ENSP Yaoundé (Polytechnique)</h1>
+      </div>
+
+      <a href="../assistant-ia/AssistantIA.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+        <span data-design-text-token="label-lg">Poser une question à l'IA</span>
+      </a>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <!-- Hero Summary Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+              <span class="w-2 h-2 rounded-full bg-cat-tech" aria-hidden="true"></span>
+              <span>Ingénierie &amp; Tech</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-2.5 py-0.5 rounded-full tabular-nums">95% compatible avec votre profil</span>
+          </div>
+
+          <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">École Nationale Supérieure Polytechnique de Yaoundé</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Établissement public rattaché à l'Université de Yaoundé I, formant des ingénieurs de conception en 5 ans. Ouvert aux bacheliers scientifiques et titulaires du GCE A-Level.
+          </p>
+
+          <!-- 4 Key Attributes -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Ville</span>
+              <span class="font-title text-title-md text-light-on-surface">Yaoundé</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Frais annuels</span>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums">50 000 FCFA</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Durée</span>
+              <span class="font-title text-title-md text-light-on-surface">5 ans (Bac+5)</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Concours</span>
+              <span class="font-mono text-mono-sm text-warning tabular-nums">18 Juil 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="p-gutter-md border border-light-outline-variant bg-light-surface-container-low rounded-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Repères d'admission</span>
+              <span class="font-mono text-mono-sm text-light-primary">Campus Ngoa-Ekellé</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Séries acceptées</span>
+                <span class="font-mono text-mono-sm text-light-on-surface">Bac C, D, E, F, TI</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">GCE A-Level</span>
+                <span class="font-mono text-mono-sm text-light-on-surface">Maths &amp; Physics</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Départements</span>
+                <span class="font-title text-title-md text-light-on-surface tabular-nums">5 spécialités</span>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-3 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Frais concours</span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">20 000 FCFA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabbed Details -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm" role="tablist">
+          <button type="button" onclick="switchTab('filieres', this)" class="detail-tab px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">Filières &amp; Débouchés</button>
+          <button type="button" onclick="switchTab('admission', this)" class="detail-tab px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Conditions (Bac &amp; GCE)</button>
+          <button type="button" onclick="switchTab('dossier', this)" class="detail-tab px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Dossier du concours</button>
+        </div>
+
+        <!-- Tab 1: Filières -->
+        <div id="tab-filieres" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface">Génie Informatique</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Développement logiciel, intelligence artificielle, systèmes et réseaux.</p>
+            <span class="font-mono text-mono-sm text-light-primary mt-2">Salaire débutant : 350k–600k FCFA</span>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface">Génie Civil &amp; Urbain</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Structures, routes, barrages et gestion de chantiers BTP au Cameroun.</p>
+            <span class="font-mono text-mono-sm text-light-primary mt-2">Salaire débutant : 300k–550k FCFA</span>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface">Génie Électrique &amp; Télécoms</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Énergie, automatismes industriels et infrastructures télécoms.</p>
+            <span class="font-mono text-mono-sm text-light-primary mt-2">Salaire débutant : 320k–550k FCFA</span>
+          </article>
+        </div>
+
+        <!-- Tab 2: Admission -->
+        <div id="tab-admission" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface">Système Francophone</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Être titulaire du Baccalauréat séries <strong>C, D, E, F ou TI</strong> (ou sous réserve de réussite à la session en cours). Âge limite généralement fixé à 25 ans.</p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface">Système Anglophone</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">GCE A-Level avec au moins <strong>2 matières scientifiques</strong> (Mathematics et Physics obligatoires) et GCE O-Level en 4 matières minimum.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Dossier -->
+        <div id="tab-dossier" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface">Pièces à fournir avant le 12 Juillet 2026</h3>
+          <ul class="list-disc pl-5 font-body text-body-md text-light-on-surface-variant flex flex-col gap-1">
+            <li>Fiche individuelle de candidature téléchargée sur le portail ENSP</li>
+            <li>Copie certifiée conforme d'acte de naissance et du diplôme / relevé de notes</li>
+            <li>Certificat médical délivré par un médecin de la santé publique</li>
+            <li>Reçu de versement des droits d'inscription au concours (20 000 FCFA)</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.detail-tab').forEach(b => {
+        b.className = 'detail-tab px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg';
+      });
+      btn.className = 'detail-tab px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg';
+
+      ['filieres', 'admission', 'dossier'].forEach(name => {
+        const el = document.getElementById('tab-' + name);
+        if (name === id) el.removeAttribute('hidden');
+        else el.setAttribute('hidden', '');
+      });
+    }
+  </script>
+</body>
+</html>

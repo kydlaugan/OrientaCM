@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — CapSup Cameroun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex">
+
+  <!-- Shared Persistent Left Sidebar (240px) -->
+  <aside class="w-60 shrink-0 border-r border-light-outline-variant bg-light-surface-container-lowest min-h-screen hidden lg:flex flex-col justify-between p-gutter-md">
+    <div class="flex flex-col gap-gutter-lg">
+      <a href="../landing/Accueil.html" class="flex items-center gap-gutter-sm px-2 pt-1">
+        <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-display text-title-md text-light-on-surface">CapSup <em class="italic text-light-primary">CM</em></span>
+      </a>
+
+      <nav aria-label="Navigation applicative" class="flex flex-col gap-1">
+        <a href="TableauDeBord.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Tableau de bord</span>
+        </a>
+        <a href="../assistant-ia/AssistantIA.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+          <span>Assistant IA</span>
+        </a>
+        <a href="../catalogue/CatalogueSuperieur.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          <span>Établissements</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Student Profile Card -->
+    <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-lg">AN</span>
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Amina Ndi</p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Terminale C • Yaoundé</p>
+        </div>
+      </div>
+      <div class="mt-2 bg-light-surface-container-low border border-light-outline-variant rounded-sm px-2.5 py-1.5 flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Moyenne</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">14,2 / 20</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Shared Top Bar -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tableau de bord d'orientation</h1>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+          <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+          <span>Francophone • Tle C</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../assistant-ia/AssistantIA.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-lg">Demander à l'IA</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <!-- Glanceable Top Metrics -->
+      <section aria-label="Indicateurs clés" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Filières recommandées</span>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface tabular-nums">12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Compatibles &ge; 80%</span>
+          </div>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Concours ouverts</span>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface tabular-nums">4</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Dossiers en cours</span>
+          </div>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Prochaine échéance</span>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface tabular-nums">18 Juil</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning">ENSP Yaoundé</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personalized Recommendations Section -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface">Recommandations pour votre profil</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Classées selon vos notes en Mathématiques (15,5), Physique (14,0) et votre préférence pour Yaoundé/Douala.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Filtrer par domaine">
+            <button type="button" onclick="filterRecs('all', this)" class="rec-tab px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Tout (4)</button>
+            <button type="button" onclick="filterRecs('tech', this)" class="rec-tab px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Ingénierie</button>
+            <button type="button" onclick="filterRecs('health', this)" class="rec-tab px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Santé</button>
+            <button type="button" onclick="filterRecs('econ', this)" class="rec-tab px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Économie</button>
+          </div>
+        </div>
+
+        <div id="recs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Card 1 -->
+          <article data-domain="tech" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-cat-tech" aria-hidden="true"></span>
+                  <span>Ingénierie &amp; Tech</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-2.5 py-0.5 rounded-full tabular-nums">95% compatible</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Génie Informatique — ENSP Yaoundé</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Formation d'ingénieur de conception (5 ans). Vos notes en Maths et Physique dépassent le seuil d'admissibilité des 3 dernières sessions.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">50 000 FCFA / an • Concours 18 Juil</span>
+              <a href="../assistant-ia/AssistantIA.html" class="px-gutter-md py-1.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors duration-state-change">Préparer le concours</a>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-domain="tech" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-cat-tech" aria-hidden="true"></span>
+                  <span>Télécoms &amp; Réseaux</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-2.5 py-0.5 rounded-full tabular-nums">91% compatible</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ingénieur des Travaux — SUP'PTIC Yaoundé</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Accès direct aux métiers des télécommunications et du numérique au Cameroun avec stage garanti dès la 2e année.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">50 000 FCFA / an • Concours Août</span>
+              <a href="../detail-ecole/FicheEtablissement.html" class="px-gutter-md py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change">Voir la fiche</a>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-domain="health" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-cat-health" aria-hidden="true"></span>
+                  <span>Médecine &amp; Santé</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-2.5 py-0.5 rounded-full tabular-nums">86% compatible</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Médecine Générale — FMSB Yaoundé</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Cursus de 7 ans. Votre série C est éligible au concours national unifié, avec un renforcement conseillé en biologie.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">50 000 FCFA / an • 29 Août</span>
+              <a href="../detail-ecole/FicheEtablissement.html" class="px-gutter-md py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change">Voir la fiche</a>
+            </footer>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-domain="econ" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-cat-econ" aria-hidden="true"></span>
+                  <span>Économie &amp; Gestion</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-2.5 py-0.5 rounded-full tabular-nums">89% compatible</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Finance &amp; Comptabilité — ESSEC Douala</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Très fort taux d'insertion dans le secteur bancaire et les entreprises de Douala. Les profils Bac C excellent à l'épreuve quantitative.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">50 000 FCFA / an • 04 Sept</span>
+              <a href="../detail-ecole/FicheEtablissement.html" class="px-gutter-md py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change">Voir la fiche</a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Split: Concours Table + AI Quick Prompt -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Suivi de vos démarches &amp; concours</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Session 2026</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant">
+                  <th class="py-2 pr-3 font-label text-label-sm text-light-on-surface-variant">Établissement</th>
+                  <th class="py-2 px-3 font-label text-label-sm text-light-on-surface-variant">Date limite</th>
+                  <th class="py-2 pl-3 font-label text-label-sm text-light-on-surface-variant">Statut</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="py-2.5 pr-3 font-body text-body-md text-light-on-surface">ENSP Yaoundé</td>
+                  <td class="py-2.5 px-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">18 Juil 2026</td>
+                  <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Dossier prêt</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-body text-body-md text-light-on-surface">IUT de Douala (DUT)</td>
+                  <td class="py-2.5 px-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">08 Août 2026</td>
+                  <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">À compléter</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-body text-body-md text-light-on-surface">Université de Yaoundé I (L1)</td>
+                  <td class="py-2.5 px-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">15 Sept 2026</td>
+                  <td class="py-2.5 pl-3"><span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Préinscription</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+            </span>
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Conseil rapide de l'assistant IA</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Basé sur votre profil Terminale C</p>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            « Amina, pensez à doubler votre candidature ENSP avec une préinscription en Licence Math-Info à l'UY1 ou au DUT Informatique de l'IUT de Douala comme plan B sans risque. »
+          </p>
+          <a href="../assistant-ia/AssistantIA.html" class="w-full text-center px-gutter-md py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+            Discuter avec l'assistant IA
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function filterRecs(domain, btn) {
+      document.querySelectorAll('.rec-tab').forEach(b => {
+        b.className = 'rec-tab px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm';
+      });
+      btn.className = 'rec-tab px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+
+      document.querySelectorAll('#recs-grid article').forEach(card => {
+        if (domain === 'all' || card.dataset.domain === domain) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

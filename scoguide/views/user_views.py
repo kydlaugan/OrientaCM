@@ -2,12 +2,196 @@
 
 from __future__ import annotations
 
+from collections import Counter
+from datetime import timedelta
+import math
+from typing import Any
+
 from django.db import transaction
 from django.db.models import Count, Q
 from django.http import HttpRequest, HttpResponse
+from django.utils import timezone
 
 from scoguide.auth_utils import api_endpoint, json_response, parse_json_body, parse_uuid, require_admin
-from scoguide.models import VALID_ROLES, Conversation, ScoGuideUser, is_valid_email, normalize_email
+from scoguide.models import (
+    VALID_ROLES,
+    ChatMessage,
+    Concours,
+    Conversation,
+    ScoGuideUser,
+    StudentOrientationProfile,
+    is_valid_email,
+    normalize_email,
+)
+from scoguide.runtime import runtime
+
+
+def _serialize_admin_user(
+    user: ScoGuideUser,
+    *,
+    conversation_count: int,
+    message_count: int,
+    orientation: StudentOrientationProfile | None,
+) -> dict[str, Any]:
+    base = user.serialize(conversation_count=conversation_count)
+    profile_data = orientation.profile_data if orientation and isinstance(orientation.profile_data, dict) else {}
+    analysis_data = orientation.analysis_data if orientation and isinstance(orientation.analysis_data, dict) else {}
+    kpis = analysis_data.get("kpis") if isinstance(analysis_data.get("kpis"), dict) else {}
+    bilan_completed = bool(orientation and kpis)
+
+    base.update(
+        {
+            "is_staff": bool(user.is_staff),
+            "message_count": int(message_count or 0),
+            "bilan_completed": bilan_completed,
+            "bilan_updated_at": (
+                orientation.updated_at.replace(microsecond=0).isoformat()
+                if orientation and orientation.updated_at
+                else None
+            ),
+            "bilan_series": str(profile_data.get("series") or user.bac_series or ""),
+            "bilan_level": str(profile_data.get("level") or ""),
+            "bilan_ville": str(profile_data.get("ville") or kpis.get("ville_cible") or ""),
+            "bilan_budget_fcfa": kpis.get("budget_max_fcfa"),
+            "bilan_avg": kpis.get("effective_avg"),
+            "bilan_top_cursus": str(kpis.get("top_cursus_name") or ""),
+            "bilan_top_score": kpis.get("top_match_score"),
+        }
+    )
+    return base
+
+
+@api_endpoint(["GET"])
+def admin_overview(request: HttpRequest) -> HttpResponse:
+    """Tableau de bord global réservé aux administrateurs : KPIs plateforme + état de chaque utilisateur."""
+    _, err = require_admin(request)
+    if err:
+        return err
+
+    q = (request.GET.get("q") or "").strip()
+    role = (request.GET.get("role") or "").strip().lower()
+    status_filter = (request.GET.get("status") or "").strip().lower()  # active | inactive
+    bilan_filter = (request.GET.get("bilan") or "").strip().lower()  # done | pending
+    try:
+        page = max(1, int(request.GET.get("page") or 1))
+    except (TypeError, ValueError):
+        page = 1
+    try:
+        per_page = max(1, min(50, int(request.GET.get("per_page") or 10)))
+    except (TypeError, ValueError):
+        per_page = 10
+
+    now = timezone.now()
+    seven_days_ago = now - timedelta(days=7)
+
+    # KPIs globaux (indépendants des filtres de recherche)
+    total_users = ScoGuideUser.objects.count()
+    active_users = ScoGuideUser.objects.filter(is_active=True).count()
+    inactive_users = total_users - active_users
+    admin_count = ScoGuideUser.objects.filter(role="admin").count()
+    simple_user_count = total_users - admin_count
+    new_users_7d = ScoGuideUser.objects.filter(created_at__gte=seven_days_ago).count()
+    active_last_7d = ScoGuideUser.objects.filter(last_login_at__gte=seven_days_ago).count()
+    total_conversations = Conversation.objects.count()
+    total_messages = ChatMessage.objects.count()
+    total_concours = Concours.objects.count()
+    web_concours = Concours.objects.filter(is_web_discovered=True).count()
+
+    profiles_by_uid: dict[str, StudentOrientationProfile] = {
+        str(p.user_id): p for p in StudentOrientationProfile.objects.all()
+    }
+    completed_bilans = 0
+    top_cursus_counter: Counter[str] = Counter()
+    for p in profiles_by_uid.values():
+        if isinstance(p.analysis_data, dict) and isinstance(p.analysis_data.get("kpis"), dict):
+            completed_bilans += 1
+            cname = str(p.analysis_data["kpis"].get("top_cursus_name") or "").strip()
+            if cname:
+                top_cursus_counter[cname] += 1
+
+    # On calcule le taux de complétion sur les comptes simples utilisateurs (les admins ne font pas de bilan)
+    bilan_base = simple_user_count if simple_user_count > 0 else total_users
+    pending_bilans = max(0, bilan_base - completed_bilans)
+    bilan_rate = round((completed_bilans / bilan_base) * 100.0, 1) if bilan_base > 0 else 0.0
+
+    top_domains = [
+        {
+            "label": name,
+            "count": cnt,
+            "pct": round((cnt / completed_bilans) * 100.0, 1) if completed_bilans > 0 else 0.0,
+        }
+        for name, cnt in top_cursus_counter.most_common(5)
+    ]
+
+    total_ipes = len(getattr(runtime.tools, "ipes_list", [])) if getattr(runtime, "tools", None) else 413
+    llm_provider = getattr(getattr(runtime, "rag_agent", None), "provider", "offline") or "offline"
+
+    # Liste filtrée & enrichie des utilisateurs
+    qs = ScoGuideUser.objects.annotate(
+        conversation_count=Count("conversations", distinct=True),
+        message_count=Count("conversations__messages", distinct=True),
+    ).order_by("-created_at")
+
+    if q:
+        qs = qs.filter(
+            Q(full_name__icontains=q) | Q(email__icontains=q) | Q(bac_series__icontains=q)
+        )
+    if role in VALID_ROLES:
+        qs = qs.filter(role=role)
+    if status_filter == "active":
+        qs = qs.filter(is_active=True)
+    elif status_filter == "inactive":
+        qs = qs.filter(is_active=False)
+
+    users_list: list[dict[str, Any]] = []
+    for u in qs:
+        row = _serialize_admin_user(
+            u,
+            conversation_count=int(getattr(u, "conversation_count", 0) or 0),
+            message_count=int(getattr(u, "message_count", 0) or 0),
+            orientation=profiles_by_uid.get(str(u.id)),
+        )
+        if bilan_filter == "done" and not row["bilan_completed"]:
+            continue
+        if bilan_filter == "pending" and row["bilan_completed"]:
+            continue
+        users_list.append(row)
+
+    total_filtered = len(users_list)
+    total_pages = max(1, math.ceil(total_filtered / per_page))
+    page = min(page, total_pages)
+    start_idx = (page - 1) * per_page
+    paged_users = users_list[start_idx : start_idx + per_page]
+
+    return json_response(
+        {
+            "stats": {
+                "total_users": total_users,
+                "active_users": active_users,
+                "inactive_users": inactive_users,
+                "admin_count": admin_count,
+                "simple_user_count": simple_user_count,
+                "completed_bilans": completed_bilans,
+                "pending_bilans": pending_bilans,
+                "bilan_completion_rate": bilan_rate,
+                "total_conversations": total_conversations,
+                "total_messages": total_messages,
+                "total_concours": total_concours,
+                "web_concours": web_concours,
+                "total_ipes": total_ipes,
+                "total_public_universities": 11,
+                "llm_provider": llm_provider,
+                "new_users_7d": new_users_7d,
+                "active_last_7d": active_last_7d,
+            },
+            "top_domains": top_domains,
+            "users": paged_users,
+            "total": total_filtered,
+            "page": page,
+            "per_page": per_page,
+            "total_pages": total_pages,
+        }
+    )
 
 
 @api_endpoint(["GET", "POST"])
@@ -103,11 +287,30 @@ def user_detail(request: HttpRequest, user_id: str) -> HttpResponse:
         return json_response({"error": "Utilisateur introuvable."}, status=404)
 
     if request.method == "GET":
+        convs_qs = (
+            Conversation.objects.filter(user=target)
+            .annotate(annotated_msg_count=Count("messages", distinct=True))
+            .order_by("-updated_at")[:50]
+        )
         convs = [
-            c.serialize(include_messages=False)
-            for c in Conversation.objects.filter(user=target).order_by("-updated_at")[:50]
+            c.serialize(include_messages=False, message_count=int(getattr(c, "annotated_msg_count", 0) or 0))
+            for c in convs_qs
         ]
-        return json_response({"user": target.serialize(), "conversations": convs})
+        orientation = StudentOrientationProfile.objects.filter(user=target).first()
+        total_msgs = ChatMessage.objects.filter(conversation__user=target).count()
+        enriched_user = _serialize_admin_user(
+            target,
+            conversation_count=Conversation.objects.filter(user=target).count(),
+            message_count=total_msgs,
+            orientation=orientation,
+        )
+        return json_response(
+            {
+                "user": enriched_user,
+                "orientation_profile": orientation.serialize() if orientation else None,
+                "conversations": convs,
+            }
+        )
 
     if request.method == "DELETE":
         if str(target.id) == str(acting_admin.id):

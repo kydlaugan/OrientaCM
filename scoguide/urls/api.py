@@ -43,6 +43,7 @@ conversation_patterns = [
 ]
 
 user_patterns = [
+    path("admin/overview", user_views.admin_overview, name="admin_overview"),
     path("users", user_views.users_collection, name="users_list"),
     path("users/<str:user_id>", user_views.user_detail, name="user_detail"),
 ]

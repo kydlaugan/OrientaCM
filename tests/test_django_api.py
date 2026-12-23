@@ -58,6 +58,8 @@ class TestDjangoAPI(unittest.TestCase):
             ("/chat/", "chat"),
             ("/universites/", "explorer"),
             ("/concours/", "concours"),
+            ("/profil/", "profile"),
+            ("/administration/", "admin"),
         ]
         for path, expected_route in routes:
             res = self.client.get(path)
@@ -166,8 +168,9 @@ class TestDjangoAPI(unittest.TestCase):
         db_user = ScoGuideUser.objects.get(email="yvan@scoguide.cm")
         self.assertFalse(db_user.is_staff)
         self.assertFalse(db_user.is_superuser)
-        # Un simple utilisateur n'a pas accès à la gestion globale (/api/users)
+        # Un simple utilisateur n'a pas accès à la gestion globale (/api/users et /api/admin/overview)
         self.assertEqual(self.client.get("/api/users").status_code, 403)
+        self.assertEqual(self.client.get("/api/admin/overview").status_code, 403)
         user_token = user_data["token"]
 
         # Doublon email -> 409
@@ -245,6 +248,36 @@ class TestDjangoAPI(unittest.TestCase):
         listed = self.client.get("/api/users?q=Paul")
         self.assertEqual(listed.status_code, 200)
         self.assertEqual(listed.json()["total"], 1)
+
+        # Dashboard Admin Overview : KPIs globaux + état détaillé de chaque utilisateur + pagination serveur
+        overview = self.client.get("/api/admin/overview")
+        self.assertEqual(overview.status_code, 200)
+        ov_data = overview.json()
+        self.assertEqual(ov_data["stats"]["total_users"], 2)
+        self.assertEqual(ov_data["stats"]["admin_count"], 1)
+        self.assertEqual(ov_data["stats"]["simple_user_count"], 1)
+        self.assertEqual(ov_data["total"], 2)
+        self.assertEqual(ov_data["page"], 1)
+        self.assertEqual(ov_data["total_pages"], 1)
+        self.assertIn("bilan_completed", ov_data["users"][0])
+
+        # Vérification pagination serveur (page=1 & page=2 avec per_page=1)
+        ov_p1 = self.client.get("/api/admin/overview?page=1&per_page=1").json()
+        ov_p2 = self.client.get("/api/admin/overview?page=2&per_page=1").json()
+        self.assertEqual(ov_p1["page"], 1)
+        self.assertEqual(ov_p1["per_page"], 1)
+        self.assertEqual(ov_p1["total"], 2)
+        self.assertEqual(ov_p1["total_pages"], 2)
+        self.assertEqual(len(ov_p1["users"]), 1)
+        self.assertEqual(ov_p2["page"], 2)
+        self.assertEqual(len(ov_p2["users"]), 1)
+        self.assertNotEqual(ov_p1["users"][0]["id"], ov_p2["users"][0]["id"])
+
+        # Détail enrichi d'un utilisateur (profil + bilan + conversations)
+        user_det = self.client.get(f"/api/users/{uid}")
+        self.assertEqual(user_det.status_code, 200)
+        self.assertIn("orientation_profile", user_det.json())
+        self.assertEqual(user_det.json()["user"]["bilan_completed"], False)
 
         # Désactivation + rejet 403 au login
         self.assertEqual(self._patch(f"/api/users/{uid}", {"is_active": False}).status_code, 200)

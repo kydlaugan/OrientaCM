@@ -56,10 +56,14 @@ class TestDjangoAPI(unittest.TestCase):
             ("/dashboard/", "dashboard"),
             ("/onboarding/", "onboarding"),
             ("/chat/", "chat"),
-            ("/universites/", "explorer"),
+            ("/universites/", "universites-etat"),
+            ("/universites-etat/", "universites-etat"),
+            ("/universites-privees/", "universites-privees"),
+            ("/ipes/", "ipes"),
             ("/concours/", "concours"),
             ("/profil/", "profile"),
             ("/administration/", "admin"),
+            ("/administration/rag/", "admin-rag"),
         ]
         for path, expected_route in routes:
             res = self.client.get(path)
@@ -149,6 +153,20 @@ class TestDjangoAPI(unittest.TestCase):
         res_404 = self.client.get("/api/ipes/INEXISTANT_XYZ")
         self.assertEqual(res_404.status_code, 404)
 
+        # Filtres séparés : Universités d'État, Universités privées & IPES paginés
+        res_pub = self.client.get("/api/orientation/universities?category=public&systeme=anglophone")
+        self.assertEqual(res_pub.status_code, 200)
+        self.assertGreaterEqual(res_pub.json()["public_count"], 2)
+
+        res_priv = self.client.get("/api/orientation/universities?category=private&private_type=universite")
+        self.assertEqual(res_priv.status_code, 200)
+        self.assertGreaterEqual(res_priv.json()["private_count"], 5)
+
+        res_ipes = self.client.get("/api/orientation/universities?category=ipes&page=1&per_page=6")
+        self.assertEqual(res_ipes.status_code, 200)
+        self.assertEqual(len(res_ipes.json()["ipes_sample"]), 6)
+        self.assertGreater(res_ipes.json()["ipes_total_pages"], 10)
+
     def test_auth_lifecycle_bearer_and_public_register_always_simple_user(self) -> None:
         # Toute inscription publique depuis le web crée un compte simple utilisateur,
         # même pour le premier compte et même si le payload tente d'envoyer role="admin".
@@ -168,9 +186,14 @@ class TestDjangoAPI(unittest.TestCase):
         db_user = ScoGuideUser.objects.get(email="yvan@scoguide.cm")
         self.assertFalse(db_user.is_staff)
         self.assertFalse(db_user.is_superuser)
-        # Un simple utilisateur n'a pas accès à la gestion globale (/api/users et /api/admin/overview)
+        # Un simple utilisateur n'a pas accès à la gestion globale (/api/users, /api/admin/overview et /api/admin/rag/*)
         self.assertEqual(self.client.get("/api/users").status_code, 403)
         self.assertEqual(self.client.get("/api/admin/overview").status_code, 403)
+        self.assertEqual(self.client.get("/api/admin/rag/status").status_code, 403)
+        self.assertEqual(
+            self._post("/api/admin/rag/upsert", {"category": "ipes", "nom": "Test"}).status_code,
+            403,
+        )
         user_token = user_data["token"]
 
         # Doublon email -> 409
@@ -272,6 +295,14 @@ class TestDjangoAPI(unittest.TestCase):
         self.assertEqual(ov_p2["page"], 2)
         self.assertEqual(len(ov_p2["users"]), 1)
         self.assertNotEqual(ov_p1["users"][0]["id"], ov_p2["users"][0]["id"])
+
+        # Statut de la base RAG accessible aux administrateurs
+        rag_st = self.client.get("/api/admin/rag/status")
+        self.assertEqual(rag_st.status_code, 200)
+        rag_data = rag_st.json()
+        self.assertGreater(rag_data["stats"]["total_chunks"], 1000)
+        self.assertEqual(rag_data["stats"]["public_universities_count"], 11)
+        self.assertGreaterEqual(rag_data["stats"]["ipes_count"], 413)
 
         # Détail enrichi d'un utilisateur (profil + bilan + conversations)
         user_det = self.client.get(f"/api/users/{uid}")

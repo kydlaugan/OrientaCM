@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 import re
 import unicodedata
@@ -11,6 +12,8 @@ from pathlib import Path
 from typing import Any
 
 from config import Config
+
+logger = logging.getLogger(__name__)
 
 # Mots vides FR/EN courants pour améliorer la précision BM25
 STOPWORDS = {
@@ -242,8 +245,8 @@ class HybridRetriever:
                     return vec.tolist()
 
                 return _fe_embed, f"fastembed:{model_name}"
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.debug("FastEmbed indisponible (%s), bascule vers sentence-transformers.", exc)
             # 2. Fallback sentence-transformers si installé
             from sentence_transformers import SentenceTransformer
 

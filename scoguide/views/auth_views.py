@@ -130,6 +130,8 @@ def login(request: HttpRequest) -> HttpResponse:
     try:
         user = ScoGuideUser.objects.get(email=clean_email)
     except ScoGuideUser.DoesNotExist:
+        # Atténuation du canal auxiliaire temporel (évite l'énumération d'adresses e-mail)
+        ScoGuideUser().set_password(password)
         return json_response({"error": "Identifiants invalides."}, status=401)
 
     if not user.check_password(password):

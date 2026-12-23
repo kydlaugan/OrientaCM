@@ -307,11 +307,24 @@ def stream_message(request: HttpRequest) -> HttpResponse:
 
 @api_endpoint(["POST"])
 def reset_session(request: HttpRequest) -> HttpResponse:
+    rl_err = check_rate_limit(request, scope="chat_reset", limit=30, window_seconds=60)
+    if rl_err:
+        return rl_err
+
     payload, _ = parse_json_body(request)
     if not isinstance(payload, dict):
         payload = {}
     session_id = payload.get("session_id")
     if isinstance(session_id, str) and session_id.strip():
-        runtime.rag_agent.sessions.reset(session_id.strip())
-        return json_response({"status": "reset_ok", "session_id": session_id.strip()})
+        clean_sid = session_id.strip()[:128]
+        # Protection IDOR : si l'identifiant correspond à une conversation persistée, vérifie le propriétaire
+        conv_uuid = parse_uuid(clean_sid)
+        if conv_uuid is not None:
+            conv = Conversation.objects.filter(id=conv_uuid).first()
+            if conv is not None:
+                user = get_current_user(request)
+                if not user or (user.role != "admin" and str(conv.user_id) != str(user.id)):
+                    return json_response({"error": "Accès refusé pour cette session."}, status=403)
+        runtime.rag_agent.sessions.reset(clean_sid)
+        return json_response({"status": "reset_ok", "session_id": clean_sid})
     return json_response({"status": "reset_ok", "session_id": None})

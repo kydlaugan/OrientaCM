@@ -283,7 +283,7 @@ def sync_concours_from_web(*, max_queries: int = 3) -> dict[str, Any]:
                 continue
 
             niveau, niveau_label = _detect_level_from_text(combined)
-            digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:8]
+            digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:8]
             slug = f"web-{slugify(title)[:95]}-{digest}"[:120]
 
             Concours.objects.update_or_create(

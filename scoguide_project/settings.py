@@ -15,7 +15,7 @@ DEBUG = os.getenv("DJANGO_DEBUG", str(Config.FLASK_DEBUG)).strip().lower() in ("
 LIVE_RELOAD = os.getenv("LIVE_RELOAD", "").strip().lower() in ("1", "true", "yes")
 
 SECRET_KEY = os.getenv("SECRET_KEY", Config.SECRET_KEY)
-if not DEBUG and (SECRET_KEY == "dev-secret-key-ipes-cm" or len(SECRET_KEY) < 50):
+if not DEBUG and (len(SECRET_KEY) < 50 or SECRET_KEY.startswith(("dev-", "django-insecure-"))):
     raise ImproperlyConfigured(
         "SECRET_KEY invalide pour la production : définissez une clé aléatoire d'au moins 50 caractères dans .env."
     )

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import math
 from collections import Counter
 from datetime import timedelta
-import math
 from typing import Any
 
 from django.db import transaction

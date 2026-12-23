@@ -47,7 +47,7 @@ class Config:
     )
 
     # Django & Persistance
-    FLASK_HOST = os.getenv("FLASK_HOST", "0.0.0.0")
+    FLASK_HOST = os.getenv("FLASK_HOST", "127.0.0.1")
     FLASK_PORT = int(os.getenv("FLASK_PORT", "5000"))
     FLASK_DEBUG = os.getenv("FLASK_DEBUG", "true").strip().lower() in ("1", "true", "yes")
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-ipes-cm")

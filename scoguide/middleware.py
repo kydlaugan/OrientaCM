@@ -14,11 +14,12 @@ class SecurityHeadersMiddleware:
     def __call__(self, request: HttpRequest) -> HttpResponse:
         response: HttpResponse = self.get_response(request)
 
-        # Permissions-Policy restrictive (pas de caméra/micro/géolocalisation inutiles)
+        # Permissions-Policy & isolation d'origine
         response.setdefault(
             "Permissions-Policy",
             "camera=(), microphone=(), geolocation=(), payment=()",
         )
+        response.setdefault("Cross-Origin-Opener-Policy", "same-origin")
 
         # CSP adaptée : autorise unpkg uniquement sur /api/docs (Swagger UI)
         if request.path.startswith("/api/docs"):
@@ -29,6 +30,8 @@ class SecurityHeadersMiddleware:
                 "font-src 'self' https://fonts.gstatic.com data:; "
                 "img-src 'self' data: https:; "
                 "connect-src 'self'; "
+                "object-src 'none'; "
+                "form-action 'self'; "
                 "frame-ancestors 'none'; "
                 "base-uri 'self'"
             )
@@ -38,6 +41,8 @@ class SecurityHeadersMiddleware:
                 "script-src 'self' 'unsafe-inline'; "
                 "style-src 'self' 'unsafe-inline'; "
                 "img-src 'self' data:; "
+                "object-src 'none'; "
+                "form-action 'self'; "
                 "frame-ancestors 'none'; "
                 "base-uri 'self'"
             )
@@ -50,6 +55,7 @@ class SecurityHeadersMiddleware:
                 "img-src 'self' data: blob:; "
                 "connect-src 'self'; "
                 "object-src 'none'; "
+                "form-action 'self'; "
                 "frame-ancestors 'none'; "
                 "base-uri 'self'"
             )

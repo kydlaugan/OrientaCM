@@ -136,9 +136,7 @@ CACHES = {
 AUTH_USER_MODEL = "scoguide.ScoGuideUser"
 
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 8}},
-    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
-    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 6}},
 ]
 
 LANGUAGE_CODE = "fr-fr"
@@ -172,11 +170,9 @@ if not DEBUG:
 # Sécurité applicative
 RATELIMIT_ENABLED = os.getenv("RATELIMIT_ENABLED", "true").strip().lower() in ("1", "true", "yes")
 TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "false").strip().lower() in ("1", "true", "yes")
-AUTO_FIRST_ADMIN = os.getenv("AUTO_FIRST_ADMIN", "true" if DEBUG else "false").strip().lower() in (
-    "1",
-    "true",
-    "yes",
-)
+# L'inscription publique web crée toujours un compte simple utilisateur ("user").
+# Les administrateurs sont créés exclusivement via Django Admin ou `manage.py createsuperuser`.
+AUTO_FIRST_ADMIN = False
 
 DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10 Mo max
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024

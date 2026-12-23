@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from django.conf import settings
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth import update_session_auth_hash
@@ -19,10 +18,10 @@ from scoguide.auth_utils import (
     parse_json_body,
     require_auth,
 )
-from scoguide.models import EMAIL_REGEX, ScoGuideUser, normalize_email
+from scoguide.models import ScoGuideUser, is_valid_email, normalize_email
 from scoguide.rate_limit import check_rate_limit
 
-MIN_PASSWORD_LENGTH = 8
+MIN_PASSWORD_LENGTH = 6
 
 
 @api_endpoint(["POST"])
@@ -57,8 +56,11 @@ def register(request: HttpRequest) -> HttpResponse:
             {"error": "Le nom complet doit contenir entre 2 et 100 caractères."},
             status=400,
         )
-    if not EMAIL_REGEX.match(clean_email) or len(clean_email) > 160:
-        return json_response({"error": "Adresse e-mail invalide."}, status=400)
+    if not is_valid_email(clean_email):
+        return json_response(
+            {"error": "Veuillez saisir une adresse e-mail valide (ex. nom@domaine.com)."},
+            status=400,
+        )
     if len(password) < MIN_PASSWORD_LENGTH or len(password) > 128:
         return json_response(
             {"error": f"Le mot de passe doit contenir au moins {MIN_PASSWORD_LENGTH} caractères."},
@@ -71,16 +73,17 @@ def register(request: HttpRequest) -> HttpResponse:
                 {"error": "Un compte existe déjà avec cette adresse e-mail."},
                 status=409,
             )
-        allow_auto_admin = bool(getattr(settings, "AUTO_FIRST_ADMIN", False))
-        is_first_user = allow_auto_admin and ScoGuideUser.objects.count() == 0
-        role = "admin" if is_first_user else "user"
+        # Toute inscription publique depuis l'application web crée strictement un compte simple utilisateur.
+        # Les comptes administrateurs sont créés uniquement depuis Django Admin ou createsuperuser.
         user = ScoGuideUser.objects.create_user(
             email=clean_email,
             full_name=clean_name,
             password=password,
-            role=role,
+            role="user",
             bac_series=clean_bac,
             is_active=True,
+            is_staff=False,
+            is_superuser=False,
         )
 
     auth_login(request, user)
@@ -117,6 +120,11 @@ def login(request: HttpRequest) -> HttpResponse:
         return json_response(
             {"error": "Adresse e-mail et mot de passe obligatoires."},
             status=401,
+        )
+    if not is_valid_email(clean_email):
+        return json_response(
+            {"error": "Veuillez saisir une adresse e-mail valide (ex. nom@domaine.com)."},
+            status=400,
         )
 
     try:

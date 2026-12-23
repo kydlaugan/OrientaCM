@@ -10,11 +10,34 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, Permis
 from django.db import models
 
 VALID_ROLES = ("user", "admin")
-EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+EMAIL_REGEX = re.compile(
+    r"^[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]{0,62}[a-zA-Z0-9])?@"
+    r"[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+    r"(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$"
+)
 
 
 def normalize_email(email: str) -> str:
     return (email or "").strip().lower()
+
+
+def is_valid_email(email: str) -> bool:
+    clean = normalize_email(email)
+    if not clean or len(clean) > 160 or ".." in clean:
+        return False
+    local, _, domain = clean.partition("@")
+    if not local or not domain or len(local) > 64:
+        return False
+    # Autorise aussi les parties locales d'un seul caractère (ex: x@y.cm)
+    if len(local) == 1:
+        return bool(re.match(r"^[a-zA-Z0-9]$", local)) and bool(
+            re.match(
+                r"^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+                r"(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$",
+                domain,
+            )
+        )
+    return bool(EMAIL_REGEX.match(clean))
 
 
 def derive_conversation_title(first_message: str) -> str:
@@ -42,7 +65,7 @@ class ScoGuideUserManager(BaseUserManager["ScoGuideUser"]):
     ) -> ScoGuideUser:
         clean_email = normalize_email(email)
         clean_name = (full_name or "").strip()
-        if not EMAIL_REGEX.match(clean_email):
+        if not is_valid_email(clean_email):
             raise ValueError("Adresse e-mail invalide.")
         if len(clean_name) < 2 or len(clean_name) > 100:
             raise ValueError("Le nom complet doit contenir entre 2 et 100 caractères.")

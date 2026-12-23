@@ -8,8 +8,8 @@ from scoguide.models import ChatMessage, Concours, Conversation, ScoGuideUser, S
 
 @admin.register(ScoGuideUser)
 class ScoGuideUserAdmin(UserAdmin):
-    list_display = ("email", "full_name", "role", "bac_series", "is_active", "created_at", "last_login_at")
-    list_filter = ("role", "is_active", "bac_series")
+    list_display = ("email", "full_name", "role", "is_staff", "bac_series", "is_active", "created_at", "last_login_at")
+    list_filter = ("role", "is_staff", "is_active", "bac_series")
     search_fields = ("email", "full_name", "bac_series")
     ordering = ("-created_at",)
     readonly_fields = ("id", "created_at", "updated_at", "last_login_at", "last_login")
@@ -28,6 +28,15 @@ class ScoGuideUserAdmin(UserAdmin):
             },
         ),
     )
+
+    def save_model(self, request, obj, form, change):
+        """Synchronise automatiquement role ('admin' / 'user') avec is_staff et is_superuser."""
+        is_admin = obj.role == "admin"
+        obj.is_staff = is_admin
+        obj.is_superuser = is_admin
+        if change and form and ("role" in form.changed_data or "is_active" in form.changed_data):
+            obj.token_version = int(obj.token_version or 1) + 1
+        super().save_model(request, obj, form, change)
 
 
 class ChatMessageInline(admin.TabularInline):

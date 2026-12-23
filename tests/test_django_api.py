@@ -147,25 +147,33 @@ class TestDjangoAPI(unittest.TestCase):
         res_404 = self.client.get("/api/ipes/INEXISTANT_XYZ")
         self.assertEqual(res_404.status_code, 404)
 
-    def test_auth_lifecycle_bearer_and_first_user_admin(self) -> None:
-        reg_admin = self._post(
+    def test_auth_lifecycle_bearer_and_public_register_always_simple_user(self) -> None:
+        # Toute inscription publique depuis le web crée un compte simple utilisateur,
+        # même pour le premier compte et même si le payload tente d'envoyer role="admin".
+        reg_user = self._post(
             "/api/auth/register",
             {
-                "full_name": "Admin ScoGuide",
-                "email": "admin@scoguide.cm",
+                "full_name": "Yvan Etudiant",
+                "email": "yvan@scoguide.cm",
                 "password": "password123",
                 "bac_series": "Bac C",
+                "role": "admin",
             },
         )
-        self.assertEqual(reg_admin.status_code, 201)
-        admin_data = reg_admin.json()
-        self.assertEqual(admin_data["user"]["role"], "admin")
-        admin_token = admin_data["token"]
+        self.assertEqual(reg_user.status_code, 201)
+        user_data = reg_user.json()
+        self.assertEqual(user_data["user"]["role"], "user")
+        db_user = ScoGuideUser.objects.get(email="yvan@scoguide.cm")
+        self.assertFalse(db_user.is_staff)
+        self.assertFalse(db_user.is_superuser)
+        # Un simple utilisateur n'a pas accès à la gestion globale (/api/users)
+        self.assertEqual(self.client.get("/api/users").status_code, 403)
+        user_token = user_data["token"]
 
         # Doublon email -> 409
         dup = self._post(
             "/api/auth/register",
-            {"full_name": "Autre", "email": "ADMIN@scoguide.cm", "password": "password123"},
+            {"full_name": "Autre", "email": "YVAN@scoguide.cm", "password": "password123"},
         )
         self.assertEqual(dup.status_code, 409)
 
@@ -173,30 +181,30 @@ class TestDjangoAPI(unittest.TestCase):
         self.assertEqual(self._post("/api/auth/logout", {}).status_code, 200)
         self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
         self.assertEqual(
-            self.client.get("/api/auth/me", HTTP_AUTHORIZATION=f"Bearer {admin_token}").status_code,
+            self.client.get("/api/auth/me", HTTP_AUTHORIZATION=f"Bearer {user_token}").status_code,
             401,
         )
 
         # Reconnexion -> nouveau token valide
-        login = self._post("/api/auth/login", {"email": "admin@scoguide.cm", "password": "password123"})
+        login = self._post("/api/auth/login", {"email": "yvan@scoguide.cm", "password": "password123"})
         self.assertEqual(login.status_code, 200)
         fresh_token = login.json()["token"]
         me_bearer = self.client.get("/api/auth/me", HTTP_AUTHORIZATION=f"Bearer {fresh_token}")
         self.assertEqual(me_bearer.status_code, 200)
-        self.assertEqual(me_bearer.json()["user"]["email"], "admin@scoguide.cm")
+        self.assertEqual(me_bearer.json()["user"]["email"], "yvan@scoguide.cm")
 
         # Changement de mot de passe -> révoque fresh_token et renvoie un nouveau token
         upd = self._patch(
             "/api/auth/me",
             {
-                "full_name": "Admin Mis à Jour",
+                "full_name": "Yvan Mis à Jour",
                 "bac_series": "Bac D",
                 "current_password": "password123",
                 "new_password": "newpassword456",
             },
         )
         self.assertEqual(upd.status_code, 200)
-        self.assertEqual(upd.json()["user"]["full_name"], "Admin Mis à Jour")
+        self.assertEqual(upd.json()["user"]["full_name"], "Yvan Mis à Jour")
         self.assertEqual(upd.json()["user"]["bac_series"], "Bac D")
         self.assertIn("token", upd.json())
         self.assertEqual(
@@ -205,11 +213,16 @@ class TestDjangoAPI(unittest.TestCase):
         )
 
     def test_admin_user_crud_and_protections(self) -> None:
-        reg_admin = self._post(
-            "/api/auth/register",
-            {"full_name": "Root Admin", "email": "root@scoguide.cm", "password": "password123"},
+        # Un compte admin est créé via Django Admin / createsuperuser
+        root_admin = ScoGuideUser.objects.create_superuser(
+            email="root@scoguide.cm",
+            full_name="Root Admin",
+            password="password123",
         )
-        admin_id = reg_admin.json()["user"]["id"]
+        admin_id = str(root_admin.id)
+        login_admin = self._post("/api/auth/login", {"email": "root@scoguide.cm", "password": "password123"})
+        self.assertEqual(login_admin.status_code, 200)
+        self.assertEqual(login_admin.json()["user"]["role"], "admin")
 
         # Impossible de supprimer/désactiver le dernier admin
         self.assertEqual(self.client.delete(f"/api/users/{admin_id}").status_code, 400)

@@ -7,7 +7,7 @@ from django.db.models import Count, Q
 from django.http import HttpRequest, HttpResponse
 
 from scoguide.auth_utils import api_endpoint, json_response, parse_json_body, parse_uuid, require_admin
-from scoguide.models import EMAIL_REGEX, VALID_ROLES, Conversation, ScoGuideUser, normalize_email
+from scoguide.models import VALID_ROLES, Conversation, ScoGuideUser, is_valid_email, normalize_email
 
 
 @api_endpoint(["GET", "POST"])
@@ -60,8 +60,11 @@ def users_collection(request: HttpRequest) -> HttpResponse:
             {"error": "Le nom complet doit contenir entre 2 et 100 caractères."},
             status=400,
         )
-    if not EMAIL_REGEX.match(clean_email) or len(clean_email) > 160:
-        return json_response({"error": "Adresse e-mail invalide."}, status=400)
+    if not is_valid_email(clean_email):
+        return json_response(
+            {"error": "Veuillez saisir une adresse e-mail valide (ex. nom@domaine.com)."},
+            status=400,
+        )
     if len(password) < 6 or len(password) > 128:
         return json_response(
             {"error": "Le mot de passe doit contenir au moins 6 caractères."},
@@ -149,8 +152,11 @@ def user_detail(request: HttpRequest, user_id: str) -> HttpResponse:
 
         if email is not None:
             clean_email = normalize_email(email)
-            if not EMAIL_REGEX.match(clean_email) or len(clean_email) > 160:
-                return json_response({"error": "Adresse e-mail invalide."}, status=400)
+            if not is_valid_email(clean_email):
+                return json_response(
+                    {"error": "Veuillez saisir une adresse e-mail valide (ex. nom@domaine.com)."},
+                    status=400,
+                )
             if ScoGuideUser.objects.filter(email=clean_email).exclude(id=target.id).exists():
                 return json_response({"error": "Cette adresse e-mail est déjà utilisée."}, status=409)
             target.email = clean_email
@@ -199,9 +205,9 @@ def user_detail(request: HttpRequest, user_id: str) -> HttpResponse:
             update_fields.append("is_active")
 
         if password is not None and password != "":
-            if len(password) < 8 or len(password) > 128:
+            if len(password) < 6 or len(password) > 128:
                 return json_response(
-                    {"error": "Le nouveau mot de passe doit contenir au moins 8 caractères."},
+                    {"error": "Le nouveau mot de passe doit contenir au moins 6 caractères."},
                     status=400,
                 )
             target.set_password(password)

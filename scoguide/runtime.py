@@ -50,6 +50,38 @@ class ScoGuideRuntime:
         return self._tools
 
     @property
+    def tools(self) -> IPESKnowledgeTools:
+        return self.rag_tools
+
+    def reload_knowledge_base(self) -> dict[str, int | str]:
+        """Recharge à chaud les index BM25+, ChromaDB, IPES et le moteur XAI sans interruption."""
+        with self._lock:
+            use_chroma = (
+                self._tools.retriever.use_chromadb
+                if self._tools is not None
+                else None
+            )
+            from services.retriever_service import HybridRetriever
+
+            new_retriever = HybridRetriever(use_chromadb=use_chroma)
+            new_tools = IPESKnowledgeTools(retriever=new_retriever)
+            new_engine = AcademicRecommendationEngine(tools=new_tools)
+            self._tools = new_tools
+            self._recommendation_engine = new_engine
+            if self._agent is not None:
+                self._agent.tools = new_tools
+                if hasattr(self._agent, "retriever"):
+                    self._agent.retriever = new_retriever
+                if getattr(self._agent, "web_search", None) is not None:
+                    self._agent.web_search.embed_fn = new_retriever.embed_fn
+            return {
+                "total_chunks": len(new_retriever.chunks),
+                "vector_count": int(new_retriever.vector_count),
+                "ipes_count": len(new_tools.ipes_list),
+                "embedding_backend": new_retriever.embedding_backend,
+            }
+
+    @property
     def rag_agent(self) -> OrientationAgent:
         if self._agent is None:
             with self._lock:

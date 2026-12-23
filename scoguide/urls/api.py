@@ -8,6 +8,7 @@ from scoguide.views import (
     conversation_views,
     ipes_views,
     orientation_views,
+    rag_admin_views,
     user_views,
     web_views,
 )
@@ -44,6 +45,10 @@ conversation_patterns = [
 
 user_patterns = [
     path("admin/overview", user_views.admin_overview, name="admin_overview"),
+    path("admin/rag/status", rag_admin_views.rag_status, name="admin_rag_status"),
+    path("admin/rag/upsert", rag_admin_views.rag_upsert, name="admin_rag_upsert"),
+    path("admin/rag/reindex", rag_admin_views.rag_reindex, name="admin_rag_reindex"),
+    path("admin/rag/jobs/<str:job_id>", rag_admin_views.rag_job_detail, name="admin_rag_job_detail"),
     path("users", user_views.users_collection, name="users_list"),
     path("users/<str:user_id>", user_views.user_detail, name="user_detail"),
 ]

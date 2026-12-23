@@ -1,0 +1,224 @@
+{% load scoguide_tags %}
+      <!-- ===================================================================
+           VUE 7 : BASE DE CONNAISSANCES RAG & INDEXATION IA (/administration/rag/)
+           =================================================================== -->
+      <section class="workspace-view hidden" id="view-admin-rag" aria-label="Base RAG et indexation en arrière-plan">
+        <div class="dashboard-container">
+          <!-- Accès refusé hors admin -->
+          <div class="gate-card hidden" id="rag-admin-gate">
+            <img
+              src="{% asset_url 'scoguide-icon.png' %}"
+              alt="ScoGuide"
+              class="gate-icon"
+            />
+            <h2>Accès réservé aux administrateurs</h2>
+            <p>
+              La mise à jour et l'indexation de la base RAG (Universités d'État, Universités privées et IPES) sont réservées aux comptes administrateurs.
+            </p>
+            <div class="gate-actions">
+              <button type="button" class="st-btn-primary" data-open-view="dashboard">Retour à mon espace</button>
+              <button type="button" class="st-btn-outline" data-public-page="landing">Retour à l'accueil</button>
+            </div>
+          </div>
+
+          <!-- Interface Admin RAG -->
+          <div class="st-admin-stack hidden" id="rag-admin-ready">
+            <header class="dash-user-header st-admin-header">
+              <div>
+                <span class="app-page-kicker">Base de connaissances IA • Indexation asynchrone</span>
+                <h2 class="dash-greeting">Mise à jour RAG &amp; enrichissement web</h2>
+                <p class="st-profile-card-sub" style="margin-top:4px;">
+                  Ajoutez ou actualisez un établissement (Université d'État, Université privée ou IPES). L'agent recherche sur le web pour affiner la fiche et réindexe le RAG en arrière-plan.
+                </p>
+              </div>
+              <div class="st-admin-header-actions">
+                <button type="button" class="st-btn-gold" id="rag-reindex-all-btn">
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">sync</span>
+                  <span>Réindexer toute la base</span>
+                </button>
+                <button type="button" class="st-btn-outline" id="rag-refresh-btn">
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">refresh</span>
+                  <span>Actualiser</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- 4 KPIs de la base RAG -->
+            <div class="kpi-grid" aria-live="polite">
+              <div class="kpi-card kpi-accent">
+                <span class="kpi-label">Chunks RAG actifs</span>
+                <strong class="kpi-value" id="rag-kpi-chunks">—</strong>
+                <span class="kpi-sub" id="rag-kpi-vectors">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Universités d'État &amp; Privées</span>
+                <strong class="kpi-value" id="rag-kpi-univs">—</strong>
+                <span class="kpi-sub" id="rag-kpi-univs-sub">Référentiel MINESUP</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">IPES indexés</span>
+                <strong class="kpi-value" id="rag-kpi-ipes">—</strong>
+                <span class="kpi-sub">Répertoire officiel + ajouts</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Moteur d'indexation</span>
+                <strong class="kpi-value" id="rag-kpi-backend">—</strong>
+                <span class="kpi-sub" id="rag-kpi-web-status">—</span>
+              </div>
+            </div>
+
+            <!-- Feedback RAG -->
+            <div id="rag-feedback" class="form-alert hidden" role="status" aria-live="polite"></div>
+
+            <!-- Suivi en direct de la tâche en arrière-plan -->
+            <article class="st-card st-rag-live-card hidden" id="rag-live-job-card" aria-live="polite">
+              <div class="st-card-head-line">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="sg-btn-spinner" id="rag-live-spinner" aria-hidden="true"></span>
+                  <div>
+                    <h3 class="st-profile-card-title" id="rag-live-title">Tâche en arrière-plan</h3>
+                    <p class="st-profile-card-sub" id="rag-live-step">Préparation…</p>
+                  </div>
+                </div>
+                <strong class="st-mono" id="rag-live-pct" style="color:var(--st-primary);">0%</strong>
+              </div>
+              <div class="wizard-progress-track" style="margin:12px 0;">
+                <div class="wizard-progress-fill" id="rag-live-bar" style="width:0%;"></div>
+              </div>
+              <div class="st-rag-log-box" id="rag-live-log"></div>
+              <div class="st-rag-sources hidden" id="rag-live-sources"></div>
+            </article>
+
+            <!-- Formulaire d'ajout / actualisation d'un établissement + Enrichissement Web IA -->
+            <article class="st-card">
+              <div class="st-card-head-line" style="margin-bottom:14px;">
+                <div>
+                  <h3 class="st-profile-card-title">Ajouter ou mettre à jour un établissement dans le RAG</h3>
+                  <p class="st-profile-card-sub">
+                    Saisissez même quelques informations clés : l'agent effectuera des recherches sur le web pour compléter, vérifier et indexer la fiche en arrière-plan.
+                  </p>
+                </div>
+              </div>
+
+              <div class="filter-pills" id="rag-cat-pills" role="tablist" aria-label="Type d'établissement à indexer" style="margin-bottom:16px;">
+                <button type="button" class="pill-btn active" data-rag-cat="public">Université d'État</button>
+                <button type="button" class="pill-btn" data-rag-cat="private">Université privée</button>
+                <button type="button" class="pill-btn" data-rag-cat="ipes">IPES agréé MINESUP</button>
+              </div>
+
+              <form id="rag-upsert-form" class="st-admin-form">
+                <input type="hidden" id="rag-category" value="public" />
+
+                <div class="st-admin-form-grid">
+                  <div class="form-field">
+                    <label for="rag-nom">Nom de l'établissement *</label>
+                    <input type="text" id="rag-nom" required minlength="2" maxlength="220" placeholder="Ex. : Université de Douala, UCAC, IUC…" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rag-sigle">Sigle (optionnel)</label>
+                    <input type="text" id="rag-sigle" maxlength="30" placeholder="Ex. : UDo, UCAC, IUC…" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rag-ville">Ville (optionnel)</label>
+                    <input type="text" id="rag-ville" maxlength="100" placeholder="Ex. : Yaoundé, Douala, Buéa…" />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="rag-region">Région (optionnel)</label>
+                    <select id="rag-region">
+                      <option value="">Détection automatique / Toutes</option>
+                    </select>
+                  </div>
+                  <div class="form-field" id="rag-field-systeme">
+                    <label for="rag-systeme">Système / Langue</label>
+                    <select id="rag-systeme">
+                      <option value="">Auto / Par défaut</option>
+                      <option value="Francophone / Bilingue">Francophone / Bilingue</option>
+                      <option value="Français">Francophone (Français)</option>
+                      <option value="Anglophone">Anglophone (English)</option>
+                      <option value="Bilingue">Bilingue (FR + EN)</option>
+                    </select>
+                  </div>
+                  <div class="form-field hidden" id="rag-field-categorie">
+                    <label for="rag-categorie">Statut / Catégorie privée</label>
+                    <input type="text" id="rag-categorie" maxlength="120" placeholder="Ex. : Université privée confessionnelle, Grand IPES…" />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="rag-diplomes">Diplômes préparés (séparés par virgule)</label>
+                    <input type="text" id="rag-diplomes" placeholder="Ex. : BTS, HND, Licence Pro, Master, Ingénieur" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rag-domaines">Domaines principaux (optionnel)</label>
+                    <input type="text" id="rag-domaines" placeholder="Ex. : Informatique, Santé, Génie Civil, Gestion" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rag-filieres" id="rag-filieres-label">Facultés / Filières / Spécialités</label>
+                    <input type="text" id="rag-filieres" placeholder="Ex. : Génie Logiciel, Médecine, Comptabilité…" />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="rag-frais">Frais indicatifs (FCFA/an, optionnel)</label>
+                    <input type="text" id="rag-frais" maxlength="180" placeholder="Ex. : 50 000 FCFA/an ou 450 000 – 700 000 FCFA/an" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rag-site">Site web officiel (optionnel)</label>
+                    <input type="text" id="rag-site" maxlength="240" placeholder="https://…" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rag-phones">Téléphone(s) (optionnel)</label>
+                    <input type="text" id="rag-phones" placeholder="Ex. : 699 00 00 00, 677 00 00 00" />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="rag-notes">Informations complémentaires / Directives pour l'agent (optionnel)</label>
+                  <textarea id="rag-notes" rows="3" maxlength="2000" placeholder="Ex. : Nouveaux arrêtés, nouvelles filières ouvertes en 2025-2026, modalités de concours, partenariats académiques…"></textarea>
+                </div>
+
+                <div class="st-rag-submit-row">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="rag-enrich-web" checked />
+                    <span>Enrichir automatiquement via recherche web (l'agent vérifie et complète la fiche en ligne)</span>
+                  </label>
+                  <button type="submit" class="st-btn-primary" id="rag-submit-btn">
+                    <span class="material-symbols-outlined ms-18" aria-hidden="true">auto_awesome</span>
+                    <span>Enrichir &amp; indexer en arrière-plan</span>
+                  </button>
+                </div>
+              </form>
+            </article>
+
+            <!-- Historique paginé des tâches d'indexation RAG -->
+            <article class="st-card" id="rag-jobs-card">
+              <div class="st-admin-table-head">
+                <div>
+                  <h3 class="st-profile-card-title">Historique des mises à jour &amp; indexations RAG</h3>
+                  <p class="st-profile-card-sub"><strong id="rag-jobs-count" class="st-mono">0</strong> tâche(s) enregistrée(s)</p>
+                </div>
+              </div>
+
+              <div class="st-admin-table-wrap">
+                <table class="st-admin-table">
+                  <thead>
+                    <tr>
+                      <th>Établissement / Opération</th>
+                      <th>Catégorie</th>
+                      <th>Statut &amp; Progression</th>
+                      <th>Sources Web</th>
+                      <th>Date</th>
+                      <th style="text-align:right;">Journal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rag-jobs-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="st-admin-table-foot">
+                <span class="st-admin-range-text" id="rag-jobs-range">—</span>
+                <div class="im-pagination" id="rag-jobs-pager-bottom"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>

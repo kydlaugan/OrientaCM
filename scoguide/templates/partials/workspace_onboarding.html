@@ -101,14 +101,88 @@
                   </div>
 
                   <div class="field-group">
-                    <label for="dash-preset-select">Modèle de matières (pré-remplit automatiquement l'étape 2)</label>
-                    <select id="dash-preset-select"></select>
+                    <label for="prof-series-select">Votre série / filière secondaire au Cameroun</label>
+                    <select id="prof-series-select">
+                      <option value="">— Sélectionnez votre série (Général, Technique, Commercial, ESF ou GCE) —</option>
+
+                      <optgroup label="Francophone — Enseignement Général (OBC)">
+                        <option value="Série C (Mathématiques & Physique)">Série C — Mathématiques &amp; Physique (Scientifique)</option>
+                        <option value="Série D (SVT & Chimie)">Série D — SVT, Chimie &amp; Mathématiques (Scientifique)</option>
+                        <option value="Série TI (Technologies de l'Information)">Série TI — Technologies de l'Information</option>
+                        <option value="Série S (Scientifique)">Série S — Scientifique (Programme international / AEFE)</option>
+                        <option value="Série B (Sciences Économiques & Sociales)">Série B — Sciences Économiques &amp; Sociales</option>
+                        <option value="Série A1 (Lettres Classiques)">Série A1 — Lettres Classiques (Latin / Grec)</option>
+                        <option value="Série A2 (Lettres & Langues)">Série A2 — Lettres &amp; Langues</option>
+                        <option value="Série A3 (Lettres, Maths & Économie)">Série A3 — Lettres, Maths &amp; Économie</option>
+                        <option value="Série A4 (Lettres & Langues Vivantes)">Série A4 — Lettres (Allemand / Espagnol / Chinois / Italien / Arabe)</option>
+                        <option value="Série A5 (Lettres & Philosophie)">Série A5 — Lettres &amp; Philosophie</option>
+                        <option value="Série ABI (Littéraire Bilingue)">Série ABI — Littéraire Bilingue</option>
+                        <option value="Collège — 3ème / BEPC">Collège — 3ème / BEPC</option>
+                      </optgroup>
+
+                      <optgroup label="Francophone — Technique Industriel (OBC)">
+                        <option value="Série E (Maths & Techniques Industrielles)">Série E — Mathématiques &amp; Techniques Industrielles</option>
+                        <option value="Série F1 (Fabrication Mécanique)">Série F1 — Fabrication Mécanique</option>
+                        <option value="Série F2 (Électronique)">Série F2 — Électronique</option>
+                        <option value="Série F3 (Électrotechnique)">Série F3 — Électrotechnique</option>
+                        <option value="Série F4-BA (Génie Civil — Bâtiment)">Série F4-BA — Génie Civil (Bâtiment)</option>
+                        <option value="Série F4-TP (Génie Civil — Travaux Publics)">Série F4-TP — Génie Civil (Travaux Publics)</option>
+                        <option value="Série F4-BE (Génie Civil — Bureau d'Études)">Série F4-BE — Génie Civil (Bureau d'Études)</option>
+                        <option value="Série F5 (Froid & Climatisation)">Série F5 — Froid &amp; Climatisation</option>
+                        <option value="Série F6 (Chimie Industrielle)">Série F6 — Chimie Industrielle</option>
+                        <option value="Série F7 (Sciences Biologiques / Labo)">Série F7 — Sciences Biologiques &amp; Laboratoire</option>
+                        <option value="Série F8 (Sciences Médico-Sociales)">Série F8 — Sciences Médico-Sociales</option>
+                        <option value="MA / MAVELEC (Mécanique Automobile)">MA / MAVELEC — Mécanique Automobile &amp; Électricité Auto</option>
+                        <option value="MEM / MISE (Maintenance Industrielle)">MEM / MISE — Maintenance Électromécanique &amp; Systèmes</option>
+                        <option value="CMA (Construction Métallique & Menuiserie)">CMA — Construction Métallique, Bois &amp; Menuiserie</option>
+                        <option value="IH (Industrie de l'Habillement / Mode)">IH — Industrie de l'Habillement &amp; Stylisme</option>
+                      </optgroup>
+
+                      <optgroup label="Francophone — Technique Tertiaire, Commercial & Social (OBC)">
+                        <option value="Série CG / G2 (Comptabilité & Gestion)">Série CG / G2 — Comptabilité &amp; Gestion</option>
+                        <option value="Série ACA / G1 (Action & Comm. Administratives)">Série ACA / G1 — Action &amp; Communication Administratives</option>
+                        <option value="Série ACC / G3 (Action & Comm. Commerciales)">Série ACC / G3 — Action &amp; Communication Commerciales</option>
+                        <option value="Série FIG (Fiscalité & Informatique de Gestion)">Série FIG — Fiscalité &amp; Informatique de Gestion</option>
+                        <option value="Série ESF (Économie Sociale & Familiale)">Série ESF — Économie Sociale &amp; Familiale</option>
+                        <option value="Série HO / HOT (Hôtellerie & Tourisme)">Série HO / HOT — Hôtellerie, Restauration &amp; Tourisme</option>
+                        <option value="Série SES (Sciences Économiques & Sociales)">Série SES — Sciences Économiques &amp; Sociales</option>
+                      </optgroup>
+
+                      <optgroup label="Anglophone — GCE Board (O-Level & A-Level)">
+                        <option value="GCE O-Level (Form 5 — General / Technical)">GCE O-Level (Form 5 — General / Technical / Commercial)</option>
+                        <option value="GCE A-Level S1 (Maths, Physics, Chemistry)">GCE A-Level S1 — Maths, Physics, Chemistry</option>
+                        <option value="GCE A-Level S2 (Physics, Chemistry, Biology)">GCE A-Level S2 — Physics, Chemistry, Biology</option>
+                        <option value="GCE A-Level S3 (Maths, Physics, Computer Science / ICT)">GCE A-Level S3 — Maths, Physics, Computer Science / ICT</option>
+                        <option value="GCE A-Level S4 (Maths, Chemistry, Biology / Geology)">GCE A-Level S4 — Maths, Chemistry, Biology / Geology</option>
+                        <option value="GCE A-Level S5 (Biology, Chemistry, Food Science)">GCE A-Level S5 — Biology, Chemistry, Food Science / Geography</option>
+                        <option value="GCE A-Level A1 (Literature, History, French / Philosophy)">GCE A-Level A1 — Literature, History, French / Philosophy</option>
+                        <option value="GCE A-Level A2 (History, Geography, Economics)">GCE A-Level A2 — History, Geography, Economics</option>
+                        <option value="GCE A-Level A3 (Literature, Economics, Geography)">GCE A-Level A3 — Literature, Economics, Geography</option>
+                        <option value="GCE A-Level A4 (Law, Religious Studies, Languages)">GCE A-Level A4 — Law, Religious Studies &amp; Languages</option>
+                        <option value="GCE A-Level C1 (Accounting, Economics, Maths)">GCE A-Level C1 — Accounting, Economics, Mathematics</option>
+                        <option value="GCE A-Level C2 (Accounting, Economics, Management)">GCE A-Level C2 — Accounting, Economics, Management / Commerce</option>
+                        <option value="GCE A-Level C3 (Secretarial Admin & Office Practice)">GCE A-Level C3 — Secretarial Administration &amp; Office Practice</option>
+                        <option value="GCE Technical (TVEE) — Civil & Building">GCE Technical (TVEE) — Civil Engineering / Building Construction</option>
+                        <option value="GCE Technical (TVEE) — Electrical & Electronic">GCE Technical (TVEE) — Electrical &amp; Electronic Engineering</option>
+                        <option value="GCE Technical (TVEE) — Mechanical & Auto">GCE Technical (TVEE) — Mechanical &amp; Automobile Engineering</option>
+                        <option value="GCE Technical (TVEE) — Computer & ICT">GCE Technical (TVEE) — Computer / ICT Technical</option>
+                        <option value="GCE Technical (TVEE) — Home Economics (ESF)">GCE Technical (TVEE) — Home Economics (ESF) &amp; Hospitality</option>
+                      </optgroup>
+
+                      <optgroup label="Sans Bac / Formation Professionnelle (MINEFOP)">
+                        <option value="CAP / BT / CQP / DQP (MINEFOP)">CAP / BT / CQP / DQP (MINEFOP) / Réorientation sans Bac</option>
+                      </optgroup>
+
+                      <option value="__custom__">Autre série / spécialité (préciser manuellement)…</option>
+                    </select>
                   </div>
 
+                  <select id="dash-preset-select" class="hidden" aria-hidden="true"></select>
+
                   <div class="form-grid-2">
-                    <div class="field-group">
-                      <label for="prof-series">Série ou spécialité exacte</label>
-                      <input type="text" id="prof-series" placeholder="Ex. Terminale C, Bac D, GCE Science…" value="Bac D" required />
+                    <div class="field-group" id="custom-series-wrap">
+                      <label for="prof-series">Précision série / classe exacte</label>
+                      <input type="text" id="prof-series" placeholder="Ex. Terminale C, Première ESF, Upper Sixth S2…" value="" />
                     </div>
                     <div class="field-group">
                       <label for="prof-prev-avg">Moyenne antérieure / Probatoire (/20, optionnel)</label>
@@ -123,7 +197,7 @@
                 <div class="wizard-step-head">
                   <span class="step-kicker">Étape 2 sur 4 · Résultats académiques</span>
                   <h2>Vos résultats par matière</h2>
-                  <p>Importez une photo ou un CSV de votre bulletin, ou saisissez vos moyennes pour calculer votre compatibilité avec les concours.</p>
+                  <p>Importez votre bulletin, saisissez vos notes exactes <strong>ou choisissez simplement l'intervalle</strong> où se situe votre note. Les coefficients sont <strong>optionnels</strong>.</p>
                 </div>
 
                 <div class="bulletin-dropzone" id="bulletin-dropzone" role="button" tabindex="0">
@@ -138,9 +212,17 @@
                   <button type="button" class="st-btn-outline" id="import-bulletin-btn">Choisir un fichier</button>
                 </div>
 
+                <div class="grade-mode-bar">
+                  <div class="grade-mode-switch" role="group" aria-label="Mode de saisie des notes">
+                    <button type="button" class="grade-mode-btn active" id="grade-mode-exact" data-grade-mode="exact">Note exacte (/20)</button>
+                    <button type="button" class="grade-mode-btn" id="grade-mode-interval" data-grade-mode="interval">Choisir un intervalle (note estimée)</button>
+                  </div>
+                  <span class="grade-mode-hint">Les coefficients sont facultatifs (par défaut : 1).</span>
+                </div>
+
                 <div class="wizard-bulletin-bar">
                   <div>
-                    <strong>Moyenne pondérée calculée :</strong>
+                    <strong>Moyenne calculée :</strong>
                     <span class="live-avg-badge" id="wizard-live-avg">— / 20</span>
                   </div>
                   <button type="button" class="st-btn-outline" id="add-subject-btn">+ Ajouter une matière</button>
@@ -151,8 +233,8 @@
                     <thead>
                       <tr>
                         <th>Matière</th>
-                        <th>Note /20</th>
-                        <th>Coef</th>
+                        <th id="th-note-col">Note /20</th>
+                        <th>Coef (optionnel)</th>
                         <th>Groupe du bulletin</th>
                         <th></th>
                       </tr>

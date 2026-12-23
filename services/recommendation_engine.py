@@ -85,24 +85,26 @@ POLE_LABELS: dict[str, str] = {
 }
 
 SUBJECT_POLE_RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("info_tech", ("informatique", "algorithmique", "computer", "ict", "tic", "reseau", "programmation", "logiciel", "bureautique", "technologie")),
+    ("info_tech", ("informatique", "algorithmique", "computer", "ict", "tic", "reseau", "programmation", "logiciel", "bureautique", "technologie", "systemes")),
     ("math_phys", ("mathematique", "maths", "math", "physique", "pct", "sciences physiques", "further math", "statistique")),
-    ("bio_chimie", ("svt", "biologie", "biology", "chimie", "chemistry", "sante", "securite", "hygiene", "agronom", "geologie")),
+    ("bio_chimie", ("svt", "biologie", "biology", "chimie", "chemistry", "sante", "securite", "hygiene", "agronom", "geologie", "geology", "nutrition", "puericulture", "food science", "microbiologie", "biochimie")),
     ("pratique_pro", (
         "travaux pratiques", "tp", "dessin technique", "mecanique", "electrotechnique", "electronique",
         "topographie", "sols et materiaux", "batiment", "genie civil", "metier et formation", "couture",
         "coupe", "dessin de mode", "textile", "atelier", "construction", "fabrication", "travail manuel",
-        "electricite", "maintenance", "froid", "soudure",
+        "electricite", "maintenance", "froid", "climatisation", "soudure", "automobile", "menuiserie",
+        "bois", "metallique", "building", "woodwork", "metalwork", "economie sociale", "economie familiale",
+        "home economics", "hotellerie", "cuisine", "restauration", "habillement",
     )),
     ("eco_gestion", (
         "comptabilite", "accounting", "gestion", "economie", "economics", "commerce", "fiscalite",
-        "finance", "marketing", "droit", "management", "bureautique", "communication administrative",
-        "action commerciale", "organisation", "entrepreneuriat",
+        "finance", "marketing", "droit", "law", "management", "secretariat", "communication administrative",
+        "action commerciale", "organisation", "entrepreneuriat", "sciences sociales", "office practice",
     )),
     ("langues_lettres", (
-        "francais", "french", "anglais", "english", "litterature", "literature", "philosophie",
-        "histoire", "history", "geographie", "geography", "allemand", "espagnol", "chinois", "arabe",
-        "ecm", "education a la citoyennete", "langue", "latin",
+        "francais", "french", "anglais", "english", "litterature", "literature", "philosophie", "philosophy",
+        "histoire", "history", "geographie", "geography", "allemand", "espagnol", "chinois", "arabe", "italien",
+        "ecm", "education a la citoyennete", "langue", "latin", "grec", "religious",
     )),
     ("arts_divers", ("eps", "sport", "education physique", "musique", "arts plastiques", "dessin", "theatre")),
 )
@@ -278,7 +280,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Tech & Numérique",
         "cycles": "BTS/HND (2 ans) · Licence Pro (3 ans) · Cycle Ingénieur / CPGE (5 ans)",
         "pole_weights": {"info_tech": 0.45, "math_phys": 0.35, "pratique_pro": 0.12, "langues_lettres": 0.08},
-        "preferred_series": ("C", "TI", "D", "E", "F2", "F3", "GCE"),
+        "preferred_series": ("C", "TI", "D", "E", "S", "F2", "F3", "S1", "S3", "GCE", "TVEE"),
         "hard_min_avg": 9.5,
         "employability_score": 94,
         "demand_label": "Très forte demande",
@@ -302,7 +304,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Santé & Biomédical",
         "cycles": "IDE / BTS-HND Santé (3 ans) · Licence Biomédicale · Doctorat Médecine/Pharmacie (7 ans)",
         "pole_weights": {"bio_chimie": 0.55, "math_phys": 0.20, "pratique_pro": 0.15, "langues_lettres": 0.10},
-        "preferred_series": ("D", "C", "F8", "GCE"),
+        "preferred_series": ("D", "C", "S", "F7", "F8", "ESF", "S2", "S4", "S5", "GCE"),
         "hard_min_avg": 10.0,
         "employability_score": 91,
         "demand_label": "Très forte demande",
@@ -326,7 +328,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "BTP & Construction",
         "cycles": "BTS/DUT BTP (2 ans) · Licence Pro · Ingénieur Travaux / Génie Civil (5 ans)",
         "pole_weights": {"pratique_pro": 0.42, "math_phys": 0.38, "info_tech": 0.12, "langues_lettres": 0.08},
-        "preferred_series": ("F4", "C", "E", "D", "GCE"),
+        "preferred_series": ("F4", "C", "E", "D", "S", "CMA", "S1", "S3", "TVEE", "GCE"),
         "hard_min_avg": 9.0,
         "employability_score": 88,
         "demand_label": "Forte demande",
@@ -350,7 +352,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Industrie & Énergie",
         "cycles": "CQP/DQP · BTS/HND/DUT (2 ans) · Licence Pro · Cycle Ingénieur (5 ans)",
         "pole_weights": {"pratique_pro": 0.45, "math_phys": 0.35, "info_tech": 0.15, "langues_lettres": 0.05},
-        "preferred_series": ("F1", "F2", "F3", "E", "C", "D", "GCE"),
+        "preferred_series": ("F1", "F2", "F3", "F5", "F6", "E", "C", "D", "S", "MA", "MAVELEC", "MEM", "MISE", "CMA", "S1", "S3", "TVEE", "GCE"),
         "hard_min_avg": 8.5,
         "employability_score": 87,
         "demand_label": "Forte demande",
@@ -374,7 +376,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Finance & Gestion",
         "cycles": "BTS/HND (2 ans) · Licence Pro (3 ans) · Master / ESSEC / MBA (5 ans)",
         "pole_weights": {"eco_gestion": 0.50, "math_phys": 0.25, "langues_lettres": 0.15, "info_tech": 0.10},
-        "preferred_series": ("CG", "FIG", "ACC", "G", "C", "D", "A4", "GCE"),
+        "preferred_series": ("CG", "G2", "FIG", "ACC", "G3", "ACA", "G1", "B", "SES", "C", "D", "S", "A3", "A4", "C1", "C2", "C3", "GCE"),
         "hard_min_avg": 9.5,
         "employability_score": 85,
         "demand_label": "Demande soutenue",
@@ -398,7 +400,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Logistique & Commerce Int.",
         "cycles": "BTS/HND (2 ans) · Licence Pro (3 ans) · Master Logistique (5 ans)",
         "pole_weights": {"eco_gestion": 0.45, "langues_lettres": 0.25, "math_phys": 0.15, "pratique_pro": 0.15},
-        "preferred_series": ("ACC", "ACA", "CG", "A4", "D", "C", "GCE"),
+        "preferred_series": ("ACC", "ACA", "CG", "G1", "G2", "G3", "B", "SES", "A1", "A2", "A3", "A4", "A5", "ABI", "D", "C", "S", "C1", "C2", "C3", "GCE"),
         "hard_min_avg": 9.0,
         "employability_score": 86,
         "demand_label": "Forte demande (Douala/Kribi)",
@@ -422,7 +424,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Droit & Administration",
         "cycles": "Licence Droit/Sc.Po (3 ans) · Master (5 ans) · Concours ENAM / IRIC / Barreau",
         "pole_weights": {"langues_lettres": 0.60, "eco_gestion": 0.25, "math_phys": 0.05, "pratique_pro": 0.10},
-        "preferred_series": ("A4", "ACA", "CG", "D", "C", "GCE"),
+        "preferred_series": ("A1", "A2", "A3", "A4", "A5", "ABI", "B", "SES", "ACA", "G1", "CG", "D", "C", "S", "C1", "C2", "GCE"),
         "hard_min_avg": 9.5,
         "employability_score": 76,
         "demand_label": "Sélective (concours/spécialisation)",
@@ -446,7 +448,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Agro-Industrie & Environnement",
         "cycles": "BTS Agro (2 ans) · Licence Pro · Ingénieur Agronome / Agro-industriel (5 ans)",
         "pole_weights": {"bio_chimie": 0.45, "pratique_pro": 0.30, "math_phys": 0.15, "eco_gestion": 0.10},
-        "preferred_series": ("D", "C", "F5", "GCE"),
+        "preferred_series": ("D", "C", "S", "F5", "F6", "F7", "S2", "S4", "S5", "GCE"),
         "hard_min_avg": 9.0,
         "employability_score": 84,
         "demand_label": "Forte croissance (agritech & agro-industrie)",
@@ -470,7 +472,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Communication & Marketing",
         "cycles": "BTS/HND (2 ans) · Licence Pro (3 ans) · ESSTIC / Master Communication (5 ans)",
         "pole_weights": {"langues_lettres": 0.45, "eco_gestion": 0.30, "info_tech": 0.15, "arts_divers": 0.10},
-        "preferred_series": ("A4", "ACC", "ACA", "CG", "TI", "D", "GCE"),
+        "preferred_series": ("A1", "A2", "A3", "A4", "A5", "ABI", "B", "SES", "ACC", "ACA", "CG", "G1", "G2", "G3", "TI", "D", "C1", "C2", "C3", "GCE"),
         "hard_min_avg": 9.0,
         "employability_score": 82,
         "demand_label": "Bonne demande (digital & commercial)",
@@ -494,7 +496,7 @@ CURSUS_CATALOG: list[dict[str, Any]] = [
         "domaine_court": "Hôtellerie, Mode & Créativité",
         "cycles": "CAP/CQP/DQP · BTS/HND (2 ans) · Licence Pro Tourisme / Mode / Beaux-Arts (3 ans)",
         "pole_weights": {"pratique_pro": 0.45, "arts_divers": 0.25, "langues_lettres": 0.20, "eco_gestion": 0.10},
-        "preferred_series": ("IH", "ESF", "A4", "ACC", "ACA", "GCE"),
+        "preferred_series": ("IH", "ESF", "HO", "HOT", "A1", "A2", "A4", "A5", "ABI", "ACC", "ACA", "TVEE", "GCE"),
         "hard_min_avg": 8.0,
         "employability_score": 80,
         "demand_label": "Forte employabilité pratique & auto-emploi",
@@ -765,10 +767,14 @@ class AcademicRecommendationEngine:
             except (TypeError, ValueError):
                 continue
             note = max(0.0, min(20.0, note))
-            try:
-                coef = float(str(item.get("coef", 1)).replace(",", "."))
-            except (TypeError, ValueError):
+            raw_coef = item.get("coef")
+            if raw_coef in (None, ""):
                 coef = 1.0
+            else:
+                try:
+                    coef = float(str(raw_coef).replace(",", "."))
+                except (TypeError, ValueError):
+                    coef = 1.0
             coef = max(0.5, min(12.0, coef))
             groupe = str(item.get("groupe") or "Général").strip() or "Général"
             pole = _classify_subject_pole(matiere, groupe)
@@ -1099,10 +1105,11 @@ class AcademicRecommendationEngine:
                         key_evidence_poles.append(f"{POLE_LABELS[p_key].split('(')[0].strip()} ({p_avg}/20)")
             pole_score_20 = (weighted_pole_sum / total_w) if total_w > 0 else eff_avg
 
-            # Bonus/malus symbolique d'éligibilité série (Hard + Soft Rules)
+            # Bonus/malus symbolique d'éligibilité série (Hard + Soft Rules par tokens exacts)
             series_fit = 0.0
             if series_upper:
-                if any(s_code in series_upper for s_code in cursus["preferred_series"]):
+                series_tokens = set(re.findall(r"[A-Z0-9]+", series_upper))
+                if any(s_code in series_tokens for s_code in cursus["preferred_series"]):
                     series_fit = 8.0
                 else:
                     series_fit = -6.0

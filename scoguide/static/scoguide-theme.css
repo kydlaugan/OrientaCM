@@ -382,6 +382,18 @@ body {
 /* ==========================================================================
    1. MASTHEAD & SECONDARY EDITORIAL NAV (Aéré + Couleurs Logo)
    ========================================================================== */
+html.landing-active {
+  height: auto !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  scroll-behavior: smooth;
+}
+
+body.landing-active {
+  height: auto !important;
+  overflow: visible !important;
+}
+
 .landing-screen,
 .lp-main,
 .public-page {
@@ -392,12 +404,13 @@ body {
 .landing-screen {
   background: var(--st-surface) !important;
   color: var(--st-on-surface) !important;
+  overflow: visible !important;
 }
 
 .im-header.st-masthead {
-  position: sticky;
-  top: 0;
-  z-index: 40;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 60 !important;
   width: 100%;
   background: var(--st-surface-lowest) !important;
   border-bottom: 1px solid var(--st-outline-variant) !important;
@@ -405,18 +418,142 @@ body {
   box-shadow: none !important;
   padding: 0 !important;
   height: auto !important;
+  transition: box-shadow 160ms ease-out;
+}
+
+.im-header.st-masthead.is-scrolled {
+  box-shadow: none !important;
+  border-bottom-color: var(--st-outline-variant) !important;
+}
+
+.st-scroll-progress-track {
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+  position: relative;
+}
+
+.st-scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--st-primary);
+  transition: width 80ms linear;
+  will-change: width;
+}
+
+/* Dock flottant global (WhatsApp + Scroll avec progression, sans ombre) */
+.st-floating-dock {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-floating-dock.chat-offset {
+  bottom: 102px;
+}
+
+.st-whatsapp-fab {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  background: #25d366;
+  color: #ffffff;
+  border: 1px solid #1eb958;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+.st-whatsapp-fab:hover {
+  background: #1ebe5d;
+  color: #ffffff;
+  box-shadow: none !important;
+}
+
+.st-scroll-fab {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--st-primary);
+  color: #ffffff;
+  border: none;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+.st-scroll-fab:hover {
+  background: var(--st-primary-container);
+  box-shadow: none !important;
+}
+
+.st-scroll-fab-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.st-scroll-fab-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2.5;
+}
+
+.st-scroll-fab-ring-fg {
+  fill: none;
+  stroke: var(--st-gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 131.95;
+  stroke-dashoffset: 131.95;
+  transition: stroke-dashoffset 80ms linear;
+}
+
+.st-scroll-fab .material-symbols-outlined {
+  position: relative;
+  z-index: 1;
+  font-size: 21px;
+  color: #ffffff;
+  transition: transform 200ms ease-out;
+}
+
+.st-scroll-fab[data-dir="up"] .material-symbols-outlined {
+  transform: rotate(180deg);
 }
 
 .st-masthead-top {
   max-width: 1536px;
   width: 100%;
   margin: 0 auto;
-  padding: 16px 32px;
+  padding: 14px 32px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+
+.st-masthead-nav {
+  flex: 1 1 auto;
+  justify-content: center;
 }
 
 .st-brand {
@@ -570,6 +707,11 @@ body {
   border-bottom-color: var(--st-gold) !important;
   background: transparent !important;
   font-weight: 700 !important;
+}
+
+.im-nav-link.active::after {
+  display: none !important;
+  content: none !important;
 }
 
 .st-nav-ticker {
@@ -1620,7 +1762,96 @@ body {
   color: var(--st-on-primary) !important;
 }
 
-.im-page-hero .im-filter-bar {
+.im-quick-filter-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.im-quick-filter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.im-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.im-hero-metric {
+  background: var(--st-surface);
+  border: 1px solid var(--st-outline-variant);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.im-hero-metric strong {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--st-primary);
+  line-height: 1.2;
+}
+
+.im-hero-metric span {
+  font-size: 12px;
+  color: var(--st-on-surface-variant);
+  font-weight: 500;
+}
+
+.im-page-hero-aside {
+  background: var(--st-surface);
+  border: 1px solid var(--st-outline-variant);
+  border-top: 3px solid var(--st-gold);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.im-page-hero-aside h2 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--st-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.im-page-hero-aside p {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  color: var(--st-on-surface-variant) !important;
+  margin: 0;
+}
+
+.im-page-hero-aside-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.im-catalog-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.im-catalog-controls .im-filter-bar {
+  width: 100%;
+  margin-top: 0 !important;
+}
+
+.im-page-hero .im-filter-bar,
+.im-catalogue .im-filter-bar {
   background: var(--st-surface-lowest) !important;
   border: 1px solid var(--st-outline-variant) !important;
   border-radius: var(--radius-md) !important;
@@ -1632,18 +1863,22 @@ body {
   gap: 10px !important;
 }
 
-.im-page-hero .im-filter-bar .im-search-field {
+.im-page-hero .im-filter-bar .im-search-field,
+.im-catalogue .im-filter-bar .im-search-field {
   flex: 1.5 1 0 !important;
   min-width: 180px !important;
 }
 
-.im-page-hero .im-filter-bar .im-select {
+.im-page-hero .im-filter-bar .im-select,
+.im-catalogue .im-filter-bar .im-select {
   flex: 1 1 0 !important;
   min-width: 0 !important;
 }
 
 .im-page-hero .im-filter-bar .im-cat-pills,
-.im-page-hero .im-filter-bar .st-btn-outline {
+.im-page-hero .im-filter-bar .st-btn-outline,
+.im-catalogue .im-filter-bar .im-cat-pills,
+.im-catalogue .im-filter-bar .st-btn-outline {
   flex-shrink: 0 !important;
   white-space: nowrap !important;
 }
@@ -2758,27 +2993,48 @@ body {
 }
 
 #app-shell.guest-chat-mode .topbar {
+  height: auto !important;
+  min-height: 68px !important;
+  padding-top: 14px !important;
+  padding-bottom: 16px !important;
   padding-left: max(32px, calc((100% - 1536px) / 2 + 32px)) !important;
   padding-right: max(32px, calc((100% - 1536px) / 2 + 32px)) !important;
   border-top: 3px solid var(--st-gold) !important;
   border-bottom: 1px solid var(--st-outline-variant) !important;
+  gap: 20px !important;
+  justify-content: space-between !important;
+}
+
+#app-shell.guest-chat-mode #sidebar-open-btn,
+#app-shell.guest-chat-mode #topbar-reset-btn {
+  display: none !important;
+}
+
+#app-shell.guest-chat-mode .topbar-left,
+#app-shell.guest-chat-mode .topbar-right {
+  flex: 0 0 auto !important;
+  gap: 10px !important;
 }
 
 #app-shell.guest-chat-mode .topbar-auth-btn {
+  padding: 9px 18px !important;
   border-radius: var(--radius-sm) !important;
   border: 1px solid var(--st-outline-variant) !important;
+  background: var(--st-surface-lowest) !important;
   color: var(--st-primary) !important;
+  font-size: 14px !important;
   font-weight: 500 !important;
+  line-height: 20px !important;
 }
 
 #app-shell.guest-chat-mode .topbar-guest-nav .im-nav-link {
   color: var(--st-on-surface-variant) !important;
-  font-size: 13.5px !important;
+  font-size: 13px !important;
   font-weight: 500 !important;
   background: transparent !important;
   border-radius: 0 !important;
   border-bottom: 2px solid transparent !important;
-  padding: 4px 0 !important;
+  padding: 3px 0 5px !important;
 }
 
 #app-shell.guest-chat-mode .topbar-guest-nav .im-nav-link:hover {
@@ -3588,13 +3844,15 @@ body {
 @media (max-width: 1024px) {
   .st-hero-grid,
   .st-split-5-7,
-  .st-profile-grid {
+  .st-profile-grid,
+  .im-page-hero-expanded {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 20px;
   }
   .explorer-filters,
   .explorer-filters-ipes,
-  .im-page-hero .im-filter-bar {
+  .im-page-hero .im-filter-bar,
+  .im-catalogue .im-filter-bar {
     flex-wrap: wrap !important;
   }
   .explorer-filters .filter-pills {
@@ -3621,9 +3879,6 @@ body {
   .st-hero {
     padding: 40px 0 52px;
   }
-  .st-subsystem-toggle {
-    display: none;
-  }
   .st-orientator-fields,
   .st-guest-results,
   .st-pillars-grid,
@@ -3637,7 +3892,8 @@ body {
   .im-cards-grid {
     grid-template-columns: 1fr;
   }
-  .st-fiche-kpis {
+  .st-fiche-kpis,
+  .im-hero-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .st-fiche-grid-2 {

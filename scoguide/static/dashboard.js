@@ -192,7 +192,7 @@
     landing: "ScoGuide — Orientation Scolaire & Post-Bac au Cameroun",
     dashboard: "Mon Tableau de Bord — ScoGuide",
     onboarding: "Mon Bilan d'Orientation — ScoGuide",
-    chat: "Assistant IA d'Orientation — ScoGuide",
+    chat: "Assistant d'Orientation — ScoGuide",
     explorer: "Universités d'État & IPES MINESUP — ScoGuide",
     "universites-etat": "Universités d'État — ScoGuide",
     "universites-privees": "Universités privées — ScoGuide",
@@ -200,7 +200,7 @@
     concours: "Grands Concours Nationaux — ScoGuide",
     profile: "Mon Profil & Compte — ScoGuide",
     admin: "Tableau de bord Administrateur — ScoGuide",
-    "admin-rag": "Base RAG & Indexation IA — ScoGuide",
+    "admin-rag": "Base de connaissances & Indexation — ScoGuide",
   };
 
   function resolveRouteFromPath(pathname) {
@@ -311,6 +311,7 @@
     syncPublicHeaderNav(page);
     syncBrowserUrl(page, pushState);
     window.scrollTo({ top: 0, behavior: "instant" });
+    window.requestAnimationFrame(updateLandingScrollUi);
 
     if (page === "explorer") {
       loadPublicExplorerData();
@@ -334,9 +335,8 @@
     if (!currentUser && (isEstabRoute || requested === "concours")) {
       if (isEstabRoute) {
         pubExpCategory = requested === "universites-privees" ? "private" : requested === "ipes" ? "ipes" : "public";
-        document.querySelectorAll("#pub-exp-cat-pills .im-pill-tab").forEach((b) => {
-          b.classList.toggle("active", b.getAttribute("data-pub-cat") === pubExpCategory);
-        });
+        const catSel = document.getElementById("pub-exp-cat-select");
+        if (catSel) catSel.value = pubExpCategory;
         showPublicPage("explorer", { pushState });
       } else {
         showPublicPage("concours", { pushState });
@@ -348,6 +348,7 @@
     appShell.classList.remove("hidden");
     document.documentElement.classList.remove("landing-active");
     document.body.classList.remove("landing-active");
+    window.requestAnimationFrame(updateLandingScrollUi);
 
     updateGuestIndicators();
     switchView(requested, { pushState });
@@ -473,14 +474,14 @@
     const VIEW_HEADINGS = {
       dashboard: "Tableau de bord",
       onboarding: "Mon bilan d'orientation",
-      chat: "Assistant IA",
+      chat: "Assistant d'orientation",
       "universites-etat": "Universités d'État",
       "universites-privees": "Universités privées",
       ipes: "IPES agréés MINESUP",
       concours: "Concours nationaux",
       profile: "Mon profil",
       admin: "Administration Plateforme",
-      "admin-rag": "Base RAG & Indexation IA",
+      "admin-rag": "Base de connaissances",
     };
     const topbarHeading = document.getElementById("topbar-view-heading");
     if (topbarHeading) {
@@ -511,6 +512,7 @@
     } else if (viewName === "concours" && !concoursLoaded) {
       loadConcoursData("");
     }
+    window.requestAnimationFrame(updateLandingScrollUi);
   }
 
   function switchDashTab(tabName) {
@@ -1268,7 +1270,7 @@
           ${(c.justifications || []).map((j) => `<li>${esc(j)}</li>`).join("")}
         </ul>
         <div class="inst-actions">
-          <button type="button" class="btn-primary-sg cursus-chat-btn">Approfondir dans le Chat IA</button>
+          <button type="button" class="btn-primary-sg cursus-chat-btn">Approfondir avec le conseiller</button>
         </div>
       `;
       card.querySelector(".cursus-chat-btn").addEventListener("click", () => {
@@ -1330,7 +1332,7 @@
         </div>
         <div class="inst-actions">
           ${inst.ipes_id ? `<button type="button" class="btn-outline-sg inst-fiche-btn">Fiche officielle</button>` : ""}
-          <button type="button" class="btn-primary-sg inst-chat-btn" style="padding:7px 13px;font-size:12.5px;">Demander à l'IA</button>
+          <button type="button" class="btn-primary-sg inst-chat-btn" style="padding:7px 13px;font-size:12.5px;">Poser une question</button>
         </div>
       `;
       const ficheBtn = card.querySelector(".inst-fiche-btn");
@@ -1488,7 +1490,7 @@
       ${schools ? `<div class="modal-section"><h4>Grandes Écoles &amp; Instituts (${(u.grandes_ecoles_instituts || []).length})</h4><ul class="xai-justifications">${schools}</ul></div>` : ""}
       ${facs ? `<div class="modal-section"><h4>Facultés (${(u.facultes || []).length})</h4><ul class="xai-justifications">${facs}</ul></div>` : ""}
       <div class="modal-section" style="padding-top:14px;border-top:1px solid var(--st-outline-variant);display:flex;justify-content:flex-end;">
-        <button type="button" class="st-btn-primary" id="modal-univ-ask-btn">Poser une question sur ${esc(u.sigle || u.nom)} à l'IA</button>
+        <button type="button" class="st-btn-primary" id="modal-univ-ask-btn">Poser une question sur ${esc(u.sigle || u.nom)}</button>
       </div>
     `;
     modal.classList.remove("hidden");
@@ -1537,7 +1539,7 @@
       </div>
       <div class="im-card-foot">
         <button type="button" class="im-foot-link exp-fiche-btn">Voir la fiche</button>
-        <button type="button" class="im-foot-cta exp-chat-btn">Demander à l'IA</button>
+        <button type="button" class="im-foot-cta exp-chat-btn">En savoir plus</button>
       </div>
     `;
     card.querySelector(".exp-fiche-btn").addEventListener("click", () => openUniversityDetailModal(u));
@@ -1585,7 +1587,7 @@
       </div>
       <div class="im-card-foot">
         <button type="button" class="im-foot-link exp-fiche-btn">Fiche officielle</button>
-        <button type="button" class="im-foot-cta exp-chat-btn">Demander à l'IA</button>
+        <button type="button" class="im-foot-cta exp-chat-btn">En savoir plus</button>
       </div>
     `;
     card.querySelector(".exp-fiche-btn").addEventListener("click", () => {
@@ -1608,12 +1610,12 @@
         <span class="im-page-kicker">Recherche web temps réel disponible</span>
         <h3>Aucun résultat stocké en base pour ${safeQ}</h3>
         <p>
-          Ce ${esc(kindLabel)} n'est pas encore enregistré dans notre base locale, mais <strong>l'Assistant IA ScoGuide peut lancer une recherche web en direct</strong> (arrêtés officiels, conditions, dates et pièces).
-          <strong>Souhaites-tu continuer la discussion avec l'Assistant IA ?</strong>
+          Ce ${esc(kindLabel)} n'est pas encore enregistré dans notre base locale, mais <strong>le conseiller ScoGuide peut lancer une recherche web en direct</strong> (arrêtés officiels, conditions, dates et pièces).
+          <strong>Souhaites-tu continuer la discussion ?</strong>
         </p>
       </div>
       <div class="im-handoff-actions">
-        <button type="button" class="im-btn-pill-primary handoff-go-btn">Oui, continuer avec l'Assistant IA &rarr;</button>
+        <button type="button" class="im-btn-pill-primary handoff-go-btn">Oui, continuer la discussion &rarr;</button>
         <button type="button" class="im-btn-ghost handoff-reset-btn">Modifier ma recherche</button>
       </div>
     `;
@@ -1702,7 +1704,7 @@
       ${c.pieces_cles ? `<div class="modal-section"><h4>Pièces clés du dossier</h4><p>${esc(c.pieces_cles)}</p></div>` : ""}
       ${safeSrc ? `<div class="modal-section"><p><strong>Source officielle :</strong> <a class="modal-link" href="${esc(safeSrc)}" target="_blank" rel="noopener noreferrer">${esc(safeSrc)}</a></p></div>` : ""}
       <div class="modal-section" style="padding-top:14px;border-top:1px solid var(--st-outline-variant);display:flex;justify-content:flex-end;">
-        <button type="button" class="st-btn-primary" id="modal-conc-ask-btn">Préparer ce concours avec l'IA</button>
+        <button type="button" class="st-btn-primary" id="modal-conc-ask-btn">Préparer ce concours</button>
       </div>
     `;
     modal.classList.remove("hidden");
@@ -1751,7 +1753,7 @@
       </div>
       <div class="im-card-foot">
         <button type="button" class="im-foot-link conc-detail-btn">Voir détails</button>
-        <button type="button" class="im-foot-cta conc-chat-btn">Préparer (IA)</button>
+        <button type="button" class="im-foot-cta conc-chat-btn">Préparer</button>
       </div>
     `;
     card.querySelector(".conc-detail-btn").addEventListener("click", () => openConcoursDetailModal(c));
@@ -1850,7 +1852,7 @@
       </div>
       ${tracks.length ? `<div class="modal-section"><h4>Filières &amp; points forts</h4><ul class="xai-justifications">${tracks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
       <div class="modal-section" style="padding-top:14px;border-top:1px solid var(--st-outline-variant);display:flex;justify-content:flex-end;">
-        <button type="button" class="st-btn-primary" id="modal-univ-ask-btn">Poser une question sur cet établissement à l'IA</button>
+        <button type="button" class="st-btn-primary" id="modal-univ-ask-btn">Poser une question sur cet établissement</button>
       </div>
     `;
     modal.classList.remove("hidden");
@@ -1900,7 +1902,7 @@
       </div>
       <div class="im-card-foot">
         <button type="button" class="im-foot-link exp-fiche-btn">Voir la fiche</button>
-        <button type="button" class="im-foot-cta exp-chat-btn">Demander à l'IA</button>
+        <button type="button" class="im-foot-cta exp-chat-btn">En savoir plus</button>
       </div>
     `;
     card.querySelector(".exp-fiche-btn").addEventListener("click", () => openPrivateUniversityDetailModal(u));
@@ -2162,14 +2164,13 @@
         buildAgentHandoffCard({
           queryText: searchVal || pubConcLevel,
           kindLabel: "concours",
-          subject: `Fais une recherche web actualisée sur le concours « ${searchVal || pubConcLevel} » au Cameroun : conditions d'admission, séries ou diplômes requis, dates d'ouverture 2025-2026, frais et pièces du dossier.`,
+          subject: `Fais une recherche web actualisée sur le concours « ${searchVal || pubConcLevel} » au Cameroun : conditions d'admission, séries ou diplômes requis, dates d'ouverture, frais et pièces du dossier.`,
           onReset: () => {
             const s = document.getElementById("pub-conc-search");
             if (s) s.value = "";
             pubConcLevel = "";
-            document.querySelectorAll("#pub-conc-level-pills .im-pill-tab").forEach((b) => {
-              b.classList.toggle("active", b.getAttribute("data-pub-conc-lvl") === "");
-            });
+            const lvlSel = document.getElementById("pub-conc-level-select");
+            if (lvlSel) lvlSel.value = "";
             loadPublicConcoursData("");
           },
         })
@@ -2679,7 +2680,7 @@
   ["lp-login-btn", "gate-login-btn", "wiz-gate-login-btn", "prof-gate-login-btn"].forEach((id) => {
     document.getElementById(id)?.addEventListener("click", () => window.ScoGuideApp?.openAuthModal("login"));
   });
-  ["lp-register-btn", "lp-cta-register", "lp-mode-register-btn", "lp-footer-register-btn", "lp-final-register-btn", "gate-register-btn", "wiz-gate-register-btn", "prof-gate-register-btn", "banner-register-btn"].forEach((id) => {
+  ["lp-register-btn", "lp-cta-register", "lp-mode-register-btn", "lp-footer-register-btn", "lp-final-register-btn", "gate-register-btn", "wiz-gate-register-btn", "prof-gate-register-btn"].forEach((id) => {
     document.getElementById(id)?.addEventListener("click", () => window.ScoGuideApp?.openAuthModal("register"));
   });
 
@@ -2953,12 +2954,12 @@
       const convsHtml = convs.length
         ? `
           <div class="st-fiche-panel" style="margin-bottom:0;">
-            <strong style="display:block;margin-bottom:8px;color:var(--st-primary);font-size:13.5px;">Discussions IA (${convs.length})</strong>
+            <strong style="display:block;margin-bottom:8px;color:var(--st-primary);font-size:13.5px;">Discussions (${convs.length})</strong>
             <ul class="xai-justifications" id="adm-detail-convs-list" style="margin:0;"></ul>
             <div class="im-pagination-bottom" id="adm-detail-convs-pager"></div>
           </div>
         `
-        : `<p class="inst-desc" style="margin:0;">Aucune discussion enregistrée avec l'Assistant IA.</p>`;
+        : `<p class="inst-desc" style="margin:0;">Aucune discussion enregistrée.</p>`;
 
       bodyEl.innerHTML = bilanHtml + convsHtml;
       renderAdminDetailConvs();
@@ -3849,12 +3850,25 @@
     window.clearTimeout(pubExpSearchTimer);
     pubExpSearchTimer = window.setTimeout(() => loadPublicExplorerData(true), 220);
   });
-  document.getElementById("pub-exp-cat-pills")?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-pub-cat]");
-    if (!btn) return;
-    pubExpCategory = btn.getAttribute("data-pub-cat") || "public";
-    document.querySelectorAll("#pub-exp-cat-pills .im-pill-tab").forEach((b) => b.classList.toggle("active", b === btn));
+  document.getElementById("pub-exp-cat-select")?.addEventListener("change", (e) => {
+    pubExpCategory = e.target.value || "public";
     loadPublicExplorerData(true);
+  });
+  document.getElementById("pub-exp-scroll-catalog-btn")?.addEventListener("click", () => {
+    document.getElementById("pub-exp-catalogue-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.querySelectorAll("[data-exp-quick-q]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const q = btn.getAttribute("data-exp-quick-q") || "";
+      const cat = btn.getAttribute("data-exp-quick-cat") || "ipes";
+      pubExpCategory = cat;
+      const catSel = document.getElementById("pub-exp-cat-select");
+      if (catSel) catSel.value = cat;
+      const searchEl = document.getElementById("pub-exp-search");
+      if (searchEl) searchEl.value = q;
+      loadPublicExplorerData(true);
+      document.getElementById("pub-exp-catalogue-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
   document.getElementById("pub-exp-reset-btn")?.addEventListener("click", () => {
     ["pub-exp-search", "pub-exp-region", "pub-exp-univ-jump", "pub-exp-domain", "pub-exp-diploma", "pub-exp-lang"].forEach((id) => {
@@ -3864,11 +3878,23 @@
     loadPublicExplorerData(true);
   });
 
-  document.getElementById("pub-conc-level-pills")?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-pub-conc-lvl]");
-    if (!btn) return;
-    document.querySelectorAll("#pub-conc-level-pills .im-pill-tab").forEach((b) => b.classList.toggle("active", b === btn));
-    loadPublicConcoursData(btn.getAttribute("data-pub-conc-lvl") || "");
+  document.getElementById("pub-conc-level-select")?.addEventListener("change", (e) => {
+    loadPublicConcoursData(e.target.value || "");
+  });
+  document.getElementById("pub-conc-scroll-catalog-btn")?.addEventListener("click", () => {
+    document.getElementById("pub-conc-catalogue-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.querySelectorAll("[data-conc-quick-q]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const q = btn.getAttribute("data-conc-quick-q") || "";
+      const lvl = btn.getAttribute("data-conc-quick-lvl") || "";
+      const s = document.getElementById("pub-conc-search");
+      if (s) s.value = q;
+      const lvlSel = document.getElementById("pub-conc-level-select");
+      if (lvlSel) lvlSel.value = lvl;
+      loadPublicConcoursData(lvl);
+      document.getElementById("pub-conc-catalogue-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
   document.getElementById("pub-conc-search")?.addEventListener("input", () => {
     pubConcPage = 1;
@@ -4061,17 +4087,36 @@
     document.getElementById(id)?.addEventListener("change", renderGuestOrientator);
   });
 
+  const SUBSYS_SERIES_OPTIONS = {
+    FR: [
+      { value: "C", label: "Bac C (Maths / Physique)" },
+      { value: "D", label: "Bac D (SVT / Chimie)" },
+      { value: "A4", label: "Bac A4 (Lettres / Langues)" },
+      { value: "TI", label: "Bac TI (Tech. Info)" },
+    ],
+    EN: [
+      { value: "GCE-SCI", label: "GCE A-Level Sciences" },
+      { value: "GCE-ART", label: "GCE A-Level Arts" },
+    ],
+  };
+
+  function applyGuestSubsystemFilter(sys) {
+    const mode = sys === "EN" ? "EN" : "FR";
+    document.querySelectorAll("[data-st-subsys]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-st-subsys") === mode);
+    });
+    const serieEl = document.getElementById("guest-serie");
+    if (serieEl) {
+      const opts = SUBSYS_SERIES_OPTIONS[mode];
+      serieEl.innerHTML = opts.map((o) => `<option value="${o.value}">${esc(o.label)}</option>`).join("");
+      serieEl.value = opts[0].value;
+      renderGuestOrientator();
+    }
+  }
+
   document.querySelectorAll("[data-st-subsys]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const sys = btn.getAttribute("data-st-subsys");
-      document.querySelectorAll("[data-st-subsys]").forEach((b) => {
-        b.classList.toggle("active", b === btn);
-      });
-      const serieEl = document.getElementById("guest-serie");
-      if (serieEl) {
-        serieEl.value = sys === "EN" ? "GCE-SCI" : "C";
-        renderGuestOrientator();
-      }
+      applyGuestSubsystemFilter(btn.getAttribute("data-st-subsys") || "FR");
     });
   });
 
@@ -4090,7 +4135,107 @@
     });
   });
 
-  renderGuestOrientator();
+  // ---------------------------------------------------------------------------
+  // Global Scroll Progress (Navbar + Floating Button on ALL Pages & Dashboards)
+  // ---------------------------------------------------------------------------
+  let scrollUiTicking = false;
+  const SCROLL_FAB_CIRCUMFERENCE = 2 * Math.PI * 21;
+
+  function getActiveScrollTarget() {
+    const isLandingVisible = landingScreen && !landingScreen.classList.contains("hidden");
+    if (isLandingVisible) {
+      return { type: "window", el: document.documentElement };
+    }
+    if (activeView === "chat") {
+      const chatScroll = document.getElementById("chat-scroll");
+      if (chatScroll) return { type: "element", el: chatScroll };
+    }
+    const activeWorkspace = document.querySelector(".workspace-view:not(.hidden)");
+    if (activeWorkspace) {
+      return { type: "element", el: activeWorkspace };
+    }
+    return { type: "window", el: document.documentElement };
+  }
+
+  function updateLandingScrollUi() {
+    scrollUiTicking = false;
+    const progressEl = document.getElementById("lp-scroll-progress");
+    const fabEl = document.getElementById("lp-scroll-fab");
+    const fabRingEl = document.getElementById("lp-scroll-fab-progress");
+    const dockEl = document.getElementById("sg-floating-dock");
+    const headerEl = document.querySelector(".im-header.st-masthead");
+    const isLandingVisible = landingScreen && !landingScreen.classList.contains("hidden");
+
+    if (dockEl) {
+      dockEl.classList.toggle("chat-offset", !isLandingVisible && activeView === "chat");
+    }
+
+    const target = getActiveScrollTarget();
+    let scrollTop = 0;
+    let maxScroll = 0;
+    if (target.type === "window") {
+      const docEl = document.documentElement;
+      scrollTop = window.scrollY || docEl.scrollTop || 0;
+      maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+    } else if (target.el) {
+      scrollTop = target.el.scrollTop || 0;
+      maxScroll = Math.max(0, target.el.scrollHeight - target.el.clientHeight);
+    }
+
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+
+    if (progressEl) {
+      progressEl.style.width = isLandingVisible ? `${(ratio * 100).toFixed(2)}%` : "0%";
+    }
+    if (fabRingEl) {
+      const offset = SCROLL_FAB_CIRCUMFERENCE * (1 - ratio);
+      fabRingEl.style.strokeDashoffset = offset.toFixed(2);
+    }
+    if (headerEl) {
+      headerEl.classList.toggle("is-scrolled", isLandingVisible && scrollTop > 8);
+    }
+
+    if (fabEl) {
+      const goUp = ratio >= 0.45;
+      const dir = goUp ? "up" : "down";
+      const lbl = goUp ? "Remonter en haut de la page" : "Descendre en bas de la page";
+      fabEl.setAttribute("data-dir", dir);
+      fabEl.setAttribute("aria-label", lbl);
+      fabEl.setAttribute("title", lbl);
+    }
+  }
+
+  function scheduleLandingScrollUi() {
+    if (!scrollUiTicking) {
+      scrollUiTicking = true;
+      window.requestAnimationFrame(updateLandingScrollUi);
+    }
+  }
+
+  window.addEventListener("scroll", scheduleLandingScrollUi, { passive: true });
+  window.addEventListener("resize", scheduleLandingScrollUi, { passive: true });
+  document.querySelectorAll(".workspace-view, #chat-scroll").forEach((el) => {
+    el.addEventListener("scroll", scheduleLandingScrollUi, { passive: true });
+  });
+
+  document.getElementById("lp-scroll-fab")?.addEventListener("click", () => {
+    const fabEl = document.getElementById("lp-scroll-fab");
+    const dir = fabEl?.getAttribute("data-dir") || "down";
+    const target = getActiveScrollTarget();
+    if (target.type === "window") {
+      window.scrollTo({
+        top: dir === "up" ? 0 : document.documentElement.scrollHeight,
+        behavior: "smooth",
+      });
+    } else if (target.el) {
+      target.el.scrollTo({
+        top: dir === "up" ? 0 : target.el.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+  });
+
+  applyGuestSubsystemFilter("FR");
 
   // Chargement initial selon la route Django servie (zéro flash)
   loadPresetsOnce();
@@ -4102,4 +4247,5 @@
   } else {
     showPublicPage("landing", { pushState: false });
   }
+  updateLandingScrollUi();
 })();

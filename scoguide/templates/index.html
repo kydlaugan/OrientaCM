@@ -68,6 +68,38 @@
   </div>
 
   {% include "partials/modals.html" %}
+
+  <!-- Dock flottant global (disponible sur toutes les pages : Accueil, Catalogue & Dashboard) -->
+  <div class="st-floating-dock" id="sg-floating-dock" aria-label="Actions rapides">
+    <a
+      href="https://wa.me/237680740629?text=Bonjour%20ScoGuide%2C%20j%27ai%20besoin%20d%27aide%20pour%20mon%20orientation."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="st-whatsapp-fab"
+      id="sg-whatsapp-fab"
+      aria-label="Contacter ScoGuide sur WhatsApp (+237 6 80 74 06 29)"
+      title="Contacter sur WhatsApp (+237 6 80 74 06 29)"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.998 4.482-9.998 9.998 0 1.763.461 3.485 1.337 5.002L2 22l5.129-1.345a9.956 9.956 0 0 0 4.902 1.281h.004c5.515 0 9.997-4.482 9.997-9.998 0-2.671-1.04-5.182-2.929-7.07A9.934 9.934 0 0 0 12.031 2zm5.825 14.155c-.245.69-1.434 1.321-1.99 1.404-.511.076-1.158.108-1.869-.118-.431-.137-.984-.319-1.691-.624-2.976-1.285-4.92-4.294-5.069-4.492-.149-.198-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.07.67.511.247.594.842 2.055.916 2.204.074.149.124.322.025.52-.099.198-.149.322-.297.495-.149.173-.313.387-.446.52-.149.148-.304.309-.13.606.173.297.771 1.272 1.655 2.061 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.867.941-1.164.198-.297.396-.248.668-.149.272.099 1.733.817 2.03.966.297.149.495.223.569.347.074.124.074.718-.171 1.408z"/>
+      </svg>
+    </a>
+
+    <button
+      type="button"
+      class="st-scroll-fab"
+      id="lp-scroll-fab"
+      aria-label="Descendre en bas de la page"
+      title="Descendre en bas de la page"
+      data-dir="down"
+    >
+      <svg class="st-scroll-fab-ring" viewBox="0 0 46 46" aria-hidden="true">
+        <circle class="st-scroll-fab-ring-bg" cx="23" cy="23" r="21"></circle>
+        <circle class="st-scroll-fab-ring-fg" id="lp-scroll-fab-progress" cx="23" cy="23" r="21"></circle>
+      </svg>
+      <span class="material-symbols-outlined ms-20" id="lp-scroll-fab-icon" aria-hidden="true">keyboard_arrow_down</span>
+    </button>
+  </div>
 {% endblock %}
 
 {% block scripts %}

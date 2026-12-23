@@ -1,72 +1,236 @@
-      <!-- PAGE PUBLIQUE : CATALOGUE DU SUPÉRIEUR (Stitch CatalogueSuperieur.html) -->
-      <section class="im-page-hero">
-        <div class="im-container im-page-hero-inner">
-          <div class="im-page-hero-top">
-            <div class="im-page-hero-copy">
-              <h1>Universités d'État &amp; IPES agréés MINESUP</h1>
-              <p>
-                Comparez les 11 universités publiques et les 413 instituts privés par ville, région, domaine ou diplôme, ou comparez-les directement avec l'assistant IA.
-              </p>
+{% load scoguide_tags %}
+      <!-- PAGE PUBLIQUE : CATALOGUE DU SUPÉRIEUR (Même répartition spatiale que Accueil) -->
+      <section class="st-hero">
+        <svg aria-hidden="true" class="st-botanical-svg" viewBox="0 0 180 240" fill="none">
+          <path d="M24 240 C34 170, 58 110, 96 36" stroke="currentColor" stroke-width="1.2"></path>
+          <path d="M52 162 C26 144, 18 122, 34 108 C50 116, 56 140, 52 162Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M72 114 C102 104, 122 116, 118 134 C98 138, 80 128, 72 114Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M88 68 C64 56, 58 34, 72 22 C86 32, 92 50, 88 68Z" stroke="currentColor" stroke-width="1"></path>
+        </svg>
+
+        <div class="st-container st-hero-grid">
+          <!-- Colonne gauche (7/12) : Titre, repères clés & accès rapide interactif -->
+          <div class="st-hero-left">
+            <h1 class="st-hero-title">
+              Explorez les <em>universités &amp; IPES</em> agréés au Cameroun.
+            </h1>
+
+            <p class="st-hero-subtitle">
+              Comparez les 11 universités d'État, les universités privées de référence et les 413 instituts privés agréés MINESUP par ville, région, domaine, diplôme (BTS, HND, Licence, Master, Ingénieur) ou langue d'enseignement.
+            </p>
+
+            <!-- Bandeau repères clés -->
+            <div class="st-hero-proof" aria-label="Chiffres clés du catalogue">
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-tech" aria-hidden="true"></span>
+                <span><strong>11</strong> Universités d'État</span>
+              </span>
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-econ" aria-hidden="true"></span>
+                <span><strong>14</strong> Universités privées</span>
+              </span>
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-gold" aria-hidden="true"></span>
+                <span><strong>413</strong> IPES agréés MINESUP</span>
+              </span>
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-health" aria-hidden="true"></span>
+                <span><strong>10</strong> Régions couvertes</span>
+              </span>
             </div>
 
-            <div class="im-cat-pills im-cat-switcher" id="pub-exp-cat-pills" role="tablist" aria-label="Type d'établissement">
-              <button type="button" class="im-pill-tab active" data-pub-cat="public">Universités d'État (11)</button>
-              <button type="button" class="im-pill-tab" data-pub-cat="private">Universités privées</button>
-              <button type="button" class="im-pill-tab" data-pub-cat="ipes">IPES agréés (413)</button>
+            <!-- Carte d'exploration rapide (même gabarit que le Mini-orientateur de l'Accueil) -->
+            <div class="st-orientator-card">
+              <div class="st-orientator-head">
+                <h2>Accès rapide par pôle universitaire &amp; domaine</h2>
+                <span class="st-orientator-meta">Filtrage instantané</span>
+              </div>
+
+              <div class="im-quick-filter-groups">
+                <div class="im-quick-filter-row">
+                  <span class="st-field-label">Villes clés</span>
+                  <div class="st-chip-row">
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Yaoundé" data-exp-quick-cat="ipes">Yaoundé</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Douala" data-exp-quick-cat="ipes">Douala</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Buéa" data-exp-quick-cat="ipes">Buéa</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Dschang" data-exp-quick-cat="public">Dschang</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Bamenda" data-exp-quick-cat="ipes">Bamenda</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Bafoussam" data-exp-quick-cat="ipes">Bafoussam</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Ngaoundéré" data-exp-quick-cat="public">Ngaoundéré</button>
+                  </div>
+                </div>
+
+                <div class="im-quick-filter-row">
+                  <span class="st-field-label">Filières recherchées</span>
+                  <div class="st-chip-row">
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Informatique" data-exp-quick-cat="ipes">Informatique &amp; Tech</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Santé" data-exp-quick-cat="ipes">Médecine &amp; Santé</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Génie Civil" data-exp-quick-cat="ipes">Génie Civil &amp; BTP</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Gestion" data-exp-quick-cat="ipes">Commerce &amp; Gestion</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Droit" data-exp-quick-cat="public">Droit &amp; Économie</button>
+                    <button type="button" class="st-chip-pill" data-exp-quick-q="Agronomie" data-exp-quick-cat="public">Agronomie</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="st-orientator-foot">
+                <span>Sélectionnez un pôle ou parcourez directement la liste complète ci-dessous.</span>
+                <button type="button" class="st-btn-gold" id="pub-exp-scroll-catalog-btn">
+                  <span>Voir les établissements</span>
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">arrow_downward</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="im-filter-bar" role="search" aria-label="Filtrer les établissements">
-            <div class="im-search-field">
-              <span class="material-symbols-outlined ms-18" style="color:var(--st-on-surface-variant);" aria-hidden="true">search</span>
-              <input
-                type="search"
-                id="pub-exp-search"
-                placeholder="Ex. Polytechnique, Buéa, Douala, IUC, Médecine…"
-                autocomplete="off"
-              />
+          <!-- Colonne droite (5/12) : Cartographie du supérieur + Accompagnement (même structure que Accueil) -->
+          <aside class="st-hero-right" aria-label="Cartographie du supérieur et accompagnement">
+            <div class="st-card">
+              <div class="st-card-head-line">
+                <img
+                  src="{% asset_url 'scoguide-logo.png' %}"
+                  alt="ScoGuide"
+                  class="st-portal-logo"
+                />
+                <span class="st-pill-neutral">Référentiel MINESUP</span>
+              </div>
+
+              <div class="st-schematic-box">
+                <div class="st-schematic-top">
+                  <div class="st-schematic-node">
+                    <span class="st-mono" style="font-size:11.5px;font-weight:700;color:var(--st-primary-container);">PUBLIC • LMD</span>
+                    <strong>Universités d'État</strong>
+                    <small>50 000 FCFA/an · 10 régions</small>
+                  </div>
+                  <div class="st-schematic-node">
+                    <span class="st-mono" style="font-size:11.5px;font-weight:700;color:var(--st-gold-ink);">PRIVÉ • MINESUP</span>
+                    <strong>Privé &amp; IPES</strong>
+                    <small>BTS, HND, Licence, Master, Ing.</small>
+                  </div>
+                </div>
+
+                <svg aria-hidden="true" class="st-schematic-lines" viewBox="0 0 320 32" fill="none">
+                  <path d="M80 0 V14 H240 V0" stroke="currentColor" stroke-width="1.5"></path>
+                  <path d="M160 14 V30" stroke="currentColor" stroke-width="1.5"></path>
+                  <circle cx="160" cy="14" r="3.5" fill="#F8A000"></circle>
+                </svg>
+
+                <div class="st-schematic-metrics">
+                  <button type="button" class="st-schematic-stat" data-exp-quick-q="" data-exp-quick-cat="public">
+                    <strong>11</strong>
+                    <span>Univ. d'État</span>
+                  </button>
+                  <button type="button" class="st-schematic-stat" data-exp-quick-q="" data-exp-quick-cat="private">
+                    <strong>14</strong>
+                    <span>Univ. privées</span>
+                  </button>
+                  <button type="button" class="st-schematic-stat" data-exp-quick-q="" data-exp-quick-cat="ipes">
+                    <strong>413</strong>
+                    <span>IPES agréés</span>
+                  </button>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:12.5px;color:var(--st-on-surface-variant);">Francophone • Anglophone • Bilingue</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--cat-sciences);">
+                  <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                  <span>Données officielles</span>
+                </span>
+              </div>
             </div>
 
-            <select id="pub-exp-univ-jump" class="im-select" aria-label="Choisir une université d'État">
-              <option value="">Toutes les universités (11)</option>
-            </select>
-
-            <select id="pub-exp-region" class="im-select" aria-label="Filtrer par région">
-              <option value="">Toutes les régions (10)</option>
-              <option value="Centre">Centre</option>
-              <option value="Littoral">Littoral</option>
-              <option value="Ouest">Ouest</option>
-              <option value="Sud-Ouest">Sud-Ouest</option>
-              <option value="Nord-Ouest">Nord-Ouest</option>
-              <option value="Adamaoua">Adamaoua</option>
-              <option value="Est">Est</option>
-              <option value="Extrême-Nord">Extrême-Nord</option>
-              <option value="Nord">Nord</option>
-              <option value="Sud">Sud</option>
-            </select>
-
-            <select id="pub-exp-domain" class="im-select hidden" aria-label="Filtrer par domaine">
-              <option value="">Tous les domaines</option>
-            </select>
-
-            <select id="pub-exp-diploma" class="im-select hidden" aria-label="Filtrer par diplôme">
-              <option value="">Tous les diplômes</option>
-            </select>
-
-            <select id="pub-exp-lang" class="im-select hidden" aria-label="Filtrer par langue">
-              <option value="">Toutes les langues</option>
-              <option value="français">Français</option>
-              <option value="anglais">Anglais</option>
-              <option value="bilingue">Bilingue</option>
-            </select>
-
-            <button type="button" class="st-btn-outline hidden" id="pub-exp-reset-btn">Réinitialiser</button>
-          </div>
+            <div class="st-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <h3 style="font-size:16px;font-weight:700;color:var(--st-primary);margin:0;">Trouvez l'établissement adapté</h3>
+                <span class="st-pill-mint">Gratuit</span>
+              </div>
+              <ul class="st-concours-list">
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-tech" aria-hidden="true"></span>
+                    <span>Compatibilité selon votre série (Bac / GCE)</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-gold" aria-hidden="true"></span>
+                    <span>Filtrage par budget familial annuel en FCFA</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                    <span>Fiches officielles, filières et tutelles vérifiées</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="im-page-hero-aside-actions">
+                <button type="button" class="st-btn-primary" style="flex:1;" data-open-auth="register">Faire mon bilan gratuit</button>
+                <button type="button" class="st-btn-outline" style="flex:1;" data-lp-enter="chat">Consulter le conseiller</button>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section class="im-catalogue">
+      <section class="im-catalogue" id="pub-exp-catalogue-section">
         <div class="im-container im-pub-catalog-stack">
+          <div class="im-catalog-controls">
+            <div class="im-filter-bar" role="search" aria-label="Filtrer les établissements">
+              <div class="im-search-field">
+                <span class="material-symbols-outlined ms-18" style="color:var(--st-on-surface-variant);" aria-hidden="true">search</span>
+                <input
+                  type="search"
+                  id="pub-exp-search"
+                  placeholder="Ex. Polytechnique, Buéa, Douala, IUC, Médecine…"
+                  autocomplete="off"
+                />
+              </div>
+
+              <select id="pub-exp-cat-select" class="im-select" aria-label="Type d'établissement">
+                <option value="public" selected>Universités d'État (11)</option>
+                <option value="private">Universités privées</option>
+                <option value="ipes">IPES agréés (413)</option>
+              </select>
+
+              <select id="pub-exp-univ-jump" class="im-select" aria-label="Choisir une université d'État">
+                <option value="">Toutes les universités (11)</option>
+              </select>
+
+              <select id="pub-exp-region" class="im-select" aria-label="Filtrer par région">
+                <option value="">Toutes les régions (10)</option>
+                <option value="Centre">Centre</option>
+                <option value="Littoral">Littoral</option>
+                <option value="Ouest">Ouest</option>
+                <option value="Sud-Ouest">Sud-Ouest</option>
+                <option value="Nord-Ouest">Nord-Ouest</option>
+                <option value="Adamaoua">Adamaoua</option>
+                <option value="Est">Est</option>
+                <option value="Extrême-Nord">Extrême-Nord</option>
+                <option value="Nord">Nord</option>
+                <option value="Sud">Sud</option>
+              </select>
+
+              <select id="pub-exp-domain" class="im-select hidden" aria-label="Filtrer par domaine">
+                <option value="">Tous les domaines</option>
+              </select>
+
+              <select id="pub-exp-diploma" class="im-select hidden" aria-label="Filtrer par diplôme">
+                <option value="">Tous les diplômes</option>
+              </select>
+
+              <select id="pub-exp-lang" class="im-select hidden" aria-label="Filtrer par langue">
+                <option value="">Toutes les langues</option>
+                <option value="français">Français</option>
+                <option value="anglais">Anglais</option>
+                <option value="bilingue">Bilingue</option>
+              </select>
+
+              <button type="button" class="st-btn-outline hidden" id="pub-exp-reset-btn">Réinitialiser</button>
+            </div>
+          </div>
+
           <div id="pub-exp-public-wrap">
             <div class="im-cat-head">
               <div>
@@ -103,11 +267,11 @@
           <div class="im-soft-cta-strip">
             <div>
               <h3>Besoin d'aide pour comparer ces établissements ?</h3>
-              <p>Créez un compte gratuit pour croiser vos notes, votre budget en FCFA et votre ville, ou comparez directement avec l'assistant IA.</p>
+              <p>Créez un compte gratuit pour croiser vos notes, votre budget en FCFA et votre ville, ou comparez directement avec notre conseiller.</p>
             </div>
             <div class="im-soft-cta-actions">
               <button type="button" class="st-btn-primary" data-open-auth="register">Faire mon bilan gratuit</button>
-              <button type="button" class="st-btn-outline" data-lp-enter="chat">Comparer avec l'IA</button>
+              <button type="button" class="st-btn-outline" data-lp-enter="chat">Comparer avec le conseiller</button>
             </div>
           </div>
         </div>

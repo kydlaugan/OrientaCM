@@ -21,31 +21,32 @@
             <span class="material-symbols-outlined ms-18" aria-hidden="true">edit_square</span>
           </button>
 
-          <!-- Logo visible uniquement en mode Chat Invité (sans sidebar) -->
-          <div class="topbar-title-group topbar-guest-brand" data-brand-home="true" role="button" tabindex="0" title="Retour à l'accueil ScoGuide">
+          <!-- Logo visible uniquement en mode Chat Invité (identique à la navbar publique) -->
+          <div class="topbar-title-group topbar-guest-brand st-brand" data-brand-home="true" role="button" tabindex="0" title="Retour à l'accueil ScoGuide">
             <img
               src="{% asset_url 'scoguide-icon.png' %}"
-              alt=""
-              class="topbar-brand-icon"
+              alt="ScoGuide"
+              class="im-brand-icon"
             />
-            <span class="topbar-title">Sco<span class="brand-gold-dark">Guide</span></span>
+            <span class="st-brand-name">SCO<span class="brand-gold">GUIDE</span></span>
           </div>
 
           <!-- Titre contextuel discret de la vue active (espace connecté) -->
           <h1 class="topbar-view-heading" id="topbar-view-heading">Tableau de bord</h1>
-
-          <nav class="topbar-guest-nav hidden" id="topbar-guest-nav" aria-label="Navigation publique">
-            <button type="button" class="im-nav-link" data-public-page="landing">Accueil</button>
-            <button type="button" class="im-nav-link" data-lp-enter="explorer">Universités &amp; IPES</button>
-            <button type="button" class="im-nav-link" data-lp-enter="concours">Concours</button>
-            <span class="im-nav-link active" aria-current="page">Assistant IA</span>
-          </nav>
         </div>
+
+        <!-- Navigation publique centrée en mode invité (100% identique à landing_header.html) -->
+        <nav class="topbar-guest-nav st-nav-links st-masthead-nav hidden" id="topbar-guest-nav" aria-label="Navigation principale">
+          <button type="button" class="im-nav-link" data-public-page="landing">Accueil</button>
+          <button type="button" class="im-nav-link" data-lp-enter="explorer">Universités &amp; Grandes Écoles</button>
+          <span class="im-nav-link active" aria-current="page">Assistant</span>
+          <button type="button" class="im-nav-link" data-lp-enter="concours">Calendrier des Concours</button>
+        </nav>
 
         <div class="topbar-right">
           <button
             type="button"
-            class="topbar-auth-btn"
+            class="topbar-auth-btn st-btn-outline"
             id="topbar-login-btn"
           >
             Connexion

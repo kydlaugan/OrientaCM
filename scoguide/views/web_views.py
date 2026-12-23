@@ -17,7 +17,7 @@ ROUTE_TITLES: dict[str, str] = {
     "landing": "ScoGuide — Orientation Scolaire & Post-Bac au Cameroun",
     "dashboard": "Mon Tableau de Bord — ScoGuide",
     "onboarding": "Mon Bilan d'Orientation — ScoGuide",
-    "chat": "Assistant IA d'Orientation — ScoGuide",
+    "chat": "Assistant d'Orientation — ScoGuide",
     "explorer": "Universités d'État — ScoGuide",
     "universites-etat": "Universités d'État — ScoGuide",
     "universites-privees": "Universités privées — ScoGuide",
@@ -25,7 +25,7 @@ ROUTE_TITLES: dict[str, str] = {
     "concours": "Grands Concours Nationaux — ScoGuide",
     "profile": "Mon Profil & Compte — ScoGuide",
     "admin": "Tableau de bord Administrateur — ScoGuide",
-    "admin-rag": "Base RAG & Indexation IA — ScoGuide",
+    "admin-rag": "Base de connaissances & Indexation — ScoGuide",
 }
 
 

@@ -16,7 +16,7 @@
             </h1>
 
             <p class="st-hero-subtitle">
-              Explorez les filières des 11 universités d'État, des grandes écoles et des 413 IPES agréés MINESUP selon votre série du Baccalauréat ou du GCE A-Level. Simulez vos pistes et échangez avec l'assistant IA dès maintenant.
+              Explorez les filières des 11 universités d'État, des grandes écoles et des 413 IPES agréés MINESUP selon votre série du Baccalauréat ou du GCE A-Level. Simulez vos pistes et échangez avec votre conseiller d'orientation dès maintenant.
             </p>
 
             <!-- Bandeau repères clés (aéré) -->
@@ -42,8 +42,14 @@
             <!-- Mini-orientateur rapide (aperçu invité) -->
             <div id="orientateur" class="st-orientator-card">
               <div class="st-orientator-head">
-                <h2>Mini-orientateur rapide (aperçu invité)</h2>
-                <span class="st-orientator-meta">3 recommandations sur 15+</span>
+                <div>
+                  <h2>Mini-orientateur rapide (aperçu invité)</h2>
+                  <span class="st-orientator-meta">3 recommandations sur 15+</span>
+                </div>
+                <div class="st-subsystem-toggle" role="group" aria-label="Filtrer par sous-système éducatif">
+                  <button type="button" id="btn-sys-fr" class="st-subsys-btn active" data-st-subsys="FR">Francophone (Bac)</button>
+                  <button type="button" id="btn-sys-en" class="st-subsys-btn" data-st-subsys="EN">Anglophone (GCE)</button>
+                </div>
               </div>
 
               <div class="st-orientator-fields">
@@ -187,7 +193,7 @@
               </ul>
               <button type="button" class="st-btn-outline" style="width:100%;" data-lp-enter="chat">
                 <span class="material-symbols-outlined ms-18" aria-hidden="true">smart_toy</span>
-                <span>Poser une question à l'Assistant IA</span>
+                <span>Poser une question au conseiller</span>
               </button>
             </div>
           </aside>

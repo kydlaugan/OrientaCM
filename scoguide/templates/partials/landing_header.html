@@ -10,10 +10,12 @@
           <span class="st-brand-name">SCO<span class="brand-gold">GUIDE</span></span>
         </a>
 
-        <div class="st-subsystem-toggle" role="group" aria-label="Sous-système éducatif">
-          <button type="button" id="btn-sys-fr" class="st-subsys-btn active" data-st-subsys="FR">Francophone (Bac)</button>
-          <button type="button" id="btn-sys-en" class="st-subsys-btn" data-st-subsys="EN">Anglophone (GCE)</button>
-        </div>
+        <nav class="st-nav-links st-masthead-nav" aria-label="Navigation principale">
+          <button type="button" class="im-nav-link active" data-public-page="landing">Accueil</button>
+          <button type="button" class="im-nav-link" data-lp-enter="explorer" data-public-nav="explorer">Universités &amp; Grandes Écoles</button>
+          <button type="button" class="im-nav-link" data-lp-enter="chat" data-public-nav="chat">Assistant</button>
+          <button type="button" class="im-nav-link" data-lp-enter="concours" data-public-nav="concours">Calendrier des Concours</button>
+        </nav>
 
         <div class="st-masthead-actions">
           <button type="button" class="st-btn-outline" id="lp-login-btn">Connexion</button>
@@ -21,16 +23,8 @@
         </div>
       </div>
 
-      <!-- Bandeau de navigation éditoriale secondaire -->
-      <nav class="st-nav-strip" aria-label="Navigation principale">
-        <div class="st-nav-strip-inner">
-          <div class="st-nav-links">
-            <button type="button" class="im-nav-link active" data-public-page="landing">Accueil</button>
-            <button type="button" class="im-nav-link" data-lp-enter="explorer" data-public-nav="explorer">Universités &amp; Grandes Écoles</button>
-            <button type="button" class="im-nav-link" data-lp-enter="chat" data-public-nav="chat">Assistant IA</button>
-            <button type="button" class="im-nav-link" data-lp-enter="concours" data-public-nav="concours">Calendrier des Concours</button>
-          </div>
-          <span class="st-nav-ticker">11 Universités d'État • 413 IPES agréés</span>
-        </div>
-      </nav>
+      <!-- Barre de progression de défilement de la page -->
+      <div class="st-scroll-progress-track" aria-hidden="true">
+        <div class="st-scroll-progress-bar" id="lp-scroll-progress"></div>
+      </div>
     </header>

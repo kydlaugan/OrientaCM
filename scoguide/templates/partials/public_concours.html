@@ -1,40 +1,197 @@
-      <!-- PAGE PUBLIQUE : CALENDRIER DES CONCOURS NATIONAUX -->
-      <section class="im-page-hero">
-        <div class="im-container im-page-hero-inner">
-          <div class="im-page-hero-copy">
-            <span class="im-page-kicker">
-              <span class="st-dot st-dot-tech" aria-hidden="true"></span>
-              <span>Concours &amp; Admissions • Cameroun</span>
-            </span>
-            <h1>Calendrier des grands concours nationaux</h1>
-            <p>
-              Consultez les séries acceptées, les périodes d'ouverture, les frais de dossier en FCFA et les pièces clés pour préparer sereinement vos concours.
+{% load scoguide_tags %}
+      <!-- PAGE PUBLIQUE : CALENDRIER DES CONCOURS NATIONAUX (Même répartition spatiale que Accueil) -->
+      <section class="st-hero">
+        <svg aria-hidden="true" class="st-botanical-svg" viewBox="0 0 180 240" fill="none">
+          <path d="M24 240 C34 170, 58 110, 96 36" stroke="currentColor" stroke-width="1.2"></path>
+          <path d="M52 162 C26 144, 18 122, 34 108 C50 116, 56 140, 52 162Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M72 114 C102 104, 122 116, 118 134 C98 138, 80 128, 72 114Z" stroke="currentColor" stroke-width="1"></path>
+          <path d="M88 68 C64 56, 58 34, 72 22 C86 32, 92 50, 88 68Z" stroke="currentColor" stroke-width="1"></path>
+        </svg>
+
+        <div class="st-container st-hero-grid">
+          <!-- Colonne gauche (7/12) : Titre, repères & accès rapide aux concours -->
+          <div class="st-hero-left">
+            <h1 class="st-hero-title">
+              Préparez les <em>grands concours nationaux</em> au Cameroun.
+            </h1>
+
+            <p class="st-hero-subtitle">
+              Consultez les séries acceptées, les périodes habituelles d'ouverture, les frais de dossier en FCFA, les tutelles officielles et les pièces clés pour constituer votre dossier sans rien oublier.
             </p>
-          </div>
 
-          <div class="im-filter-bar" role="search" aria-label="Filtrer les concours">
-            <div class="im-search-field">
-              <span class="material-symbols-outlined ms-18" style="color:var(--st-on-surface-variant);" aria-hidden="true">search</span>
-              <input
-                type="search"
-                id="pub-conc-search"
-                placeholder="Rechercher un concours, une école ou un domaine (ex. ENSP, FMSB, ENAM, ESSEC)…"
-                autocomplete="off"
-              />
+            <!-- Bandeau repères clés -->
+            <div class="st-hero-proof" aria-label="Chiffres clés des concours">
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-tech" aria-hidden="true"></span>
+                <span><strong>29+</strong> Concours référencés</span>
+              </span>
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-gold" aria-hidden="true"></span>
+                <span><strong>BEPC · Bac · Licence</strong></span>
+              </span>
+              <span class="st-hero-proof-item">
+                <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                <span><strong>MINESUP · MINSANTE · MINFOPRA</strong></span>
+              </span>
             </div>
 
-            <div class="im-cat-pills" id="pub-conc-level-pills" role="tablist" aria-label="Niveau requis">
-              <button type="button" class="im-pill-tab active" data-pub-conc-lvl="">Tous niveaux</button>
-              <button type="button" class="im-pill-tab" data-pub-conc-lvl="bepc">BEPC / O-Level</button>
-              <button type="button" class="im-pill-tab" data-pub-conc-lvl="bac">Bac / A-Level</button>
-              <button type="button" class="im-pill-tab" data-pub-conc-lvl="licence">Licence / Master</button>
+            <!-- Carte d'accès rapide par grande école & niveau -->
+            <div class="st-orientator-card">
+              <div class="st-orientator-head">
+                <h2>Accès rapide par concours &amp; niveau requis</h2>
+                <span class="st-orientator-meta">Filtrage instantané</span>
+              </div>
+
+              <div class="im-quick-filter-groups">
+                <div class="im-quick-filter-row">
+                  <span class="st-field-label">Concours phares</span>
+                  <div class="st-chip-row">
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="ENSP" data-conc-quick-lvl="">Polytechnique (ENSP)</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="Médecine" data-conc-quick-lvl="">Médecine (FMSB)</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="ENAM" data-conc-quick-lvl="">ENAM</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="ESSEC" data-conc-quick-lvl="">ESSEC</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="ESSTIC" data-conc-quick-lvl="">ESSTIC</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="ENS" data-conc-quick-lvl="">ENS / ENSET</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="IRIC" data-conc-quick-lvl="">IRIC</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="IUT" data-conc-quick-lvl="">IUT</button>
+                  </div>
+                </div>
+
+                <div class="im-quick-filter-row">
+                  <span class="st-field-label">Par niveau d'entrée</span>
+                  <div class="st-chip-row">
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="" data-conc-quick-lvl="bepc">BEPC / O-Level</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="" data-conc-quick-lvl="bac">Bac / GCE A-Level</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="" data-conc-quick-lvl="licence">Licence / Master</button>
+                    <button type="button" class="st-chip-pill" data-conc-quick-q="" data-conc-quick-lvl="">Tous les niveaux</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="st-orientator-foot">
+                <span>Choisissez un concours ou explorez le calendrier complet ci-dessous.</span>
+                <button type="button" class="st-btn-gold" id="pub-conc-scroll-catalog-btn">
+                  <span>Voir tous les concours</span>
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">arrow_downward</span>
+                </button>
+              </div>
             </div>
           </div>
+
+          <!-- Colonne droite (5/12) : Voies d'accès & Pièces clés du dossier -->
+          <aside class="st-hero-right" aria-label="Voies d'admission et pièces du dossier">
+            <div class="st-card">
+              <div class="st-card-head-line">
+                <img
+                  src="{% asset_url 'scoguide-logo.png' %}"
+                  alt="ScoGuide"
+                  class="st-portal-logo"
+                />
+                <span class="st-pill-neutral">Calendrier Officiel</span>
+              </div>
+
+              <div class="st-schematic-box">
+                <div class="st-schematic-top">
+                  <div class="st-schematic-node">
+                    <span class="st-mono" style="font-size:11.5px;font-weight:700;color:var(--st-primary-container);">POST-BEPC &amp; BAC</span>
+                    <strong>Grandes Écoles</strong>
+                    <small>ENSP, FMSB, ESSEC, IUT, ENS, IDE</small>
+                  </div>
+                  <div class="st-schematic-node">
+                    <span class="st-mono" style="font-size:11.5px;font-weight:700;color:var(--st-gold-ink);">POST-LICENCE</span>
+                    <strong>Cycles Supérieurs</strong>
+                    <small>ENAM, IRIC, IFORD, EMIA</small>
+                  </div>
+                </div>
+
+                <svg aria-hidden="true" class="st-schematic-lines" viewBox="0 0 320 32" fill="none">
+                  <path d="M80 0 V14 H240 V0" stroke="currentColor" stroke-width="1.5"></path>
+                  <path d="M160 14 V30" stroke="currentColor" stroke-width="1.5"></path>
+                  <circle cx="160" cy="14" r="3.5" fill="#F8A000"></circle>
+                </svg>
+
+                <div class="st-schematic-metrics">
+                  <button type="button" class="st-schematic-stat" data-conc-quick-q="" data-conc-quick-lvl="bepc">
+                    <strong>BEPC</strong>
+                    <span>O-Level / Pro</span>
+                  </button>
+                  <button type="button" class="st-schematic-stat" data-conc-quick-q="" data-conc-quick-lvl="bac">
+                    <strong>Bac</strong>
+                    <span>GCE A-Level</span>
+                  </button>
+                  <button type="button" class="st-schematic-stat" data-conc-quick-q="" data-conc-quick-lvl="licence">
+                    <strong>Bac+3</strong>
+                    <span>Licence / Master</span>
+                  </button>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:12.5px;color:var(--st-on-surface-variant);">MINESUP • MINSANTE • MINFOPRA • MINDEF</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--cat-sciences);">
+                  <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                  <span>Fiches vérifiées</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="st-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <h3 style="font-size:16px;font-weight:700;color:var(--st-primary);margin:0;">Pièces clés à anticiper</h3>
+                <span class="st-pill-mint">Dossier</span>
+              </div>
+              <ul class="st-concours-list">
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-tech" aria-hidden="true"></span>
+                    <span>Acte de naissance &amp; CNI certifiés conformes</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-gold" aria-hidden="true"></span>
+                    <span>Relevés &amp; diplômes certifiés (Probatoire, Bac, GCE)</span>
+                  </div>
+                </li>
+                <li>
+                  <div class="st-concours-item-left">
+                    <span class="st-dot st-dot-sciences" aria-hidden="true"></span>
+                    <span>Certificat médical, casier B3 &amp; reçu de paiement</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="im-page-hero-aside-actions">
+                <button type="button" class="st-btn-primary" style="flex:1;" data-open-auth="register">Faire mon bilan gratuit</button>
+                <button type="button" class="st-btn-outline" style="flex:1;" data-lp-enter="chat">Consulter le conseiller</button>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section class="im-catalogue">
+      <section class="im-catalogue" id="pub-conc-catalogue-section">
         <div class="im-container im-pub-catalog-stack">
+          <div class="im-catalog-controls">
+            <div class="im-filter-bar" role="search" aria-label="Filtrer les concours">
+              <div class="im-search-field">
+                <span class="material-symbols-outlined ms-18" style="color:var(--st-on-surface-variant);" aria-hidden="true">search</span>
+                <input
+                  type="search"
+                  id="pub-conc-search"
+                  placeholder="Rechercher un concours, une école ou un domaine (ex. ENSP, FMSB, ENAM, ESSEC)…"
+                  autocomplete="off"
+                />
+              </div>
+
+              <select id="pub-conc-level-select" class="im-select" aria-label="Filtrer par niveau requis">
+                <option value="" selected>Tous les niveaux</option>
+                <option value="bepc">BEPC / O-Level</option>
+                <option value="bac">Bac / GCE A-Level</option>
+                <option value="licence">Licence / Master</option>
+              </select>
+            </div>
+          </div>
+
           <div class="im-cat-head">
             <div>
               <h2>Concours référencés</h2>
@@ -57,11 +214,11 @@
 
           <div class="im-soft-cta-strip">
             <div>
-              <h3>Vérifier une date ou un communiqué 2025–2026 ?</h3>
-              <p>L'Assistant IA ScoGuide peut lancer une recherche actualisée sur n'importe quel concours officiel au Cameroun.</p>
+              <h3>Vérifier une date ou un communiqué officiel ?</h3>
+              <p>L'assistant ScoGuide peut lancer une recherche actualisée sur n'importe quel concours officiel au Cameroun.</p>
             </div>
             <div class="im-soft-cta-actions">
-              <button type="button" class="st-btn-primary" data-lp-ask="Quels sont les concours officiels actuellement ouverts ou prévus en 2025-2026 au Cameroun (MINESUP, MINSANTE, MINFOPRA) ?">Rechercher avec l'IA</button>
+              <button type="button" class="st-btn-primary" data-lp-ask="Quels sont les concours officiels actuellement ouverts ou prévus au Cameroun (MINESUP, MINSANTE, MINFOPRA) ?">Rechercher un concours</button>
               <button type="button" class="st-btn-outline" data-open-auth="register">Créer mon profil</button>
             </div>
           </div>

@@ -18,10 +18,14 @@ ROUTE_TITLES: dict[str, str] = {
     "dashboard": "Mon Tableau de Bord — ScoGuide",
     "onboarding": "Mon Bilan d'Orientation — ScoGuide",
     "chat": "Assistant IA d'Orientation — ScoGuide",
-    "explorer": "Universités d'État & IPES MINESUP — ScoGuide",
+    "explorer": "Universités d'État — ScoGuide",
+    "universites-etat": "Universités d'État — ScoGuide",
+    "universites-privees": "Universités privées — ScoGuide",
+    "ipes": "IPES agréés MINESUP — ScoGuide",
     "concours": "Grands Concours Nationaux — ScoGuide",
     "profile": "Mon Profil & Compte — ScoGuide",
     "admin": "Tableau de bord Administrateur — ScoGuide",
+    "admin-rag": "Base RAG & Indexation IA — ScoGuide",
 }
 
 
@@ -69,7 +73,19 @@ def chat_page(request: HttpRequest) -> HttpResponse:
 
 
 def explorer_page(request: HttpRequest) -> HttpResponse:
-    return _render_shell(request, "explorer")
+    return _render_shell(request, "universites-etat")
+
+
+def universites_etat_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "universites-etat")
+
+
+def universites_privees_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "universites-privees")
+
+
+def ipes_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "ipes")
 
 
 def concours_page(request: HttpRequest) -> HttpResponse:
@@ -82,6 +98,10 @@ def profile_page(request: HttpRequest) -> HttpResponse:
 
 def admin_dashboard_page(request: HttpRequest) -> HttpResponse:
     return _render_shell(request, "admin")
+
+
+def admin_rag_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "admin-rag")
 
 
 def _can_view_api_docs(request: HttpRequest) -> bool:

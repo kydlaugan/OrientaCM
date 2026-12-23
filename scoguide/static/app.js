@@ -138,6 +138,7 @@
   const topbarUsersBtn = document.getElementById("topbar-users-btn");
   const topbarAdminLink = document.getElementById("topbar-admin-link");
   const navAdminBtn = document.getElementById("nav-admin-btn");
+  const navAdminRagBtn = document.getElementById("nav-admin-rag-btn");
   const accountLoggedInEl = document.getElementById("account-logged-in");
   const accountAvatarEl = document.getElementById("account-avatar");
   const accountNameEl = document.getElementById("account-name");
@@ -1033,6 +1034,7 @@
       topbarUsersBtn.classList.toggle("hidden", !isAdmin);
       topbarAdminLink?.classList.toggle("hidden", !isAdmin);
       navAdminBtn?.classList.toggle("hidden", !isAdmin);
+      navAdminRagBtn?.classList.toggle("hidden", !isAdmin);
 
       const firstName = currentUser.full_name.trim().split(/\s+/)[0];
       welcomeTitleEl.textContent = `Bonjour ${firstName}, comment puis-je vous orienter ?`;
@@ -1051,6 +1053,7 @@
       topbarUsersBtn.classList.add("hidden");
       topbarAdminLink?.classList.add("hidden");
       navAdminBtn?.classList.add("hidden");
+      navAdminRagBtn?.classList.add("hidden");
 
       welcomeTitleEl.textContent = "De quoi as-tu besoin pour avancer ?";
     }

@@ -10,7 +10,8 @@
             </div>
 
             <div class="im-cat-pills im-cat-switcher" id="pub-exp-cat-pills" role="tablist" aria-label="Type d'établissement">
-              <button type="button" class="im-pill-tab active" data-pub-cat="public">Universités publiques (11)</button>
+              <button type="button" class="im-pill-tab active" data-pub-cat="public">Universités d'État (11)</button>
+              <button type="button" class="im-pill-tab" data-pub-cat="private">Universités privées</button>
               <button type="button" class="im-pill-tab" data-pub-cat="ipes">IPES agréés (413)</button>
             </div>
           </div>
@@ -72,10 +73,20 @@
                 <h2>Universités publiques</h2>
                 <p><strong id="pub-exp-public-count" class="st-mono">11</strong> université(s) · Droits universitaires publics (<span class="st-mono">50 000 FCFA/an</span>)</p>
               </div>
-              <div class="im-pagination" id="pub-exp-public-pager"></div>
             </div>
             <div class="im-cards-grid" id="pub-exp-public-grid"></div>
             <div class="im-pagination-bottom" id="pub-exp-public-pager-bottom"></div>
+          </div>
+
+          <div id="pub-exp-private-wrap" class="hidden">
+            <div class="im-cat-head">
+              <div>
+                <h2>Universités privées &amp; Grands Instituts</h2>
+                <p><strong id="pub-exp-private-count" class="st-mono">14</strong> établissement(s) de référence</p>
+              </div>
+            </div>
+            <div class="im-cards-grid" id="pub-exp-private-grid"></div>
+            <div class="im-pagination-bottom" id="pub-exp-private-pager-bottom"></div>
           </div>
 
           <div id="pub-exp-ipes-wrap" class="hidden">
@@ -84,7 +95,6 @@
                 <h2>Instituts privés agréés MINESUP (IPES)</h2>
                 <p><strong id="pub-exp-ipes-count" class="st-mono">413</strong> établissement(s) correspondant(s)</p>
               </div>
-              <div class="im-pagination" id="pub-exp-ipes-pager"></div>
             </div>
             <div class="im-cards-grid" id="pub-exp-ipes-grid"></div>
             <div class="im-pagination-bottom" id="pub-exp-ipes-pager-bottom"></div>

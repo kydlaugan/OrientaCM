@@ -235,6 +235,8 @@ def universities(request: HttpRequest) -> HttpResponse:
     domaine = (request.GET.get("domaine") or "").strip()
     diplome = (request.GET.get("diplome") or "").strip()
     langue = (request.GET.get("langue") or "").strip()
+    systeme = (request.GET.get("systeme") or "").strip()
+    private_type = (request.GET.get("private_type") or "").strip()
     raw_page = request.GET.get("page", "1")
     raw_per_page = request.GET.get("per_page", "6")
     raw_limit = request.GET.get("limit")
@@ -260,6 +262,8 @@ def universities(request: HttpRequest) -> HttpResponse:
             domaine=domaine,
             diplome=diplome,
             langue=langue,
+            systeme=systeme,
+            private_type=private_type,
             page=page,
             per_page=per_page,
             limit=limit,

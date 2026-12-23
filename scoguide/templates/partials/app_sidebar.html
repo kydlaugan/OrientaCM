@@ -25,6 +25,10 @@
       </div>
 
       <div class="sidebar-nav" role="navigation" aria-label="Navigation applicative">
+        <button type="button" class="sidebar-nav-btn hidden" data-view="admin" id="nav-admin-btn">
+          <span class="material-symbols-outlined ms-20" aria-hidden="true">admin_panel_settings</span>
+          <span>Administration</span>
+        </button>
         <button type="button" class="sidebar-nav-btn active" data-view="dashboard">
           <span class="material-symbols-outlined ms-20" aria-hidden="true">dashboard</span>
           <span>Tableau de bord</span>
@@ -39,23 +43,37 @@
           <span class="material-symbols-outlined ms-20" aria-hidden="true">smart_toy</span>
           <span>Assistant IA</span>
         </button>
-        <button type="button" class="sidebar-nav-btn" data-view="explorer">
-          <span class="material-symbols-outlined ms-20" aria-hidden="true">school</span>
-          <span>Établissements</span>
-        </button>
         <button type="button" class="sidebar-nav-btn" data-view="concours">
           <span class="material-symbols-outlined ms-20" aria-hidden="true">event_note</span>
           <span>Concours</span>
         </button>
-        <button type="button" class="sidebar-nav-btn" data-view="profile" id="nav-profile-btn">
-          <span class="material-symbols-outlined ms-20" aria-hidden="true">account_circle</span>
-          <span>Mon profil</span>
-          <span class="nav-lock-badge hidden" id="nav-lock-profile" title="Compte requis">Compte</span>
+
+        <div class="sidebar-nav-group" role="group" aria-labelledby="sidebar-etab-heading">
+          <div class="sidebar-nav-group-title" id="sidebar-etab-heading">
+            <span class="material-symbols-outlined ms-18" aria-hidden="true">school</span>
+            <span>Établissements</span>
+          </div>
+          <div class="sidebar-subnav">
+            <button type="button" class="sidebar-nav-btn sidebar-subnav-btn" data-view="universites-etat">
+              <span class="material-symbols-outlined ms-18" aria-hidden="true">account_balance</span>
+              <span>Universités d'État</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn sidebar-subnav-btn" data-view="universites-privees">
+              <span class="material-symbols-outlined ms-18" aria-hidden="true">apartment</span>
+              <span>Universités privées</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn sidebar-subnav-btn" data-view="ipes">
+              <span class="material-symbols-outlined ms-18" aria-hidden="true">domain</span>
+              <span>IPES agréés</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-nav-btn hidden" data-view="admin-rag" id="nav-admin-rag-btn">
+          <span class="material-symbols-outlined ms-20" aria-hidden="true">database</span>
+          <span>Base RAG &amp; IA</span>
         </button>
-        <button type="button" class="sidebar-nav-btn hidden" data-view="admin" id="nav-admin-btn">
-          <span class="material-symbols-outlined ms-20" aria-hidden="true">admin_panel_settings</span>
-          <span>Administration</span>
-        </button>
+
         <button type="button" class="sidebar-nav-btn sidebar-home-link" id="sidebar-back-landing-btn">
           <span class="material-symbols-outlined ms-18" aria-hidden="true">arrow_back</span>
           <span>Retour à l'accueil</span>
@@ -171,37 +189,39 @@
         </details>
       </div>
 
-      <!-- Pied de barre latérale : Carte profil étudiant Stitch -->
-      <div class="sidebar-account" id="sidebar-account">
-        <button type="button" class="account-login-btn" id="sidebar-login-btn">
-          <span class="material-symbols-outlined ms-18" aria-hidden="true">person</span>
-          <span>Connexion / Inscription</span>
-        </button>
+      <!-- Pied de barre latérale (toujours ancré tout en bas) : Carte compte -->
+      <div class="sidebar-bottom-stack">
+        <div class="sidebar-account" id="sidebar-account">
+          <button type="button" class="account-login-btn" id="sidebar-login-btn">
+            <span class="material-symbols-outlined ms-18" aria-hidden="true">person</span>
+            <span>Connexion / Inscription</span>
+          </button>
 
-        <div class="account-logged-in hidden" id="account-logged-in">
-          <div class="account-identity">
-            <div class="user-avatar-sm" id="account-avatar" aria-hidden="true">U</div>
-            <div class="account-meta">
-              <div class="account-name-row">
-                <span class="account-name" id="account-name">Utilisateur</span>
-                <span class="role-badge hidden" id="account-role-badge">Admin</span>
+          <div class="account-logged-in hidden" id="account-logged-in">
+            <div class="account-identity">
+              <div class="user-avatar-sm" id="account-avatar" aria-hidden="true">U</div>
+              <div class="account-meta">
+                <div class="account-name-row">
+                  <span class="account-name" id="account-name">Utilisateur</span>
+                  <span class="role-badge hidden" id="account-role-badge">Admin</span>
+                </div>
+                <span class="account-email" id="account-email"></span>
               </div>
-              <span class="account-email" id="account-email"></span>
             </div>
-          </div>
 
-          <div class="account-actions">
-            <button type="button" class="account-action-btn hidden" id="open-users-btn" title="Gérer les utilisateurs">
-              <span class="material-symbols-outlined ms-16" aria-hidden="true">group</span>
-              <span>Utilisateurs</span>
-            </button>
-            <button type="button" class="account-action-btn" id="open-profile-btn" title="Mon profil">
-              <span class="material-symbols-outlined ms-16" aria-hidden="true">manage_accounts</span>
-              <span>Profil</span>
-            </button>
-            <button type="button" class="account-action-btn danger-action" id="logout-btn" title="Se déconnecter" aria-label="Se déconnecter">
-              <span class="material-symbols-outlined ms-16" aria-hidden="true">logout</span>
-            </button>
+            <div class="account-actions">
+              <button type="button" class="account-action-btn hidden" id="open-users-btn" title="Gérer les utilisateurs">
+                <span class="material-symbols-outlined ms-16" aria-hidden="true">group</span>
+                <span>Utilisateurs</span>
+              </button>
+              <button type="button" class="account-action-btn" id="open-profile-btn" title="Mon profil">
+                <span class="material-symbols-outlined ms-16" aria-hidden="true">manage_accounts</span>
+                <span>Profil</span>
+              </button>
+              <button type="button" class="account-action-btn danger-action" id="logout-btn" title="Se déconnecter" aria-label="Se déconnecter">
+                <span class="material-symbols-outlined ms-16" aria-hidden="true">logout</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

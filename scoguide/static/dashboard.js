@@ -3,7 +3,18 @@
    Guest Info Chat, Explorer & Concours
    ========================================================================== */
 (() => {
-  const VIEWS = ["dashboard", "onboarding", "chat", "explorer", "concours", "profile", "admin"];
+  const VIEWS = [
+    "dashboard",
+    "onboarding",
+    "chat",
+    "universites-etat",
+    "universites-privees",
+    "ipes",
+    "concours",
+    "profile",
+    "admin",
+    "admin-rag",
+  ];
   const DASH_TABS = ["overview", "cursus", "schools"];
 
   let currentUser = null;
@@ -17,14 +28,21 @@
   let activeInstCategory = "all";
   let dashInstPage = 1;
   const DASH_INST_PER_PAGE = 6;
-  let explorerLoaded = false;
-  let explorerPublicCache = [];
-  let explorerIpesCache = [];
-  let explorerPubPage = 1;
-  let explorerIpesPage = 1;
-  let explorerIpesTotal = 0;
-  let explorerIpesTotalPages = 1;
-  let explorerSearchTimer = null;
+  let pubUnivLoaded = false;
+  let pubUnivCache = [];
+  let pubUnivPage = 1;
+  let pubUnivSearchTimer = null;
+  let privUnivLoaded = false;
+  let privUnivCache = [];
+  let privUnivPage = 1;
+  let privUnivSearchTimer = null;
+  let ipesLoaded = false;
+  let ipesFiltersLoaded = false;
+  let ipesCache = [];
+  let ipesPage = 1;
+  let ipesTotal = 0;
+  let ipesTotalPages = 1;
+  let ipesSearchTimer = null;
   let concoursLoaded = false;
   let concoursCache = [];
   let concoursPage = 1;
@@ -37,7 +55,6 @@
   const sidebarBackLandingBtn = document.getElementById("sidebar-back-landing-btn");
   const navLockDash = document.getElementById("nav-lock-dash");
   const navLockWizard = document.getElementById("nav-lock-wizard");
-  const navLockProfile = document.getElementById("nav-lock-profile");
   const guestChatBanner = document.getElementById("guest-chat-banner");
 
   // Gates & Dashboard Ready
@@ -96,16 +113,7 @@
   const institutionsContainer = document.getElementById("recommended-institutions-container");
   const instCategoryPills = document.getElementById("inst-category-pills");
 
-  // Explorer & Concours
-  const explorerRegionSelect = document.getElementById("explorer-region-select");
-  const explorerCatSelect = document.getElementById("explorer-cat-select");
-  const explorerSearchInput = document.getElementById("explorer-search-input");
-  const explorerPublicWrap = document.getElementById("explorer-public-wrap");
-  const explorerIpesWrap = document.getElementById("explorer-ipes-wrap");
-  const explorerPublicGrid = document.getElementById("explorer-public-grid");
-  const explorerIpesGrid = document.getElementById("explorer-ipes-grid");
-  const explorerPubCount = document.getElementById("explorer-pub-count");
-  const explorerIpesCount = document.getElementById("explorer-ipes-count");
+  // Concours
   const concoursPills = document.getElementById("concours-level-pills");
   const concoursGrid = document.getElementById("concours-grid");
 
@@ -171,9 +179,13 @@
     onboarding: "/onboarding/",
     chat: "/chat/",
     explorer: "/universites/",
+    "universites-etat": "/universites-etat/",
+    "universites-privees": "/universites-privees/",
+    ipes: "/ipes/",
     concours: "/concours/",
     profile: "/profil/",
     admin: "/administration/",
+    "admin-rag": "/administration/rag/",
   };
 
   const ROUTE_TO_TITLE = {
@@ -182,9 +194,13 @@
     onboarding: "Mon Bilan d'Orientation — ScoGuide",
     chat: "Assistant IA d'Orientation — ScoGuide",
     explorer: "Universités d'État & IPES MINESUP — ScoGuide",
+    "universites-etat": "Universités d'État — ScoGuide",
+    "universites-privees": "Universités privées — ScoGuide",
+    ipes: "IPES agréés MINESUP — ScoGuide",
     concours: "Grands Concours Nationaux — ScoGuide",
     profile: "Mon Profil & Compte — ScoGuide",
     admin: "Tableau de bord Administrateur — ScoGuide",
+    "admin-rag": "Base RAG & Indexation IA — ScoGuide",
   };
 
   function resolveRouteFromPath(pathname) {
@@ -192,9 +208,12 @@
     if (clean === "/dashboard") return "dashboard";
     if (clean === "/onboarding") return "onboarding";
     if (clean === "/chat") return "chat";
-    if (clean === "/universites") return "explorer";
+    if (clean === "/universites" || clean === "/universites-etat") return "universites-etat";
+    if (clean === "/universites-privees") return "universites-privees";
+    if (clean === "/ipes") return "ipes";
     if (clean === "/concours") return "concours";
     if (clean === "/profil") return "profile";
+    if (clean === "/administration/rag") return "admin-rag";
     if (clean === "/administration") return "admin";
     return "landing";
   }
@@ -214,6 +233,7 @@
   let pubExpCategory = "public";
   let pubExpPage = 1;
   let pubPublicPage = 1;
+  let pubPrivatePage = 1;
   let pubPublicAllCache = [];
   let pubExpFiltersLoaded = false;
   let pubExpSearchTimer = null;
@@ -305,12 +325,22 @@
 
   function showApp(targetView, opts = {}) {
     const pushState = opts.pushState !== false;
-    const requested = targetView || (currentUser ? "dashboard" : "chat");
+    let requested = targetView || (currentUser ? "dashboard" : "chat");
+    if (requested === "explorer") requested = "universites-etat";
 
     // En mode invité (non connecté), les pages Annuaire et Concours restent
     // dans le portail public cohérent (header + pages propres + footer, SANS sidebar dashboard).
-    if (!currentUser && (requested === "explorer" || requested === "concours")) {
-      showPublicPage(requested, { pushState });
+    const isEstabRoute = ["universites-etat", "universites-privees", "ipes"].includes(requested);
+    if (!currentUser && (isEstabRoute || requested === "concours")) {
+      if (isEstabRoute) {
+        pubExpCategory = requested === "universites-privees" ? "private" : requested === "ipes" ? "ipes" : "public";
+        document.querySelectorAll("#pub-exp-cat-pills .im-pill-tab").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-pub-cat") === pubExpCategory);
+        });
+        showPublicPage("explorer", { pushState });
+      } else {
+        showPublicPage("concours", { pushState });
+      }
       return;
     }
 
@@ -330,7 +360,6 @@
     appShell.classList.toggle("admin-mode", isAdmin);
     navLockDash?.classList.toggle("hidden", !isGuest);
     navLockWizard?.classList.toggle("hidden", !isGuest);
-    navLockProfile?.classList.toggle("hidden", !isGuest);
     guestChatBanner?.classList.toggle("hidden", !isGuest);
     sidebarBackLandingBtn?.classList.toggle("hidden", !isGuest);
     document.getElementById("topbar-guest-nav")?.classList.toggle("hidden", !isGuest);
@@ -422,6 +451,7 @@
   }
 
   function switchView(viewName, opts = {}) {
+    if (viewName === "explorer") viewName = "universites-etat";
     if (!VIEWS.includes(viewName)) viewName = currentUser ? (currentUser.role === "admin" ? "admin" : "dashboard") : "chat";
     // Un administrateur gère le système : il n'utilise pas les vues étudiantes (recommandations / bilan / chat élève)
     if (currentUser && currentUser.role === "admin" && ["dashboard", "onboarding", "chat"].includes(viewName)) {
@@ -438,15 +468,19 @@
     document.querySelectorAll("[data-view]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
     });
+    document.getElementById("open-profile-btn")?.classList.toggle("active", viewName === "profile");
 
     const VIEW_HEADINGS = {
       dashboard: "Tableau de bord",
       onboarding: "Mon bilan d'orientation",
       chat: "Assistant IA",
-      explorer: "Universités & IPES",
+      "universites-etat": "Universités d'État",
+      "universites-privees": "Universités privées",
+      ipes: "IPES agréés MINESUP",
       concours: "Concours nationaux",
       profile: "Mon profil",
       admin: "Administration Plateforme",
+      "admin-rag": "Base RAG & Indexation IA",
     };
     const topbarHeading = document.getElementById("topbar-view-heading");
     if (topbarHeading) {
@@ -466,8 +500,14 @@
       syncProfilePageState();
     } else if (viewName === "admin") {
       syncAdminDashboardState();
-    } else if (viewName === "explorer" && !explorerLoaded) {
-      loadExplorerData();
+    } else if (viewName === "admin-rag") {
+      syncAdminRagState();
+    } else if (viewName === "universites-etat" && !pubUnivLoaded) {
+      loadPubUnivData(true);
+    } else if (viewName === "universites-privees" && !privUnivLoaded) {
+      loadPrivUnivData(true);
+    } else if (viewName === "ipes" && !ipesLoaded) {
+      loadIpesPageData(true);
     } else if (viewName === "concours" && !concoursLoaded) {
       loadConcoursData("");
     }
@@ -1253,12 +1293,10 @@
         : allInst.filter((inst) => inst.category === activeInstCategory);
 
     const rangeEl = document.getElementById("dash-inst-range");
-    const pagerTop = document.getElementById("dash-inst-pager");
     const pagerBot = document.getElementById("dash-inst-pager-bottom");
 
     if (!filtered.length) {
       if (rangeEl) rangeEl.textContent = "0 établissement";
-      renderPager(pagerTop, 1, 1, () => {});
       renderPager(pagerBot, 1, 1, () => {});
       institutionsContainer.innerHTML = `<p class="inst-desc">Aucun établissement dans cette catégorie. Ajuste ta mobilité ou ton budget dans ton bilan.</p>`;
       return;
@@ -1312,7 +1350,6 @@
       renderRecommendedInstitutions();
       document.getElementById("dash-panel-schools")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    renderPager(pagerTop, dashInstPage, totalPages, onPage);
     renderPager(pagerBot, dashInstPage, totalPages, onPage);
   }
 
@@ -1768,9 +1805,117 @@
     });
   }
 
+  function openPrivateUniversityDetailModal(u) {
+    const modal = document.getElementById("ipes-modal");
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    if (!modal || !titleEl || !bodyEl) return;
+
+    titleEl.textContent = u.nom || "Université privée";
+    const tracks = String(u.points_cles || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    bodyEl.innerHTML = `
+      <div class="st-fiche-kpis">
+        <div>
+          <span class="st-fiche-kpi-lbl">Ville(s)</span>
+          <span class="st-fiche-kpi-val">${esc(u.ville || "—")}</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Région</span>
+          <span class="st-fiche-kpi-val">${esc(u.region || "Cameroun")}</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Statut</span>
+          <span class="st-fiche-kpi-val">${u.type_etab === "universite" ? "Université privée" : "Grand Institut"}</span>
+        </div>
+        <div>
+          <span class="st-fiche-kpi-lbl">Tutelle</span>
+          <span class="st-fiche-kpi-val mono">MINESUP</span>
+        </div>
+      </div>
+      <div class="st-fiche-panel">
+        <div class="st-fiche-grid-2">
+          <div class="st-fiche-tile">
+            <span>Catégorie officielle</span>
+            <strong>${esc(u.categorie || "Établissement privé agréé")}</strong>
+          </div>
+          <div class="st-fiche-tile">
+            <span>Implantation</span>
+            <strong>${esc(u.ville || "Cameroun")} (${esc(u.region || "Cameroun")})</strong>
+          </div>
+        </div>
+      </div>
+      ${tracks.length ? `<div class="modal-section"><h4>Filières &amp; points forts</h4><ul class="xai-justifications">${tracks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+      <div class="modal-section" style="padding-top:14px;border-top:1px solid var(--st-outline-variant);display:flex;justify-content:flex-end;">
+        <button type="button" class="st-btn-primary" id="modal-univ-ask-btn">Poser une question sur cet établissement à l'IA</button>
+      </div>
+    `;
+    modal.classList.remove("hidden");
+    bodyEl.querySelector("#modal-univ-ask-btn")?.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      window.ScoGuideApp?.openChatWithPrompt(
+        `Donne-moi les filières, conditions d'admission, frais de scolarité indicatifs et contacts de ${u.nom} (${u.ville}).`
+      );
+    });
+  }
+
+  function buildPrivateUniversityImCard(u) {
+    const card = document.createElement("article");
+    card.className = "im-card";
+    const sigleMatch = String(u.nom || "").match(/\(([A-Za-z0-9'-]{2,8})\)/);
+    const sigle = sigleMatch ? sigleMatch[1].toUpperCase() : monogram(u.nom, "UP");
+    const badgeLabel = u.type_etab === "universite" ? "Université privée" : "Grand Institut";
+    const tags = String(u.points_cles || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 3);
+
+    card.innerHTML = `
+      <div class="im-card-head">
+        <div class="im-card-author">
+          <div class="im-avatar">${esc(sigle)}</div>
+          <div class="im-author-meta">
+            <h3 title="${esc(u.nom)}">${esc(u.nom)}</h3>
+            <span class="im-badge">${esc(badgeLabel)}</span>
+          </div>
+        </div>
+        <span class="im-type-chip">Privé</span>
+      </div>
+      <div class="im-card-banner">
+        <span class="im-banner-kicker">${esc(u.ville || "")} · ${esc(u.region || "Cameroun")}</span>
+        <strong class="im-clamp-1" title="${esc(u.categorie || "")}">${esc(u.categorie || badgeLabel)}</strong>
+      </div>
+      <div class="im-card-body">
+        <div class="im-card-loc-price">
+          <span class="im-loc">${PIN_SVG}${esc(u.region || "Cameroun")}</span>
+          <strong class="im-price">${esc(u.ville || "")}</strong>
+        </div>
+        <div class="im-card-tags">
+          ${tags.length ? tags.map((t) => `<span>${esc(truncateClean(t, 26))}</span>`).join("") : "<span>Filières reconnues</span>"}
+        </div>
+      </div>
+      <div class="im-card-foot">
+        <button type="button" class="im-foot-link exp-fiche-btn">Voir la fiche</button>
+        <button type="button" class="im-foot-cta exp-chat-btn">Demander à l'IA</button>
+      </div>
+    `;
+    card.querySelector(".exp-fiche-btn").addEventListener("click", () => openPrivateUniversityDetailModal(u));
+    card.querySelector(".exp-chat-btn").addEventListener("click", () => {
+      window.ScoGuideApp?.openChatWithPrompt(
+        `Donne-moi les filières, conditions d'admission, frais de scolarité indicatifs et contacts de ${u.nom} (${u.ville}).`
+      );
+    });
+    return card;
+  }
+
   function syncPublicExplorerFilterControls() {
     const isIpes = pubExpCategory === "ipes";
-    document.getElementById("pub-exp-univ-jump")?.classList.toggle("hidden", isIpes);
+    const isPublic = pubExpCategory === "public";
+    document.getElementById("pub-exp-univ-jump")?.classList.toggle("hidden", !isPublic);
     document.getElementById("pub-exp-domain")?.classList.toggle("hidden", !isIpes);
     document.getElementById("pub-exp-diploma")?.classList.toggle("hidden", !isIpes);
     document.getElementById("pub-exp-lang")?.classList.toggle("hidden", !isIpes);
@@ -1793,6 +1938,7 @@
     if (resetPage) {
       pubExpPage = 1;
       pubPublicPage = 1;
+      pubPrivatePage = 1;
     }
     syncPublicExplorerFilterControls();
 
@@ -1818,11 +1964,12 @@
     const activeGrid =
       pubExpCategory === "public"
         ? document.getElementById("pub-exp-public-grid")
-        : document.getElementById("pub-exp-ipes-grid");
-    const pubWrapPre = document.getElementById("pub-exp-public-wrap");
-    const ipesWrapPre = document.getElementById("pub-exp-ipes-wrap");
-    pubWrapPre?.classList.toggle("hidden", pubExpCategory !== "public");
-    ipesWrapPre?.classList.toggle("hidden", pubExpCategory !== "ipes");
+        : pubExpCategory === "private"
+          ? document.getElementById("pub-exp-private-grid")
+          : document.getElementById("pub-exp-ipes-grid");
+    document.getElementById("pub-exp-public-wrap")?.classList.toggle("hidden", pubExpCategory !== "public");
+    document.getElementById("pub-exp-private-wrap")?.classList.toggle("hidden", pubExpCategory !== "private");
+    document.getElementById("pub-exp-ipes-wrap")?.classList.toggle("hidden", pubExpCategory !== "ipes");
     renderImGridSkeleton(activeGrid, PUB_PER_PAGE);
     beginPublicLoading();
 
@@ -1867,10 +2014,9 @@
         }
       }
 
-      const pubWrap = document.getElementById("pub-exp-public-wrap");
-      const ipesWrap = document.getElementById("pub-exp-ipes-wrap");
-      pubWrap?.classList.toggle("hidden", pubExpCategory !== "public");
-      ipesWrap?.classList.toggle("hidden", pubExpCategory !== "ipes");
+      document.getElementById("pub-exp-public-wrap")?.classList.toggle("hidden", pubExpCategory !== "public");
+      document.getElementById("pub-exp-private-wrap")?.classList.toggle("hidden", pubExpCategory !== "private");
+      document.getElementById("pub-exp-ipes-wrap")?.classList.toggle("hidden", pubExpCategory !== "ipes");
 
       if (pubExpCategory === "public") {
         let pubList = data.public_universities || [];
@@ -1904,8 +2050,37 @@
           loadPublicExplorerData(false);
           document.getElementById("pub-exp-public-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
         };
-        renderPager(document.getElementById("pub-exp-public-pager"), pubPublicPage, totalPages, onPubPage);
         renderPager(document.getElementById("pub-exp-public-pager-bottom"), pubPublicPage, totalPages, onPubPage);
+      } else if (pubExpCategory === "private") {
+        const privList = data.private_universities || [];
+        const totalPages = Math.max(1, Math.ceil(privList.length / PUB_PER_PAGE));
+        pubPrivatePage = Math.min(pubPrivatePage, totalPages);
+        const slice = privList.slice((pubPrivatePage - 1) * PUB_PER_PAGE, pubPrivatePage * PUB_PER_PAGE);
+
+        const privCount = document.getElementById("pub-exp-private-count");
+        const privGrid = document.getElementById("pub-exp-private-grid");
+        if (privCount) privCount.textContent = String(privList.length);
+        if (privGrid) {
+          privGrid.innerHTML = "";
+          if (!slice.length) {
+            privGrid.appendChild(
+              buildAgentHandoffCard({
+                queryText: q || region,
+                kindLabel: "université privée",
+                subject: `Fais une recherche actualisée sur l'université privée « ${q || region} » au Cameroun : filières, frais et conditions d'admission.`,
+                onReset: () => document.getElementById("pub-exp-reset-btn")?.click(),
+              })
+            );
+          } else {
+            slice.forEach((u) => privGrid.appendChild(buildPrivateUniversityImCard(u)));
+          }
+        }
+        const onPrivPage = (pg) => {
+          pubPrivatePage = pg;
+          loadPublicExplorerData(false);
+          document.getElementById("pub-exp-private-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        renderPager(document.getElementById("pub-exp-private-pager-bottom"), pubPrivatePage, totalPages, onPrivPage);
       } else {
         const ipesList = data.ipes_sample || [];
         const matched = Number(data.ipes_matched_count ?? ipesList.length);
@@ -1935,7 +2110,6 @@
           loadPublicExplorerData(false);
           document.getElementById("pub-exp-ipes-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
         };
-        renderPager(document.getElementById("pub-exp-ipes-pager"), curPage, totalPages, onPage);
         renderPager(document.getElementById("pub-exp-ipes-pager-bottom"), curPage, totalPages, onPage);
       }
     } catch {
@@ -2008,89 +2182,179 @@
       renderPublicConcours();
       document.getElementById("public-page-concours")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    renderPager(document.getElementById("pub-conc-pager"), pubConcPage, totalPages, onPubConcPage);
     renderPager(document.getElementById("pub-conc-pager-bottom"), pubConcPage, totalPages, onPubConcPage);
   }
 
   // ---------------------------------------------------------------------------
-  // Authenticated Workspace Explorer & Concours (Unified .im-card + Pagination)
+  // Authenticated Workspace : 3 Pages Établissements séparées + Concours
   // ---------------------------------------------------------------------------
-  async function loadExplorerData(resetPage = false) {
-    if (resetPage) {
-      explorerPubPage = 1;
-      explorerIpesPage = 1;
-    }
-    const region = explorerRegionSelect.value || "";
-    const cat = explorerCatSelect.value || "all";
-    const q = (explorerSearchInput.value || "").trim();
-    explorerPublicWrap.classList.toggle("hidden", cat === "ipes");
-    explorerIpesWrap.classList.toggle("hidden", cat === "public");
-    if (cat !== "ipes") renderImGridSkeleton(explorerPublicGrid, WORKSPACE_PER_PAGE);
-    if (cat !== "public") renderImGridSkeleton(explorerIpesGrid, WORKSPACE_PER_PAGE);
+  async function loadPubUnivData(resetPage = false) {
+    if (resetPage) pubUnivPage = 1;
+    const grid = document.getElementById("pub-univ-grid");
+    const region = document.getElementById("pub-univ-region")?.value || "";
+    const systeme = document.getElementById("pub-univ-system")?.value || "";
+    const q = (document.getElementById("pub-univ-search")?.value || "").trim();
+    document.getElementById("pub-univ-reset")?.classList.toggle("hidden", !(region || systeme || q));
+    renderImGridSkeleton(grid, WORKSPACE_PER_PAGE);
     try {
-      const params = new URLSearchParams();
+      const params = new URLSearchParams({ category: "public" });
       if (region) params.set("region", region);
-      if (cat && cat !== "all") params.set("category", cat);
+      if (systeme) params.set("systeme", systeme);
       if (q) params.set("q", q);
-      params.set("page", String(explorerIpesPage));
-      params.set("per_page", String(WORKSPACE_PER_PAGE));
       const res = await fetch(`/api/orientation/universities?${params.toString()}`);
       if (!res.ok) return;
       const data = await res.json();
-      explorerLoaded = true;
-      explorerPublicCache = data.public_universities || [];
-      explorerIpesCache = data.ipes_sample || [];
-      explorerIpesTotal = Number(data.ipes_matched_count ?? explorerIpesCache.length);
-      explorerIpesPage = Number(data.ipes_page || explorerIpesPage);
-      explorerIpesTotalPages = Number(data.ipes_total_pages || 1);
-      renderExplorer();
+      pubUnivLoaded = true;
+      pubUnivCache = data.public_universities || [];
+      renderPubUniv();
     } catch {
       // Ignore
     }
   }
 
-  function renderExplorer() {
-    const cat = explorerCatSelect.value || "all";
-    const pubList = explorerPublicCache;
-    const ipesList = explorerIpesCache;
-
-    explorerPublicWrap.classList.toggle("hidden", cat === "ipes");
-    explorerIpesWrap.classList.toggle("hidden", cat === "public");
-
-    // Pagination Universités publiques (6 par page)
-    const pubTotalPages = Math.max(1, Math.ceil(pubList.length / WORKSPACE_PER_PAGE));
-    explorerPubPage = Math.min(explorerPubPage, pubTotalPages);
-    const pubSlice = pubList.slice((explorerPubPage - 1) * WORKSPACE_PER_PAGE, explorerPubPage * WORKSPACE_PER_PAGE);
-    explorerPubCount.textContent = String(pubList.length);
-    explorerPublicGrid.innerHTML = "";
-    if (!pubSlice.length) {
-      explorerPublicGrid.innerHTML = `<p class="inst-desc">Aucune université d'État ne correspond à ces critères.</p>`;
+  function renderPubUniv() {
+    const grid = document.getElementById("pub-univ-grid");
+    const countEl = document.getElementById("pub-univ-count");
+    if (!grid) return;
+    const totalPages = Math.max(1, Math.ceil(pubUnivCache.length / WORKSPACE_PER_PAGE));
+    pubUnivPage = Math.min(pubUnivPage, totalPages);
+    const slice = pubUnivCache.slice((pubUnivPage - 1) * WORKSPACE_PER_PAGE, pubUnivPage * WORKSPACE_PER_PAGE);
+    if (countEl) countEl.textContent = String(pubUnivCache.length);
+    grid.innerHTML = "";
+    if (!slice.length) {
+      grid.innerHTML = `<p class="inst-desc">Aucune université d'État ne correspond à ces filtres.</p>`;
     } else {
-      pubSlice.forEach((u) => explorerPublicGrid.appendChild(buildUniversityImCard(u)));
+      slice.forEach((u) => grid.appendChild(buildUniversityImCard(u)));
     }
-    const onPubPage = (pg) => {
-      explorerPubPage = pg;
-      renderExplorer();
-      explorerPublicWrap?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const onPage = (pg) => {
+      pubUnivPage = pg;
+      renderPubUniv();
+      document.getElementById("pub-univ-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    renderPager(document.getElementById("explorer-pub-pager"), explorerPubPage, pubTotalPages, onPubPage);
-    renderPager(document.getElementById("explorer-pub-pager-bottom"), explorerPubPage, pubTotalPages, onPubPage);
+    renderPager(document.getElementById("pub-univ-pager-bottom"), pubUnivPage, totalPages, onPage);
+  }
 
-    // Pagination IPES (serveur, 6 par page)
-    explorerIpesCount.textContent = String(explorerIpesTotal);
-    explorerIpesGrid.innerHTML = "";
-    if (!ipesList.length) {
-      explorerIpesGrid.innerHTML = `<p class="inst-desc">Aucun IPES ne correspond à ces critères.</p>`;
-    } else {
-      ipesList.forEach((ip) => explorerIpesGrid.appendChild(buildIpesImCard(ip)));
+  async function loadPrivUnivData(resetPage = false) {
+    if (resetPage) privUnivPage = 1;
+    const grid = document.getElementById("priv-univ-grid");
+    const region = document.getElementById("priv-univ-region")?.value || "";
+    const ptype = document.getElementById("priv-univ-type")?.value || "";
+    const q = (document.getElementById("priv-univ-search")?.value || "").trim();
+    document.getElementById("priv-univ-reset")?.classList.toggle("hidden", !(region || ptype || q));
+    renderImGridSkeleton(grid, WORKSPACE_PER_PAGE);
+    try {
+      const params = new URLSearchParams({ category: "private" });
+      if (region) params.set("region", region);
+      if (ptype) params.set("private_type", ptype);
+      if (q) params.set("q", q);
+      const res = await fetch(`/api/orientation/universities?${params.toString()}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      privUnivLoaded = true;
+      privUnivCache = data.private_universities || [];
+      renderPrivUniv();
+    } catch {
+      // Ignore
     }
-    const onIpesPage = (pg) => {
-      explorerIpesPage = pg;
-      loadExplorerData(false);
-      explorerIpesWrap?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderPrivUniv() {
+    const grid = document.getElementById("priv-univ-grid");
+    const countEl = document.getElementById("priv-univ-count");
+    if (!grid) return;
+    const totalPages = Math.max(1, Math.ceil(privUnivCache.length / WORKSPACE_PER_PAGE));
+    privUnivPage = Math.min(privUnivPage, totalPages);
+    const slice = privUnivCache.slice((privUnivPage - 1) * WORKSPACE_PER_PAGE, privUnivPage * WORKSPACE_PER_PAGE);
+    if (countEl) countEl.textContent = String(privUnivCache.length);
+    grid.innerHTML = "";
+    if (!slice.length) {
+      grid.innerHTML = `<p class="inst-desc">Aucune université privée ne correspond à ces filtres.</p>`;
+    } else {
+      slice.forEach((u) => grid.appendChild(buildPrivateUniversityImCard(u)));
+    }
+    const onPage = (pg) => {
+      privUnivPage = pg;
+      renderPrivUniv();
+      document.getElementById("priv-univ-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    renderPager(document.getElementById("explorer-ipes-pager"), explorerIpesPage, explorerIpesTotalPages, onIpesPage);
-    renderPager(document.getElementById("explorer-ipes-pager-bottom"), explorerIpesPage, explorerIpesTotalPages, onIpesPage);
+    renderPager(document.getElementById("priv-univ-pager-bottom"), privUnivPage, totalPages, onPage);
+  }
+
+  async function loadIpesPageData(resetPage = false) {
+    if (resetPage) ipesPage = 1;
+    const grid = document.getElementById("ipes-grid");
+    const region = document.getElementById("ipes-region")?.value || "";
+    const domaine = document.getElementById("ipes-domain")?.value || "";
+    const diplome = document.getElementById("ipes-diploma")?.value || "";
+    const langue = document.getElementById("ipes-lang")?.value || "";
+    const q = (document.getElementById("ipes-search")?.value || "").trim();
+    document.getElementById("ipes-reset")?.classList.toggle("hidden", !(region || domaine || diplome || langue || q));
+    renderImGridSkeleton(grid, WORKSPACE_PER_PAGE);
+    try {
+      const params = new URLSearchParams({
+        category: "ipes",
+        page: String(ipesPage),
+        per_page: String(WORKSPACE_PER_PAGE),
+      });
+      if (region) params.set("region", region);
+      if (domaine) params.set("domaine", domaine);
+      if (diplome) params.set("diplome", diplome);
+      if (langue) params.set("langue", langue);
+      if (q) params.set("q", q);
+      const res = await fetch(`/api/orientation/universities?${params.toString()}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      ipesLoaded = true;
+
+      if (!ipesFiltersLoaded) {
+        ipesFiltersLoaded = true;
+        const domSel = document.getElementById("ipes-domain");
+        const dipSel = document.getElementById("ipes-diploma");
+        if (domSel && data.domains_list) {
+          data.domains_list.forEach((d) => {
+            const opt = document.createElement("option");
+            opt.value = d;
+            opt.textContent = d;
+            domSel.appendChild(opt);
+          });
+        }
+        if (dipSel && data.diplomas_list) {
+          data.diplomas_list.forEach((d) => {
+            const opt = document.createElement("option");
+            opt.value = d;
+            opt.textContent = d;
+            dipSel.appendChild(opt);
+          });
+        }
+      }
+
+      ipesCache = data.ipes_sample || [];
+      ipesTotal = Number(data.ipes_matched_count ?? ipesCache.length);
+      ipesPage = Number(data.ipes_page || ipesPage);
+      ipesTotalPages = Number(data.ipes_total_pages || 1);
+      renderIpesPage();
+    } catch {
+      // Ignore
+    }
+  }
+
+  function renderIpesPage() {
+    const grid = document.getElementById("ipes-grid");
+    const countEl = document.getElementById("ipes-count");
+    if (!grid) return;
+    if (countEl) countEl.textContent = String(ipesTotal);
+    grid.innerHTML = "";
+    if (!ipesCache.length) {
+      grid.innerHTML = `<p class="inst-desc">Aucun IPES ne correspond à ces filtres.</p>`;
+    } else {
+      ipesCache.forEach((ip) => grid.appendChild(buildIpesImCard(ip)));
+    }
+    const onPage = (pg) => {
+      ipesPage = pg;
+      loadIpesPageData(false);
+      document.getElementById("ipes-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    renderPager(document.getElementById("ipes-pager-bottom"), ipesPage, ipesTotalPages, onPage);
   }
 
   async function loadConcoursData(niveau) {
@@ -2135,7 +2399,6 @@
       renderConcours();
       document.getElementById("view-concours")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    renderPager(document.getElementById("concours-pager"), concoursPage, totalPages, onConcPage);
     renderPager(document.getElementById("concours-pager-bottom"), concoursPage, totalPages, onConcPage);
   }
 
@@ -2159,11 +2422,15 @@
         presetSelect.appendChild(opt);
       });
 
-      (data.regions || []).forEach((r) => {
-        const opt = document.createElement("option");
-        opt.value = r;
-        opt.textContent = r;
-        explorerRegionSelect.appendChild(opt);
+      ["pub-univ-region", "priv-univ-region", "ipes-region", "rag-region"].forEach((selId) => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        (data.regions || []).forEach((r) => {
+          const opt = document.createElement("option");
+          opt.value = r;
+          opt.textContent = r;
+          sel.appendChild(opt);
+        });
       });
 
       renderDomainChips();
@@ -2215,12 +2482,14 @@
         syncWizardAuthState();
         syncProfilePageState();
         syncAdminDashboardState();
+        syncAdminRagState();
       }
       return;
     }
 
     syncProfilePageState();
     if (activeView === "admin") syncAdminDashboardState();
+    if (activeView === "admin-rag") syncAdminRagState();
 
     // Utilisateur connecté : pré-remplit sa série si connue
     if (currentUser.bac_series && !lastProfile) {
@@ -2238,7 +2507,15 @@
 
     // Un compte administrateur arrive directement sur son Tableau de bord Admin
     if (currentUser.role === "admin") {
-      const allowedAdminRoutes = new Set(["admin", "explorer", "concours", "profile"]);
+      const allowedAdminRoutes = new Set([
+        "admin",
+        "admin-rag",
+        "universites-etat",
+        "universites-privees",
+        "ipes",
+        "concours",
+        "profile",
+      ]);
       if (eventType === "init" && allowedAdminRoutes.has(currentRoute)) {
         showApp(currentRoute, { pushState: false });
       } else {
@@ -2676,11 +2953,9 @@
       const convsHtml = convs.length
         ? `
           <div class="st-fiche-panel" style="margin-bottom:0;">
-            <div class="explorer-subhead-bar" style="margin-bottom:10px;">
-              <strong style="color:var(--st-primary);font-size:13.5px;">Discussions IA (${convs.length})</strong>
-              <div class="im-pagination" id="adm-detail-convs-pager"></div>
-            </div>
+            <strong style="display:block;margin-bottom:8px;color:var(--st-primary);font-size:13.5px;">Discussions IA (${convs.length})</strong>
             <ul class="xai-justifications" id="adm-detail-convs-list" style="margin:0;"></ul>
+            <div class="im-pagination-bottom" id="adm-detail-convs-pager"></div>
           </div>
         `
         : `<p class="inst-desc" style="margin:0;">Aucune discussion enregistrée avec l'Assistant IA.</p>`;
@@ -2717,7 +2992,6 @@
     const tbody = document.getElementById("adm-users-tbody");
     const countEl = document.getElementById("adm-users-count");
     const rangeEl = document.getElementById("adm-users-range");
-    const pagerTop = document.getElementById("adm-users-pager");
     const pagerBot = document.getElementById("adm-users-pager-bottom");
     if (!tbody || !currentUser || currentUser.role !== "admin") return;
 
@@ -2829,7 +3103,6 @@
         loadAdminOverview(false);
         document.getElementById("adm-users-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
       };
-      renderPager(pagerTop, curPage, totalPages, onAdminPage);
       renderPager(pagerBot, curPage, totalPages, onAdminPage);
 
       tbody.innerHTML = "";
@@ -3043,6 +3316,393 @@
     }
   });
 
+  // ---------------------------------------------------------------------------
+  // Admin RAG Base Updater & Background Indexing (/administration/rag/)
+  // ---------------------------------------------------------------------------
+  let ragJobsPage = 1;
+  let ragPollTimer = null;
+  let ragTrackedJobId = null;
+
+  function showRagFeedback(msg, isSuccess = false) {
+    const el = document.getElementById("rag-feedback");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden", "success");
+    if (isSuccess) el.classList.add("success");
+  }
+
+  function hideRagFeedback() {
+    const el = document.getElementById("rag-feedback");
+    if (!el) return;
+    el.textContent = "";
+    el.classList.add("hidden");
+  }
+
+  function setRagCategory(cat) {
+    const normalized = ["public", "private", "ipes"].includes(cat) ? cat : "public";
+    const catInput = document.getElementById("rag-category");
+    if (catInput) catInput.value = normalized;
+    document.querySelectorAll("#rag-cat-pills [data-rag-cat]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-rag-cat") === normalized);
+    });
+    document.getElementById("rag-field-categorie")?.classList.toggle("hidden", normalized !== "private");
+    const nomEl = document.getElementById("rag-nom");
+    const filLbl = document.getElementById("rag-filieres-label");
+    if (nomEl) {
+      nomEl.placeholder =
+        normalized === "public"
+          ? "Ex. : Université de Douala, Université de Yaoundé I…"
+          : normalized === "private"
+            ? "Ex. : UCAC, Université des Montagnes, The ICT University…"
+            : "Ex. : Institut Universitaire de la Côte (IUC), IUG, Siantou…";
+    }
+    if (filLbl) {
+      filLbl.textContent =
+        normalized === "public"
+          ? "Facultés / Grandes Écoles"
+          : normalized === "private"
+            ? "Filières & points clés"
+            : "Filières / Spécialités IPES";
+    }
+  }
+
+  function stopRagJobPolling() {
+    if (ragPollTimer) {
+      window.clearTimeout(ragPollTimer);
+      ragPollTimer = null;
+    }
+  }
+
+  function renderLiveRagJob(job) {
+    const card = document.getElementById("rag-live-job-card");
+    const spinner = document.getElementById("rag-live-spinner");
+    const titleEl = document.getElementById("rag-live-title");
+    const stepEl = document.getElementById("rag-live-step");
+    const pctEl = document.getElementById("rag-live-pct");
+    const barEl = document.getElementById("rag-live-bar");
+    const logEl = document.getElementById("rag-live-log");
+    const srcEl = document.getElementById("rag-live-sources");
+    if (!card || !job) return;
+
+    const isRunning = job.status === "queued" || job.status === "running";
+    card.classList.remove("hidden");
+    spinner?.classList.toggle("hidden", !isRunning);
+    if (titleEl) {
+      const catNames = { public: "Université d'État", private: "Université privée", ipes: "IPES", all: "Base complète" };
+      titleEl.textContent = `${job.target_name} (${catNames[job.category] || job.category})`;
+    }
+    if (stepEl) {
+      stepEl.textContent = job.error ? `Erreur : ${job.error}` : (job.step_label || job.status);
+    }
+    const pct = Math.max(0, Math.min(100, Number(job.progress || 0)));
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (barEl) barEl.style.width = `${pct}%`;
+
+    if (logEl) {
+      const logs = job.steps_log || [];
+      logEl.innerHTML = logs
+        .map(
+          (entry) =>
+            `<div class="st-rag-log-line"><span class="st-mono">${esc(formatDateTimeFr(entry.at).split(" ")[1] || "")}</span><span>${esc(entry.message)}</span></div>`
+        )
+        .join("");
+    }
+
+    if (srcEl) {
+      const sources = job.web_sources || [];
+      if (!sources.length) {
+        srcEl.classList.add("hidden");
+        srcEl.innerHTML = "";
+      } else {
+        srcEl.classList.remove("hidden");
+        srcEl.innerHTML = `
+          <span class="st-rag-src-title">Sources web exploitées (${sources.length}) :</span>
+          <div class="st-rag-src-chips">
+            ${sources
+              .map((s) => {
+                const url = safeHttpUrl(s.url);
+                if (!url) return "";
+                return `<a class="source-chip" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.domain || truncateClean(s.title, 30))}</a>`;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+    }
+  }
+
+  async function pollRagJob(jobId) {
+    stopRagJobPolling();
+    if (!jobId || !currentUser || currentUser.role !== "admin") return;
+    ragTrackedJobId = jobId;
+    try {
+      const res = await fetch(`/api/admin/rag/jobs/${encodeURIComponent(jobId)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const job = data.job;
+      if (!job) return;
+      renderLiveRagJob(job);
+
+      if (job.status === "queued" || job.status === "running") {
+        ragPollTimer = window.setTimeout(() => pollRagJob(jobId), 1200);
+      } else {
+        ragTrackedJobId = null;
+        // Invalide les caches locaux des pages Établissements pour refléter les ajouts immédiatement
+        pubUnivLoaded = false;
+        privUnivLoaded = false;
+        ipesLoaded = false;
+        if (job.status === "completed") {
+          showRagFeedback(`Indexation terminée : ${job.target_name} est actif dans la base RAG.`, true);
+          showToast("Base RAG mise à jour et réindexée en arrière-plan.", "success");
+        } else {
+          showRagFeedback(job.error || "La tâche d'indexation a échoué.");
+        }
+        await loadRagAdminStatus(false);
+      }
+    } catch {
+      ragPollTimer = window.setTimeout(() => pollRagJob(jobId), 2000);
+    }
+  }
+
+  async function loadRagAdminStatus(resetPage = false) {
+    if (resetPage) ragJobsPage = 1;
+    const tbody = document.getElementById("rag-jobs-tbody");
+    if (!tbody || !currentUser || currentUser.role !== "admin") return;
+
+    try {
+      const res = await fetch(`/api/admin/rag/status?page=${ragJobsPage}&per_page=8`);
+      const data = await res.json();
+      if (!res.ok) {
+        showRagFeedback(data.error || "Impossible de charger l'état de la base RAG.");
+        return;
+      }
+
+      const s = data.stats || {};
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+      setTxt("rag-kpi-chunks", s.total_chunks ?? 0);
+      setTxt(
+        "rag-kpi-vectors",
+        s.vector_count ? `${s.vector_count} vecteurs ChromaDB` : "BM25+ hybride en mémoire"
+      );
+      setTxt(
+        "rag-kpi-univs",
+        `${s.public_universities_count ?? 11} / ${s.private_universities_count ?? 14}`
+      );
+      setTxt("rag-kpi-univs-sub", "Publiques / Privées & Grands Instituts");
+      setTxt("rag-kpi-ipes", s.ipes_count ?? 413);
+      setTxt("rag-kpi-backend", s.chromadb_enabled ? "BM25+ & ChromaDB" : "BM25+ Temps réel");
+      setTxt(
+        "rag-kpi-web-status",
+        `Web : ${s.web_search_enabled ? "Actif" : "Inactif"} · LLM : ${String(s.llm_provider || "offline").toUpperCase()}`
+      );
+
+      if (data.active_job) {
+        renderLiveRagJob(data.active_job);
+        if (ragTrackedJobId !== data.active_job.id) {
+          pollRagJob(data.active_job.id);
+        }
+      }
+
+      const jobs = data.jobs || [];
+      const total = Number(data.total_jobs ?? jobs.length);
+      const curPage = Number(data.page || 1);
+      const totalPages = Number(data.total_pages || 1);
+      const perPage = Number(data.per_page || 8);
+      ragJobsPage = curPage;
+
+      setTxt("rag-jobs-count", total);
+      const rangeEl = document.getElementById("rag-jobs-range");
+      if (rangeEl) {
+        if (!total) {
+          rangeEl.textContent = "Aucune tâche d'indexation pour le moment";
+        } else {
+          const fromIdx = (curPage - 1) * perPage + 1;
+          const toIdx = Math.min(total, fromIdx + jobs.length - 1);
+          rangeEl.textContent = `Affichage ${fromIdx}–${toIdx} sur ${total} tâche(s)`;
+        }
+      }
+
+      renderPager(document.getElementById("rag-jobs-pager-bottom"), curPage, totalPages, (pg) => {
+        ragJobsPage = pg;
+        loadRagAdminStatus(false);
+        document.getElementById("rag-jobs-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      tbody.innerHTML = "";
+      if (!jobs.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center;padding:24px;color:var(--st-on-surface-variant);">
+              Aucune mise à jour RAG lancée pour le moment. Utilisez le formulaire ci-dessus pour ajouter ou enrichir un établissement.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const catLabels = {
+        public: "Université d'État",
+        private: "Université privée",
+        ipes: "IPES MINESUP",
+        all: "Toute la base",
+      };
+      const statusMap = {
+        completed: { cls: "done", txt: "Terminé" },
+        running: { cls: "active", txt: "En cours…" },
+        queued: { cls: "pending", txt: "En file" },
+        failed: { cls: "inactive", txt: "Échec" },
+      };
+
+      jobs.forEach((j) => {
+        const st = statusMap[j.status] || statusMap.pending;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="st-adm-user-name">${esc(j.target_name)}</div>
+            <div class="st-adm-meta-sub">${esc(j.step_label || "")}</div>
+          </td>
+          <td><span class="st-pill-neutral">${esc(catLabels[j.category] || j.category)}</span></td>
+          <td>
+            <span class="st-status-pill ${st.cls}">${esc(st.txt)} (${esc(j.progress || 0)}%)</span>
+          </td>
+          <td>
+            <span class="st-mono">${esc((j.web_sources || []).length)} source(s)</span>
+          </td>
+          <td>
+            <div class="st-adm-meta-line">${esc(formatDateTimeFr(j.created_at))}</div>
+            <div class="st-adm-meta-sub">${esc(j.created_by || "admin")}</div>
+          </td>
+          <td>
+            <div class="st-adm-row-actions">
+              <button type="button" class="st-adm-act-btn rag-view-log-btn">Voir journal</button>
+            </div>
+          </td>
+        `;
+        tr.querySelector(".rag-view-log-btn")?.addEventListener("click", () => {
+          renderLiveRagJob(j);
+          document.getElementById("rag-live-job-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        tbody.appendChild(tr);
+      });
+    } catch {
+      showRagFeedback("Erreur réseau lors du chargement de la base RAG.");
+    }
+  }
+
+  function syncAdminRagState() {
+    const gate = document.getElementById("rag-admin-gate");
+    const ready = document.getElementById("rag-admin-ready");
+    if (!gate || !ready) return;
+    const isAdmin = Boolean(currentUser && currentUser.role === "admin");
+    gate.classList.toggle("hidden", isAdmin);
+    ready.classList.toggle("hidden", !isAdmin);
+    if (isAdmin) {
+      loadRagAdminStatus(false);
+    } else {
+      stopRagJobPolling();
+    }
+  }
+
+  document.getElementById("rag-cat-pills")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-rag-cat]");
+    if (!btn) return;
+    setRagCategory(btn.getAttribute("data-rag-cat") || "public");
+  });
+
+  document.getElementById("rag-refresh-btn")?.addEventListener("click", () => loadRagAdminStatus(false));
+
+  document.getElementById("rag-reindex-all-btn")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const prevHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Lancement…</span>`;
+    hideRagFeedback();
+    try {
+      const res = await fetch("/api/admin/rag/reindex", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        showRagFeedback(data.error || "Impossible de lancer la réindexation.");
+        return;
+      }
+      if (data.job) {
+        renderLiveRagJob(data.job);
+        pollRagJob(data.job.id);
+      }
+      showToast("Réindexation complète lancée en arrière-plan.", "info");
+    } catch {
+      showRagFeedback("Erreur réseau lors du lancement de la réindexation.");
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+    }
+  });
+
+  document.getElementById("rag-upsert-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideRagFeedback();
+    const submitBtn = document.getElementById("rag-submit-btn");
+    const payload = {
+      category: document.getElementById("rag-category")?.value || "public",
+      nom: (document.getElementById("rag-nom")?.value || "").trim(),
+      sigle: (document.getElementById("rag-sigle")?.value || "").trim(),
+      ville: (document.getElementById("rag-ville")?.value || "").trim(),
+      region: document.getElementById("rag-region")?.value || "",
+      systeme: document.getElementById("rag-systeme")?.value || "",
+      categorie: (document.getElementById("rag-categorie")?.value || "").trim(),
+      diplomes: (document.getElementById("rag-diplomes")?.value || "").trim(),
+      domaines: (document.getElementById("rag-domaines")?.value || "").trim(),
+      filieres: (document.getElementById("rag-filieres")?.value || "").trim(),
+      frais_indicatifs: (document.getElementById("rag-frais")?.value || "").trim(),
+      site_web: (document.getElementById("rag-site")?.value || "").trim(),
+      telephones: (document.getElementById("rag-phones")?.value || "").trim(),
+      notes: (document.getElementById("rag-notes")?.value || "").trim(),
+      enrich_web: Boolean(document.getElementById("rag-enrich-web")?.checked),
+    };
+
+    if (payload.nom.length < 2) {
+      showRagFeedback("Veuillez saisir le nom de l'établissement (2 caractères minimum).");
+      return;
+    }
+
+    const prevHtml = submitBtn?.innerHTML || "Enrichir & indexer";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Envoi en arrière-plan…</span>`;
+    }
+    try {
+      const res = await fetch("/api/admin/rag/upsert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showRagFeedback(data.error || "Impossible de lancer la mise à jour RAG.");
+        return;
+      }
+      e.target.reset();
+      const enrichEl = document.getElementById("rag-enrich-web");
+      if (enrichEl) enrichEl.checked = true;
+      setRagCategory(payload.category);
+      if (data.job) {
+        renderLiveRagJob(data.job);
+        pollRagJob(data.job.id);
+        document.getElementById("rag-live-job-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      showToast(`Tâche lancée en arrière-plan pour « ${payload.nom} ».`, "info");
+    } catch {
+      showRagFeedback("Erreur réseau lors de l'envoi de la mise à jour RAG.");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = prevHtml;
+      }
+    }
+  });
+
   sidebarBackLandingBtn?.addEventListener("click", showLanding);
 
   // Wizard controls
@@ -3122,11 +3782,52 @@
     renderRecommendedInstitutions();
   });
 
-  explorerRegionSelect?.addEventListener("change", () => loadExplorerData(true));
-  explorerCatSelect?.addEventListener("change", () => loadExplorerData(true));
-  explorerSearchInput?.addEventListener("input", () => {
-    window.clearTimeout(explorerSearchTimer);
-    explorerSearchTimer = window.setTimeout(() => loadExplorerData(true), 220);
+  // Filtres dédiés : Universités d'État
+  ["pub-univ-region", "pub-univ-system"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", () => loadPubUnivData(true));
+  });
+  document.getElementById("pub-univ-search")?.addEventListener("input", () => {
+    window.clearTimeout(pubUnivSearchTimer);
+    pubUnivSearchTimer = window.setTimeout(() => loadPubUnivData(true), 220);
+  });
+  document.getElementById("pub-univ-reset")?.addEventListener("click", () => {
+    ["pub-univ-search", "pub-univ-region", "pub-univ-system"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    loadPubUnivData(true);
+  });
+
+  // Filtres dédiés : Universités privées
+  ["priv-univ-region", "priv-univ-type"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", () => loadPrivUnivData(true));
+  });
+  document.getElementById("priv-univ-search")?.addEventListener("input", () => {
+    window.clearTimeout(privUnivSearchTimer);
+    privUnivSearchTimer = window.setTimeout(() => loadPrivUnivData(true), 220);
+  });
+  document.getElementById("priv-univ-reset")?.addEventListener("click", () => {
+    ["priv-univ-search", "priv-univ-region", "priv-univ-type"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    loadPrivUnivData(true);
+  });
+
+  // Filtres dédiés : IPES agréés MINESUP
+  ["ipes-region", "ipes-domain", "ipes-diploma", "ipes-lang"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", () => loadIpesPageData(true));
+  });
+  document.getElementById("ipes-search")?.addEventListener("input", () => {
+    window.clearTimeout(ipesSearchTimer);
+    ipesSearchTimer = window.setTimeout(() => loadIpesPageData(true), 220);
+  });
+  document.getElementById("ipes-reset")?.addEventListener("click", () => {
+    ["ipes-search", "ipes-region", "ipes-domain", "ipes-diploma", "ipes-lang"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    loadIpesPageData(true);
   });
 
   concoursPills?.addEventListener("click", (e) => {
@@ -3210,8 +3911,8 @@
     const route = resolveRouteFromPath(window.location.pathname);
     if (route === "landing") {
       showPublicPage("landing", { pushState: false });
-    } else if (!currentUser && (route === "explorer" || route === "concours")) {
-      showPublicPage(route, { pushState: false });
+    } else if (!currentUser && ["universites-etat", "universites-privees", "ipes", "concours"].includes(route)) {
+      showApp(route, { pushState: false });
     } else {
       showApp(route, { pushState: false });
     }

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load scoguide_tags %}
 
-{% block html_class %}{% if not initial_route or initial_route == "landing" or initial_route == "explorer" or initial_route == "concours" %}landing-active{% endif %}{% endblock %}
+{% block html_class %}{% if not initial_route or initial_route == "landing" or initial_route == "explorer" or initial_route == "universites-etat" or initial_route == "universites-privees" or initial_route == "ipes" or initial_route == "concours" %}landing-active{% endif %}{% endblock %}
 {% block title %}{{ page_title|default:"ScoGuide — Orientation Scolaire & Post-Bac au Cameroun" }}{% endblock %}
 
 {% block extra_head %}
@@ -9,7 +9,7 @@
   <link id="theme-stylesheet" rel="stylesheet" href="{% asset_url 'scoguide-theme.css' %}" />
 {% endblock %}
 
-{% block body_class %}{% if not initial_route or initial_route == "landing" or initial_route == "explorer" or initial_route == "concours" %}landing-active{% endif %}{% endblock %}
+{% block body_class %}{% if not initial_route or initial_route == "landing" or initial_route == "explorer" or initial_route == "universites-etat" or initial_route == "universites-privees" or initial_route == "ipes" or initial_route == "concours" %}landing-active{% endif %}{% endblock %}
 {% block body_attrs %} data-initial-route="{{ initial_route|default:'landing' }}"{% endblock %}
 
 {% block content %}
@@ -25,7 +25,7 @@
        PORTAIL PUBLIC SCOGUIDE (Accueil, Annuaire Universités/IPES, Concours)
        Design cohérent Imobbis-inspired : Header fixe + Pages propres + Footer
        ======================================================================= -->
-  <div class="landing-screen{% if initial_route == 'chat' or initial_route == 'dashboard' or initial_route == 'onboarding' or initial_route == 'profile' or initial_route == 'admin' %} hidden{% endif %}" id="landing-screen">
+  <div class="landing-screen{% if initial_route == 'chat' or initial_route == 'dashboard' or initial_route == 'onboarding' or initial_route == 'profile' or initial_route == 'admin' or initial_route == 'admin-rag' %} hidden{% endif %}" id="landing-screen">
     {% include "partials/landing_header.html" %}
 
     <main class="lp-main" id="top">
@@ -34,7 +34,7 @@
         {% include "partials/landing_sections.html" %}
       </div>
 
-      <div class="public-page{% if initial_route != 'explorer' %} hidden{% endif %}" id="public-page-explorer">
+      <div class="public-page{% if initial_route != 'explorer' and initial_route != 'universites-etat' and initial_route != 'universites-privees' and initial_route != 'ipes' %} hidden{% endif %}" id="public-page-explorer">
         {% include "partials/public_explorer.html" %}
       </div>
 
@@ -49,7 +49,7 @@
   <!-- =======================================================================
        ESPACE APPLICATIF SCOGUIDE (Chat IA Invité épuré + Espace Connecté)
        ======================================================================= -->
-  <div class="app-shell{% if not initial_route or initial_route == 'landing' or initial_route == 'explorer' or initial_route == 'concours' %} hidden{% endif %}" id="app-shell">
+  <div class="app-shell{% if not initial_route or initial_route == 'landing' or initial_route == 'explorer' or initial_route == 'universites-etat' or initial_route == 'universites-privees' or initial_route == 'ipes' or initial_route == 'concours' %} hidden{% endif %}" id="app-shell">
     <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
     {% include "partials/app_sidebar.html" %}
@@ -63,6 +63,7 @@
       {% include "partials/workspace_concours.html" %}
       {% include "partials/workspace_profile.html" %}
       {% include "partials/workspace_admin.html" %}
+      {% include "partials/workspace_admin_rag.html" %}
     </main>
   </div>
 

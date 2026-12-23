@@ -38,6 +38,10 @@
                   <span class="material-symbols-outlined ms-18" aria-hidden="true">person_add</span>
                   <span>Nouvel utilisateur</span>
                 </button>
+                <button type="button" class="st-btn-outline" data-open-view="admin-rag">
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">database</span>
+                  <span>Base RAG &amp; IA</span>
+                </button>
                 <button type="button" class="st-btn-outline" id="adm-sync-concours-btn">
                   <span class="material-symbols-outlined ms-18" aria-hidden="true">sync</span>
                   <span>Sync. Concours</span>
@@ -226,11 +230,6 @@
                 </div>
               </div>
 
-              <div class="st-admin-pager-bar" id="adm-users-pager-top">
-                <span class="st-admin-range-text" id="adm-users-range">—</span>
-                <div class="im-pagination" id="adm-users-pager"></div>
-              </div>
-
               <div class="st-admin-table-wrap">
                 <table class="st-admin-table">
                   <thead>
@@ -247,7 +246,10 @@
                 </table>
               </div>
 
-              <div class="im-pagination-bottom" id="adm-users-pager-bottom"></div>
+              <div class="st-admin-table-foot">
+                <span class="st-admin-range-text" id="adm-users-range">—</span>
+                <div class="im-pagination" id="adm-users-pager-bottom"></div>
+              </div>
             </article>
           </div>
         </div>

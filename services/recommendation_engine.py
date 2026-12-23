@@ -12,6 +12,7 @@ Articule les 6 dimensions du cadre décisionnel (Mémoire DIPES II) :
 from __future__ import annotations
 
 import json
+import logging
 import math
 import re
 from typing import Any
@@ -19,6 +20,8 @@ from typing import Any
 from config import Config
 from services.ipes_service import IPESKnowledgeTools
 from services.retriever_service import normalize_region, normalize_text, tokenize
+
+logger = logging.getLogger(__name__)
 
 UNIVERSITIES_PATH = Config.RAG_DATA_DIR / "universites_publiques_et_privees_cm.json"
 MARKET_PATH = Config.RAG_DATA_DIR / "marche_emploi_et_parcours_cm.json"
@@ -1493,8 +1496,8 @@ class AcademicRecommendationEngine:
                             "moyenne_anterieure": parsed.get("moyenne_anterieure"),
                             "subjects": subjects,
                         }
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Extraction Gemini Vision du bulletin échouée : %s", exc)
 
         # 2. Fallback / Texte structuré (CSV, JSON, ou lignes "Matière : 14.5 coef 4")
         content = text_content or (raw_bytes.decode("utf-8", errors="ignore") if raw_bytes and not mime_type.startswith("image/") else "")
@@ -1514,8 +1517,8 @@ class AcademicRecommendationEngine:
                             "moyenne_anterieure": obj.get("moyenne_anterieure"),
                             "subjects": subs,
                         }
-            except Exception:
-                pass
+            except (json.JSONDecodeError, TypeError, ValueError):
+                logger.debug("Contenu bulletin non JSON, bascule vers le parseur CSV/texte.")
 
             # Essai CSV / texte ligne par ligne
             extracted: list[dict[str, Any]] = []
@@ -1586,6 +1589,8 @@ class AcademicRecommendationEngine:
         domaine: str = "",
         diplome: str = "",
         langue: str = "",
+        systeme: str = "",
+        private_type: str = "",
         page: int = 1,
         per_page: int = 6,
         limit: int | None = None,
@@ -1593,6 +1598,8 @@ class AcademicRecommendationEngine:
         reg_n = normalize_region(region)
         cat_n = normalize_text(category)
         q_n = normalize_text(query)
+        sys_n = normalize_text(systeme)
+        ptype_n = normalize_text(private_type)
         safe_page = max(1, int(page or 1))
         safe_per_page = max(1, min(int(limit if limit is not None else (per_page or 6)), 120))
 
@@ -1602,6 +1609,8 @@ class AcademicRecommendationEngine:
             for u in all_public:
                 if reg_n and normalize_region(u.get("region", "")) != reg_n:
                     continue
+                if sys_n and sys_n not in normalize_text(str(u.get("systeme", ""))):
+                    continue
                 if q_n:
                     blob = normalize_text(
                         " ".join([
@@ -1609,6 +1618,7 @@ class AcademicRecommendationEngine:
                             str(u.get("sigle", "")),
                             str(u.get("ville", "")),
                             str(u.get("region", "")),
+                            str(u.get("systeme", "")),
                             " ".join(u.get("facultes", []) or []),
                             " ".join(u.get("grandes_ecoles_instituts", []) or []),
                         ])
@@ -1616,6 +1626,56 @@ class AcademicRecommendationEngine:
                     if q_n not in blob:
                         continue
                 public_list.append(u)
+
+        all_private_raw = list(self.universities_data.get("universites_privees_et_grands_ipes", []))
+        private_list = []
+        if cat_n in ("", "all", "private", "prive"):
+            for idx, item in enumerate(all_private_raw, start=1):
+                ville_raw = str(item.get("ville", ""))
+                cat_label = str(item.get("categorie", ""))
+                first_city = ville_raw.split("/")[0].split("(")[0].strip()
+                inferred_region = CITY_TO_REGION.get(normalize_text(first_city), "")
+                if not inferred_region:
+                    for c_key, r_val in CITY_TO_REGION.items():
+                        if c_key and c_key in normalize_text(ville_raw):
+                            inferred_region = r_val
+                            break
+                is_confessionnelle = "confessionnelle" in normalize_text(cat_label)
+                is_univ = "universite privee" in normalize_text(cat_label)
+                etab_type = "universite" if is_univ else "grand_institut"
+
+                if reg_n and normalize_region(inferred_region) != reg_n:
+                    continue
+                if ptype_n:
+                    if ptype_n == "universite" and not is_univ:
+                        continue
+                    if ptype_n == "confessionnelle" and not is_confessionnelle:
+                        continue
+                    if ptype_n == "grand_institut" and is_univ:
+                        continue
+                if q_n:
+                    blob = normalize_text(
+                        " ".join([
+                            str(item.get("nom", "")),
+                            ville_raw,
+                            inferred_region,
+                            cat_label,
+                            str(item.get("points_cles", "")),
+                        ])
+                    )
+                    if q_n not in blob:
+                        continue
+                private_list.append(
+                    {
+                        "id": f"UNIV-PRIV-{idx:02d}",
+                        "nom": str(item.get("nom", "")),
+                        "ville": ville_raw,
+                        "region": inferred_region or "Cameroun",
+                        "categorie": cat_label,
+                        "type_etab": etab_type,
+                        "points_cles": str(item.get("points_cles", "")),
+                    }
+                )
 
         ipes_list = []
         ipes_matched = 0
@@ -1645,6 +1705,8 @@ class AcademicRecommendationEngine:
         return {
             "public_count": len(public_list),
             "public_universities": public_list,
+            "private_count": len(private_list),
+            "private_universities": private_list,
             "ipes_total_national": len(self.tools.ipes_list),
             "ipes_matched_count": ipes_matched,
             "ipes_page": safe_page,

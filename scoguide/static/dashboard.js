@@ -3,7 +3,7 @@
    Guest Info Chat, Explorer & Concours
    ========================================================================== */
 (() => {
-  const VIEWS = ["dashboard", "onboarding", "chat", "explorer", "concours"];
+  const VIEWS = ["dashboard", "onboarding", "chat", "explorer", "concours", "profile", "admin"];
   const DASH_TABS = ["overview", "cursus", "schools"];
 
   let currentUser = null;
@@ -15,10 +15,20 @@
   let lastProfile = null;
   let lastAnalysis = null;
   let activeInstCategory = "all";
+  let dashInstPage = 1;
+  const DASH_INST_PER_PAGE = 6;
   let explorerLoaded = false;
   let explorerPublicCache = [];
   let explorerIpesCache = [];
+  let explorerPubPage = 1;
+  let explorerIpesPage = 1;
+  let explorerIpesTotal = 0;
+  let explorerIpesTotalPages = 1;
+  let explorerSearchTimer = null;
   let concoursLoaded = false;
+  let concoursCache = [];
+  let concoursPage = 1;
+  const WORKSPACE_PER_PAGE = 6;
 
   // Coques principales (Landing Page publique vs Espace Applicatif)
   const landingScreen = document.getElementById("landing-screen");
@@ -27,6 +37,7 @@
   const sidebarBackLandingBtn = document.getElementById("sidebar-back-landing-btn");
   const navLockDash = document.getElementById("nav-lock-dash");
   const navLockWizard = document.getElementById("nav-lock-wizard");
+  const navLockProfile = document.getElementById("nav-lock-profile");
   const guestChatBanner = document.getElementById("guest-chat-banner");
 
   // Gates & Dashboard Ready
@@ -50,6 +61,7 @@
 
   // Form controls
   const presetSelect = document.getElementById("dash-preset-select");
+  const seriesSelect = document.getElementById("prof-series-select");
   const bulletinInput = document.getElementById("bulletin-file-input");
   const importBulletinBtn = document.getElementById("import-bulletin-btn");
   const parseFeedbackEl = document.getElementById("dash-parse-feedback");
@@ -160,6 +172,8 @@
     chat: "/chat/",
     explorer: "/universites/",
     concours: "/concours/",
+    profile: "/profil/",
+    admin: "/administration/",
   };
 
   const ROUTE_TO_TITLE = {
@@ -169,6 +183,8 @@
     chat: "Assistant IA d'Orientation — ScoGuide",
     explorer: "Universités d'État & IPES MINESUP — ScoGuide",
     concours: "Grands Concours Nationaux — ScoGuide",
+    profile: "Mon Profil & Compte — ScoGuide",
+    admin: "Tableau de bord Administrateur — ScoGuide",
   };
 
   function resolveRouteFromPath(pathname) {
@@ -178,6 +194,8 @@
     if (clean === "/chat") return "chat";
     if (clean === "/universites") return "explorer";
     if (clean === "/concours") return "concours";
+    if (clean === "/profil") return "profile";
+    if (clean === "/administration") return "admin";
     return "landing";
   }
 
@@ -309,8 +327,10 @@
     const isGuest = !currentUser;
     const isAdmin = Boolean(currentUser && currentUser.role === "admin");
     appShell.classList.toggle("guest-chat-mode", isGuest);
+    appShell.classList.toggle("admin-mode", isAdmin);
     navLockDash?.classList.toggle("hidden", !isGuest);
     navLockWizard?.classList.toggle("hidden", !isGuest);
+    navLockProfile?.classList.toggle("hidden", !isGuest);
     guestChatBanner?.classList.toggle("hidden", !isGuest);
     sidebarBackLandingBtn?.classList.toggle("hidden", !isGuest);
     document.getElementById("topbar-guest-nav")?.classList.toggle("hidden", !isGuest);
@@ -347,8 +367,66 @@
     }
   }
 
+  function syncProfilePageState() {
+    const guestGate = document.getElementById("profile-page-guest-gate");
+    const readyWrap = document.getElementById("profile-page-ready");
+    if (!guestGate || !readyWrap) return;
+
+    if (!currentUser) {
+      guestGate.classList.remove("hidden");
+      readyWrap.classList.add("hidden");
+      return;
+    }
+
+    guestGate.classList.add("hidden");
+    readyWrap.classList.remove("hidden");
+
+    const name = (currentUser.full_name || "Utilisateur").trim();
+    const parts = name.split(/\s+/).filter(Boolean);
+    const initials = parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+    const isAdmin = currentUser.role === "admin";
+
+    const avatarEl = document.getElementById("prof-page-avatar");
+    const nameEl = document.getElementById("prof-page-name");
+    const roleEl = document.getElementById("prof-page-role");
+    const emailEl = document.getElementById("prof-page-email");
+    const pillsEl = document.getElementById("prof-page-pills");
+    const fullnameInput = document.getElementById("prof-page-fullname");
+    const emailInput = document.getElementById("prof-page-email-input");
+    const bacInput = document.getElementById("prof-page-bac-input");
+
+    if (avatarEl) avatarEl.textContent = initials || "U";
+    if (nameEl) nameEl.textContent = name;
+    if (roleEl) {
+      roleEl.textContent = isAdmin ? "Administrateur" : "Compte utilisateur";
+      roleEl.className = isAdmin ? "st-pill-mint" : "st-pill-neutral";
+    }
+    if (emailEl) emailEl.textContent = currentUser.email || "";
+    if (fullnameInput) fullnameInput.value = name;
+    if (emailInput) emailInput.value = currentUser.email || "";
+    if (bacInput) bacInput.value = currentUser.bac_series || "";
+
+    if (pillsEl) {
+      const createdDate = currentUser.created_at
+        ? new Date(currentUser.created_at).toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" })
+        : "";
+      const convCount = Number(currentUser.conversation_count || 0);
+      pillsEl.innerHTML = [
+        currentUser.bac_series ? `<span class="meta-tag public">${esc(currentUser.bac_series)}</span>` : "",
+        `<span class="meta-tag">${convCount} discussion${convCount > 1 ? "s" : ""}</span>`,
+        createdDate ? `<span class="meta-tag">Inscrit le ${esc(createdDate)}</span>` : "",
+      ]
+        .filter(Boolean)
+        .join("");
+    }
+  }
+
   function switchView(viewName, opts = {}) {
-    if (!VIEWS.includes(viewName)) viewName = currentUser ? "dashboard" : "chat";
+    if (!VIEWS.includes(viewName)) viewName = currentUser ? (currentUser.role === "admin" ? "admin" : "dashboard") : "chat";
+    // Un administrateur gère le système : il n'utilise pas les vues étudiantes (recommandations / bilan / chat élève)
+    if (currentUser && currentUser.role === "admin" && ["dashboard", "onboarding", "chat"].includes(viewName)) {
+      viewName = "admin";
+    }
     activeView = viewName;
     syncBrowserUrl(viewName, opts.pushState !== false);
 
@@ -361,6 +439,20 @@
       btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
     });
 
+    const VIEW_HEADINGS = {
+      dashboard: "Tableau de bord",
+      onboarding: "Mon bilan d'orientation",
+      chat: "Assistant IA",
+      explorer: "Universités & IPES",
+      concours: "Concours nationaux",
+      profile: "Mon profil",
+      admin: "Administration Plateforme",
+    };
+    const topbarHeading = document.getElementById("topbar-view-heading");
+    if (topbarHeading) {
+      topbarHeading.textContent = VIEW_HEADINGS[viewName] || "Tableau de bord";
+    }
+
     if (appShell.classList.contains("sidebar-open")) {
       appShell.classList.remove("sidebar-open");
     }
@@ -370,6 +462,10 @@
     } else if (viewName === "onboarding") {
       syncWizardAuthState();
       setWizardStep(1);
+    } else if (viewName === "profile") {
+      syncProfilePageState();
+    } else if (viewName === "admin") {
+      syncAdminDashboardState();
     } else if (viewName === "explorer" && !explorerLoaded) {
       loadExplorerData();
     } else if (viewName === "concours" && !concoursLoaded) {
@@ -451,46 +547,43 @@
       for (const tr of rows) {
         const matiere = (tr.querySelector(".sub-matiere")?.value || "").trim();
         const noteEl = tr.querySelector(".sub-note");
+        const intervalEl = tr.querySelector(".sub-interval");
         const coefEl = tr.querySelector(".sub-coef");
         const rawNote = (noteEl?.value || "").trim();
+        const rawInterval = (intervalEl?.value || "").trim();
         const rawCoef = (coefEl?.value || "").trim();
-        const hasNote = rawNote !== "";
-        const hasCoef = rawCoef !== "";
+        const hasGrade = gradeInputMode === "interval" ? rawInterval !== "" || rawNote !== "" : rawNote !== "" || rawInterval !== "";
 
-        if (hasNote && !hasCoef) {
-          showParseFeedback(`Veuillez saisir le coefficient pour « ${matiere || "la matière"} » avant de continuer.`, true);
-          coefEl?.focus();
-          return false;
-        }
-        if (!hasNote && hasCoef) {
-          showParseFeedback(`Veuillez saisir la note (/20) pour « ${matiere || "la matière"} » avant de continuer.`, true);
-          noteEl?.focus();
-          return false;
-        }
-        if (hasNote && hasCoef) {
-          const note = parseFloat(rawNote);
-          const coef = parseFloat(rawCoef);
+        if (hasGrade) {
           if (!matiere) {
             showParseFeedback("Veuillez renseigner le nom de chaque matière notée.", true);
             tr.querySelector(".sub-matiere")?.focus();
             return false;
           }
-          if (Number.isNaN(note) || note < 0 || note > 20) {
+          const resolvedNote = gradeInputMode === "interval"
+            ? (rawInterval !== "" ? parseFloat(rawInterval) : parseFloat(rawNote))
+            : (rawNote !== "" ? parseFloat(rawNote) : parseFloat(rawInterval));
+          if (Number.isNaN(resolvedNote) || resolvedNote < 0 || resolvedNote > 20) {
             showParseFeedback(`La note de « ${matiere} » doit être comprise entre 0 et 20.`, true);
-            noteEl?.focus();
+            (gradeInputMode === "interval" ? intervalEl : noteEl)?.focus();
             return false;
           }
-          if (Number.isNaN(coef) || coef <= 0 || coef > 12) {
-            showParseFeedback(`Le coefficient de « ${matiere} » doit être supérieur à 0 (max 12).`, true);
-            coefEl?.focus();
-            return false;
+          if (rawCoef !== "") {
+            const coef = parseFloat(rawCoef);
+            if (Number.isNaN(coef) || coef <= 0 || coef > 12) {
+              showParseFeedback(`Le coefficient de « ${matiere} » doit être compris entre 0,5 et 12 (ou laissé vide).`, true);
+              coefEl?.focus();
+              return false;
+            }
           }
         }
       }
 
       if (!collectSubjects().length) {
-        showParseFeedback("Veuillez saisir au moins une matière avec sa note (/20) et son coefficient (ou importer votre bulletin) avant de continuer.", true);
-        subjectsTbody.querySelector(".sub-note")?.focus();
+        showParseFeedback("Veuillez indiquer au moins une matière avec sa note (/20) ou son intervalle estimé (ou importer votre bulletin).", true);
+        (gradeInputMode === "interval"
+          ? subjectsTbody.querySelector(".sub-interval")
+          : subjectsTbody.querySelector(".sub-note"))?.focus();
         return false;
       }
       return true;
@@ -574,16 +667,76 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Flexible Subject Table (notes & coefficients jamais pré-remplis par défaut)
+  // Flexible Subject Table (notes exactes OU par intervalle + coefs optionnels)
   // ---------------------------------------------------------------------------
+  let gradeInputMode = "exact"; // "exact" | "interval"
+
+  const GRADE_INTERVALS = [
+    { value: "19", label: "18 – 20 · Excellent (A+)" },
+    { value: "17", label: "16 – 18 · Très Bien (A)" },
+    { value: "15", label: "14 – 16 · Bien (B)" },
+    { value: "13", label: "12 – 14 · Assez Bien (C)" },
+    { value: "11", label: "10 – 12 · Passable (D)" },
+    { value: "9", label: "8 – 10 · Insuffisant (E)" },
+    { value: "6.5", label: "< 8 · En difficulté (F)" },
+  ];
+
+  function noteToIntervalValue(note) {
+    const n = parseFloat(note);
+    if (Number.isNaN(n)) return "";
+    if (n >= 18) return "19";
+    if (n >= 16) return "17";
+    if (n >= 14) return "15";
+    if (n >= 12) return "13";
+    if (n >= 10) return "11";
+    if (n >= 8) return "9";
+    return "6.5";
+  }
+
+  function setGradeInputMode(mode) {
+    gradeInputMode = mode === "interval" ? "interval" : "exact";
+    document.querySelectorAll("[data-grade-mode]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-grade-mode") === gradeInputMode);
+    });
+    const thNote = document.getElementById("th-note-col");
+    if (thNote) {
+      thNote.textContent = gradeInputMode === "interval" ? "Intervalle de note" : "Note /20";
+    }
+    Array.from(subjectsTbody.querySelectorAll("tr")).forEach((tr) => {
+      const noteEl = tr.querySelector(".sub-note");
+      const intEl = tr.querySelector(".sub-interval");
+      if (noteEl && intEl) {
+        if (gradeInputMode === "interval" && !intEl.value && noteEl.value !== "") {
+          intEl.value = noteToIntervalValue(noteEl.value);
+        } else if (gradeInputMode === "exact" && noteEl.value === "" && intEl.value !== "") {
+          noteEl.value = intEl.value;
+        }
+        noteEl.classList.toggle("hidden", gradeInputMode === "interval");
+        intEl.classList.toggle("hidden", gradeInputMode !== "interval");
+      }
+    });
+    updateLiveWeightedAverage();
+  }
+
   function addSubjectRow(sub = { matiere: "", note: "", coef: "", groupe: "1er Groupe (Sciences)" }) {
     const noteVal = sub.note === 0 || (sub.note !== "" && sub.note !== null && sub.note !== undefined) ? sub.note : "";
     const coefVal = sub.coef !== "" && sub.coef !== null && sub.coef !== undefined ? sub.coef : "";
+    const intVal = noteVal !== "" ? noteToIntervalValue(noteVal) : "";
+    const intervalOpts = [
+      `<option value="">— Intervalle —</option>`,
+      ...GRADE_INTERVALS.map(
+        (g) => `<option value="${g.value}"${g.value === intVal ? " selected" : ""}>${esc(g.label)}</option>`
+      ),
+    ].join("");
+
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td><input type="text" class="sub-matiere" placeholder="Ex. Mathématiques, TP, Anglais…" value="${esc(sub.matiere || "")}" /></td>
-      <td style="width:98px;"><input type="number" class="sub-note" min="0" max="20" step="0.01" placeholder="Ex. 14" value="${esc(noteVal)}" /></td>
-      <td style="width:82px;"><input type="number" class="sub-coef" min="0.5" max="12" step="0.5" placeholder="Ex. 4" value="${esc(coefVal)}" /></td>
+      <td style="width:${gradeInputMode === "interval" ? "185px" : "130px"};">
+        <input type="number" class="sub-note${gradeInputMode === "interval" ? " hidden" : ""}" min="0" max="20" step="0.01" placeholder="Ex. 14" value="${esc(noteVal)}" />
+        <select class="sub-interval${gradeInputMode === "interval" ? "" : " hidden"}" aria-label="Intervalle de note">${intervalOpts}</select>
+      </td>
+      <td style="width:110px;"><input type="number" class="sub-coef" min="0.5" max="12" step="0.5" placeholder="Optionnel" value="${esc(coefVal)}" /></td>
       <td style="width:205px;"><input type="text" class="sub-groupe" placeholder="Ex. 1er Groupe / Ens. Pro" value="${esc(sub.groupe || "Général")}" /></td>
       <td style="width:36px;text-align:center;"><button type="button" class="sub-del-btn" title="Retirer">&times;</button></td>
     `;
@@ -593,9 +746,17 @@
         updateLiveWeightedAverage();
       }
     });
-    tr.querySelectorAll(".sub-note, .sub-coef").forEach((inp) => {
-      inp.addEventListener("input", updateLiveWeightedAverage);
+    const noteInput = tr.querySelector(".sub-note");
+    const intervalSelect = tr.querySelector(".sub-interval");
+    noteInput.addEventListener("input", () => {
+      intervalSelect.value = noteToIntervalValue(noteInput.value);
+      updateLiveWeightedAverage();
     });
+    intervalSelect.addEventListener("change", () => {
+      noteInput.value = intervalSelect.value;
+      updateLiveWeightedAverage();
+    });
+    tr.querySelector(".sub-coef").addEventListener("input", updateLiveWeightedAverage);
     subjectsTbody.appendChild(tr);
   }
 
@@ -612,15 +773,202 @@
     Array.from(subjectsTbody.querySelectorAll("tr")).forEach((tr) => {
       const matiere = (tr.querySelector(".sub-matiere")?.value || "").trim();
       const rawNote = (tr.querySelector(".sub-note")?.value || "").trim();
+      const rawInterval = (tr.querySelector(".sub-interval")?.value || "").trim();
       const rawCoef = (tr.querySelector(".sub-coef")?.value || "").trim();
-      const note = rawNote === "" ? NaN : parseFloat(rawNote);
-      const coef = rawCoef === "" ? NaN : parseFloat(rawCoef);
+
+      const resolvedRaw = gradeInputMode === "interval"
+        ? (rawInterval !== "" ? rawInterval : rawNote)
+        : (rawNote !== "" ? rawNote : rawInterval);
+      const note = resolvedRaw === "" ? NaN : parseFloat(resolvedRaw);
+      // Coefficient strictement optionnel : vaut 1 par défaut si non renseigné
+      const parsedCoef = rawCoef === "" ? 1 : parseFloat(rawCoef);
+      const coef = !Number.isNaN(parsedCoef) && parsedCoef > 0 ? parsedCoef : 1;
       const groupe = (tr.querySelector(".sub-groupe")?.value || "Général").trim() || "Général";
-      if (matiere && !Number.isNaN(note) && note >= 0 && note <= 20 && !Number.isNaN(coef) && coef > 0) {
+      if (matiere && !Number.isNaN(note) && note >= 0 && note <= 20) {
         items.push({ matiere, note, coef, groupe });
       }
     });
     return items;
+  }
+
+  function subjectsForSeriesName(seriesLabel) {
+    const s = (seriesLabel || "").toLowerCase();
+    const mk = (arr) => arr.map(([matiere, groupe]) => ({ matiere, note: "", coef: "", groupe }));
+    if (s.includes("gce") && (s.includes("s1") || s.includes("s3") || s.includes("computer") || s.includes("science"))) {
+      return mk([
+        ["Mathematics", "Core Sciences"],
+        ["Physics", "Core Sciences"],
+        ["Chemistry", "Core Sciences"],
+        ["Computer Science / ICT", "Technology"],
+        ["English Language", "Languages"],
+      ]);
+    }
+    if (s.includes("gce") && (s.includes("s2") || s.includes("s4") || s.includes("s5"))) {
+      return mk([
+        ["Biology", "Core Sciences"],
+        ["Chemistry", "Core Sciences"],
+        ["Physics / Mathematics", "Core Sciences"],
+        ["Food Science / Geography", "Applied Sciences"],
+        ["English Language", "Languages"],
+      ]);
+    }
+    if (s.includes("gce") && (s.includes("c1") || s.includes("c2") || s.includes("c3") || s.includes("accounting"))) {
+      return mk([
+        ["Accounting", "Commercial"],
+        ["Economics", "Commercial"],
+        ["Mathematics / Management", "Commercial"],
+        ["Commerce / Office Practice", "Commercial"],
+        ["English Language", "Languages"],
+      ]);
+    }
+    if (s.includes("gce") && s.includes("tvee")) {
+      return mk([
+        ["Technical Practical / Workshop", "Technical & Practical"],
+        ["Engineering Drawing / Specialty", "Technical & Practical"],
+        ["Mathematics", "General"],
+        ["Physics / Applied Science", "General"],
+        ["English Language", "Languages"],
+      ]);
+    }
+    if (s.includes("gce") && (s.includes("a1") || s.includes("a2") || s.includes("a3") || s.includes("a4") || s.includes("o-level"))) {
+      return mk([
+        ["English Literature / Language", "Arts & Humanities"],
+        ["History / Geography", "Arts & Humanities"],
+        ["Economics / Law / Philosophy", "Social Sciences"],
+        ["French", "Languages"],
+        ["Mathematics", "General"],
+      ]);
+    }
+    if (s.includes("esf") || s.includes("home economics")) {
+      return mk([
+        ["Économie Sociale & Familiale", "Enseignement Professionnel"],
+        ["Nutrition & Puériculture", "Enseignement Professionnel"],
+        ["Sciences Physiques & Chimie", "Sciences"],
+        ["Biologie / Hygiène", "Sciences"],
+        ["Français", "Enseignement Général"],
+        ["Anglais", "Enseignement Général"],
+      ]);
+    }
+    if (s.includes("ho ") || s.includes("hot") || s.includes("hôtellerie") || s.includes("ih ")) {
+      return mk([
+        ["Travaux Pratiques (Hôtellerie / Mode)", "Enseignement Professionnel"],
+        ["Technologie Professionnelle", "Enseignement Professionnel"],
+        ["Gestion & Accueil", "Gestion"],
+        ["Français", "Langues"],
+        ["Anglais", "Langues"],
+      ]);
+    }
+    if (s.includes("cg ") || s.includes("g2") || s.includes("aca") || s.includes("g1") || s.includes("acc") || s.includes("g3") || s.includes("fig")) {
+      return mk([
+        ["Comptabilité & Gestion", "Enseignement Professionnel"],
+        ["Économie & Droit", "Enseignement Professionnel"],
+        ["Commerce / Communication / Fiscalité", "Enseignement Professionnel"],
+        ["Informatique de Gestion", "Enseignement Professionnel"],
+        ["Mathématiques Appliquées", "Enseignement Général"],
+        ["Français", "Enseignement Général"],
+        ["Anglais", "Enseignement Général"],
+      ]);
+    }
+    if (s.includes("f4") || s.includes("génie civil") || s.includes("cma")) {
+      return mk([
+        ["Travaux Pratiques / Atelier", "Enseignement Professionnel"],
+        ["Dessin Technique & Construction", "Enseignement Professionnel"],
+        ["Topographie / Matériaux", "Enseignement Professionnel"],
+        ["Mathématiques", "Enseignement Général"],
+        ["Physique", "Enseignement Général"],
+        ["Français / Anglais", "Enseignement Général"],
+      ]);
+    }
+    if (/\b(f1|f2|f3|f5|f6|ma|mavelec|mem|mise|e)\b/.test(s)) {
+      return mk([
+        ["Travaux Pratiques / Atelier", "Enseignement Professionnel"],
+        ["Technologie Industrielle (Méca / Élec / Froid)", "Enseignement Professionnel"],
+        ["Dessin Industriel / Schéma", "Enseignement Professionnel"],
+        ["Mathématiques", "Sciences"],
+        ["Physique / Chimie", "Sciences"],
+        ["Informatique", "Technologies"],
+        ["Français / Anglais", "Langues"],
+      ]);
+    }
+    if (s.includes("f7") || s.includes("f8")) {
+      return mk([
+        ["Biologie / Sciences Médico-Sociales", "Enseignement Professionnel"],
+        ["Chimie / Travaux Pratiques Labo", "Enseignement Professionnel"],
+        ["Mathématiques", "Sciences"],
+        ["Physique", "Sciences"],
+        ["Français", "Langues"],
+        ["Anglais", "Langues"],
+      ]);
+    }
+    if (s.includes("série b") || s.includes("ses")) {
+      return mk([
+        ["Sciences Économiques & Sociales", "1er Groupe (Éco & Social)"],
+        ["Mathématiques", "1er Groupe (Éco & Social)"],
+        ["Histoire-Géographie", "2e Groupe (Lettres & Humaines)"],
+        ["Français / Philosophie", "2e Groupe (Lettres & Humaines)"],
+        ["Anglais", "2e Groupe (Lettres & Humaines)"],
+      ]);
+    }
+    if (/\bsérie\s*a[1-5]|\babi\b/.test(s)) {
+      return mk([
+        ["Français / Littérature", "1er Groupe (Lettres)"],
+        ["Philosophie", "1er Groupe (Lettres)"],
+        ["Anglais", "1er Groupe (Lettres)"],
+        ["Langue Vivante 2 / Classique", "1er Groupe (Lettres)"],
+        ["Histoire-Géographie", "2e Groupe (Sciences Humaines)"],
+        ["Mathématiques", "2e Groupe (Complémentaire)"],
+      ]);
+    }
+    if (s.includes("série ti")) {
+      return mk([
+        ["Informatique & Algorithmique", "1er Groupe (Tech & Sciences)"],
+        ["Systèmes & Réseaux", "1er Groupe (Tech & Sciences)"],
+        ["Mathématiques", "1er Groupe (Tech & Sciences)"],
+        ["Physique", "1er Groupe (Tech & Sciences)"],
+        ["Anglais", "2e Groupe (Lettres & Langues)"],
+        ["Français / Philosophie", "2e Groupe (Lettres & Langues)"],
+      ]);
+    }
+    if (s.includes("série c") || s.includes("série s")) {
+      return mk([
+        ["Mathématiques", "1er Groupe (Sciences)"],
+        ["Physique", "1er Groupe (Sciences)"],
+        ["Chimie", "1er Groupe (Sciences)"],
+        ["Informatique", "1er Groupe (Sciences)"],
+        ["SVT", "1er Groupe (Sciences)"],
+        ["Français / Philosophie", "2e Groupe (Lettres & Langues)"],
+        ["Anglais", "2e Groupe (Lettres & Langues)"],
+      ]);
+    }
+    if (s.includes("3ème") || s.includes("bepc")) {
+      return mk([
+        ["Mathématiques", "Sciences"],
+        ["Physique-Chimie / PCT", "Sciences"],
+        ["SVT", "Sciences"],
+        ["Informatique", "Technologies"],
+        ["Français", "Langues & Lettres"],
+        ["Anglais", "Langues & Lettres"],
+        ["Histoire-Géographie / ECM", "Sciences Humaines"],
+      ]);
+    }
+    if (s.includes("cap") || s.includes("minefop")) {
+      return mk([
+        ["Travaux Pratiques / Métier", "Pratique & Professionnel"],
+        ["Technologie du Métier", "Pratique & Professionnel"],
+        ["Mathématiques / Calcul Pro", "Enseignement Général"],
+        ["Français / Communication", "Enseignement Général"],
+      ]);
+    }
+    // Défaut scientifique (Série D)
+    return mk([
+      ["SVT", "1er Groupe (Sciences)"],
+      ["Chimie", "1er Groupe (Sciences)"],
+      ["Mathématiques", "1er Groupe (Sciences)"],
+      ["Physique", "1er Groupe (Sciences)"],
+      ["Informatique", "1er Groupe (Sciences)"],
+      ["Français / Philosophie", "2e Groupe (Lettres & Langues)"],
+      ["Anglais", "2e Groupe (Lettres & Langues)"],
+    ]);
   }
 
   function renderDomainChips() {
@@ -660,7 +1008,13 @@
     if (!profile || typeof profile !== "object") return;
     if (profile.level) levelInput.value = profile.level;
     if (profile.system) systemInput.value = profile.system;
-    if (profile.series !== undefined) seriesInput.value = profile.series;
+    if (profile.series !== undefined) {
+      seriesInput.value = profile.series;
+      if (seriesSelect) {
+        const matchOpt = Array.from(seriesSelect.options).find((o) => o.value === profile.series);
+        seriesSelect.value = matchOpt ? profile.series : (profile.series ? "__custom__" : "");
+      }
+    }
     if (profile.moyenne_anterieure !== undefined && profile.moyenne_anterieure !== null && profile.moyenne_anterieure !== "") {
       prevAvgInput.value = profile.moyenne_anterieure;
     }
@@ -884,6 +1238,7 @@
     });
 
     // Sub-tab 3 : Institutions
+    dashInstPage = 1;
     renderRecommendedInstitutions();
     syncDashboardState();
   }
@@ -897,12 +1252,28 @@
         ? allInst
         : allInst.filter((inst) => inst.category === activeInstCategory);
 
+    const rangeEl = document.getElementById("dash-inst-range");
+    const pagerTop = document.getElementById("dash-inst-pager");
+    const pagerBot = document.getElementById("dash-inst-pager-bottom");
+
     if (!filtered.length) {
+      if (rangeEl) rangeEl.textContent = "0 établissement";
+      renderPager(pagerTop, 1, 1, () => {});
+      renderPager(pagerBot, 1, 1, () => {});
       institutionsContainer.innerHTML = `<p class="inst-desc">Aucun établissement dans cette catégorie. Ajuste ta mobilité ou ton budget dans ton bilan.</p>`;
       return;
     }
 
-    filtered.forEach((inst) => {
+    const totalPages = Math.max(1, Math.ceil(filtered.length / DASH_INST_PER_PAGE));
+    dashInstPage = Math.min(dashInstPage, totalPages);
+    const startIdx = (dashInstPage - 1) * DASH_INST_PER_PAGE;
+    const slice = filtered.slice(startIdx, startIdx + DASH_INST_PER_PAGE);
+
+    if (rangeEl) {
+      rangeEl.textContent = `Affichage ${startIdx + 1}–${startIdx + slice.length} sur ${filtered.length} établissement(s)`;
+    }
+
+    slice.forEach((inst) => {
       const card = document.createElement("article");
       card.className = "inst-card";
       card.innerHTML = `
@@ -935,6 +1306,14 @@
       });
       institutionsContainer.appendChild(card);
     });
+
+    const onPage = (pg) => {
+      dashInstPage = pg;
+      renderRecommendedInstitutions();
+      document.getElementById("dash-panel-schools")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    renderPager(pagerTop, dashInstPage, totalPages, onPage);
+    renderPager(pagerBot, dashInstPage, totalPages, onPage);
   }
 
   async function submitOrientationWizard(e) {
@@ -1347,21 +1726,44 @@
     return card;
   }
 
+  function buildPageNumbers(currentPage, totalPages) {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const pages = [1];
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
+    if (start > 2) pages.push("…");
+    for (let p = start; p <= end; p += 1) pages.push(p);
+    if (end < totalPages - 1) pages.push("…");
+    pages.push(totalPages);
+    return pages;
+  }
+
   function renderPager(containerEl, currentPage, totalPages, onPageChange) {
     if (!containerEl) return;
     if (totalPages <= 1) {
       containerEl.innerHTML = "";
       return;
     }
+    const tokens = buildPageNumbers(currentPage, totalPages);
+    const numsHtml = tokens
+      .map((tok) => {
+        if (tok === "…") return `<span class="im-page-ellipsis" aria-hidden="true">…</span>`;
+        const isCurrent = tok === currentPage;
+        return `<button type="button" class="im-page-btn im-page-num${isCurrent ? " active" : ""}" data-pg="${tok}" ${isCurrent ? 'aria-current="page"' : ""}>${tok}</button>`;
+      })
+      .join("");
+
     containerEl.innerHTML = `
       <button type="button" class="im-page-btn" data-pg="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>&larr; Précédent</button>
-      <span class="im-page-info">Page <strong>${currentPage}</strong> / ${totalPages}</span>
+      <div class="im-page-numbers">${numsHtml}</div>
       <button type="button" class="im-page-btn" data-pg="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>Suivant &rarr;</button>
     `;
     containerEl.querySelectorAll("[data-pg]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = Number(btn.getAttribute("data-pg"));
-        if (next >= 1 && next <= totalPages) onPageChange(next);
+        if (next >= 1 && next <= totalPages && next !== currentPage) onPageChange(next);
       });
     });
   }
@@ -1497,10 +1899,13 @@
             slice.forEach((u) => pubGrid.appendChild(buildUniversityImCard(u)));
           }
         }
-        renderPager(document.getElementById("pub-exp-public-pager"), pubPublicPage, totalPages, (pg) => {
+        const onPubPage = (pg) => {
           pubPublicPage = pg;
           loadPublicExplorerData(false);
-        });
+          document.getElementById("pub-exp-public-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        renderPager(document.getElementById("pub-exp-public-pager"), pubPublicPage, totalPages, onPubPage);
+        renderPager(document.getElementById("pub-exp-public-pager-bottom"), pubPublicPage, totalPages, onPubPage);
       } else {
         const ipesList = data.ipes_sample || [];
         const matched = Number(data.ipes_matched_count ?? ipesList.length);
@@ -1598,35 +2003,46 @@
     } else {
       slice.forEach((c) => grid.appendChild(buildConcoursImCard(c)));
     }
-    renderPager(document.getElementById("pub-conc-pager"), pubConcPage, totalPages, (pg) => {
+    const onPubConcPage = (pg) => {
       pubConcPage = pg;
       renderPublicConcours();
-    });
+      document.getElementById("public-page-concours")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    renderPager(document.getElementById("pub-conc-pager"), pubConcPage, totalPages, onPubConcPage);
+    renderPager(document.getElementById("pub-conc-pager-bottom"), pubConcPage, totalPages, onPubConcPage);
   }
 
   // ---------------------------------------------------------------------------
-  // Authenticated Workspace Explorer & Concours (Same Unified .im-card UI!)
+  // Authenticated Workspace Explorer & Concours (Unified .im-card + Pagination)
   // ---------------------------------------------------------------------------
-  async function loadExplorerData() {
+  async function loadExplorerData(resetPage = false) {
+    if (resetPage) {
+      explorerPubPage = 1;
+      explorerIpesPage = 1;
+    }
     const region = explorerRegionSelect.value || "";
     const cat = explorerCatSelect.value || "all";
     const q = (explorerSearchInput.value || "").trim();
     explorerPublicWrap.classList.toggle("hidden", cat === "ipes");
     explorerIpesWrap.classList.toggle("hidden", cat === "public");
-    if (cat !== "ipes") renderImGridSkeleton(explorerPublicGrid, 6);
-    if (cat !== "public") renderImGridSkeleton(explorerIpesGrid, 6);
+    if (cat !== "ipes") renderImGridSkeleton(explorerPublicGrid, WORKSPACE_PER_PAGE);
+    if (cat !== "public") renderImGridSkeleton(explorerIpesGrid, WORKSPACE_PER_PAGE);
     try {
       const params = new URLSearchParams();
       if (region) params.set("region", region);
       if (cat && cat !== "all") params.set("category", cat);
       if (q) params.set("q", q);
-      params.set("limit", "48");
+      params.set("page", String(explorerIpesPage));
+      params.set("per_page", String(WORKSPACE_PER_PAGE));
       const res = await fetch(`/api/orientation/universities?${params.toString()}`);
       if (!res.ok) return;
       const data = await res.json();
       explorerLoaded = true;
       explorerPublicCache = data.public_universities || [];
       explorerIpesCache = data.ipes_sample || [];
+      explorerIpesTotal = Number(data.ipes_matched_count ?? explorerIpesCache.length);
+      explorerIpesPage = Number(data.ipes_page || explorerIpesPage);
+      explorerIpesTotalPages = Number(data.ipes_total_pages || 1);
       renderExplorer();
     } catch {
       // Ignore
@@ -1634,45 +2050,93 @@
   }
 
   function renderExplorer() {
-    const q = (explorerSearchInput.value || "").trim().toLowerCase();
     const cat = explorerCatSelect.value || "all";
-
-    const pubList = explorerPublicCache.filter((u) => {
-      if (!q) return true;
-      const blob = `${u.nom} ${u.sigle} ${u.ville} ${u.region} ${(u.facultes || []).join(" ")} ${(u.grandes_ecoles_instituts || []).join(" ")}`.toLowerCase();
-      return blob.includes(q);
-    });
-    const ipesList = explorerIpesCache.filter((ip) => {
-      if (!q) return true;
-      const blob = `${ip.denomination} ${ip.sigle} ${ip.ville} ${ip.region} ${(ip.diplomes_offerts || []).join(" ")}`.toLowerCase();
-      return blob.includes(q);
-    });
+    const pubList = explorerPublicCache;
+    const ipesList = explorerIpesCache;
 
     explorerPublicWrap.classList.toggle("hidden", cat === "ipes");
     explorerIpesWrap.classList.toggle("hidden", cat === "public");
+
+    // Pagination Universités publiques (6 par page)
+    const pubTotalPages = Math.max(1, Math.ceil(pubList.length / WORKSPACE_PER_PAGE));
+    explorerPubPage = Math.min(explorerPubPage, pubTotalPages);
+    const pubSlice = pubList.slice((explorerPubPage - 1) * WORKSPACE_PER_PAGE, explorerPubPage * WORKSPACE_PER_PAGE);
     explorerPubCount.textContent = String(pubList.length);
-    explorerIpesCount.textContent = String(ipesList.length);
-
     explorerPublicGrid.innerHTML = "";
-    pubList.forEach((u) => explorerPublicGrid.appendChild(buildUniversityImCard(u)));
+    if (!pubSlice.length) {
+      explorerPublicGrid.innerHTML = `<p class="inst-desc">Aucune université d'État ne correspond à ces critères.</p>`;
+    } else {
+      pubSlice.forEach((u) => explorerPublicGrid.appendChild(buildUniversityImCard(u)));
+    }
+    const onPubPage = (pg) => {
+      explorerPubPage = pg;
+      renderExplorer();
+      explorerPublicWrap?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    renderPager(document.getElementById("explorer-pub-pager"), explorerPubPage, pubTotalPages, onPubPage);
+    renderPager(document.getElementById("explorer-pub-pager-bottom"), explorerPubPage, pubTotalPages, onPubPage);
 
+    // Pagination IPES (serveur, 6 par page)
+    explorerIpesCount.textContent = String(explorerIpesTotal);
     explorerIpesGrid.innerHTML = "";
-    ipesList.forEach((ip) => explorerIpesGrid.appendChild(buildIpesImCard(ip)));
+    if (!ipesList.length) {
+      explorerIpesGrid.innerHTML = `<p class="inst-desc">Aucun IPES ne correspond à ces critères.</p>`;
+    } else {
+      ipesList.forEach((ip) => explorerIpesGrid.appendChild(buildIpesImCard(ip)));
+    }
+    const onIpesPage = (pg) => {
+      explorerIpesPage = pg;
+      loadExplorerData(false);
+      explorerIpesWrap?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    renderPager(document.getElementById("explorer-ipes-pager"), explorerIpesPage, explorerIpesTotalPages, onIpesPage);
+    renderPager(document.getElementById("explorer-ipes-pager-bottom"), explorerIpesPage, explorerIpesTotalPages, onIpesPage);
   }
 
   async function loadConcoursData(niveau) {
-    renderImGridSkeleton(concoursGrid, 6);
+    concoursPage = 1;
+    renderImGridSkeleton(concoursGrid, WORKSPACE_PER_PAGE);
     try {
       const url = niveau ? `/api/orientation/concours?niveau=${encodeURIComponent(niveau)}` : "/api/orientation/concours";
       const res = await fetch(url);
       if (!res.ok) return;
       const data = await res.json();
       concoursLoaded = true;
-      concoursGrid.innerHTML = "";
-      (data.concours || []).forEach((c) => concoursGrid.appendChild(buildConcoursImCard(c)));
+      concoursCache = data.concours || [];
+      renderConcours();
     } catch {
       // Ignore
     }
+  }
+
+  function renderConcours() {
+    const q = (document.getElementById("concours-search-input")?.value || "").trim().toLowerCase();
+    const filtered = concoursCache.filter((c) => {
+      if (!q) return true;
+      const blob = `${c.nom} ${c.series} ${c.domaine} ${c.niveau_label} ${c.pieces_cles}`.toLowerCase();
+      return blob.includes(q);
+    });
+
+    const countEl = document.getElementById("concours-count");
+    if (countEl) countEl.textContent = String(filtered.length);
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / WORKSPACE_PER_PAGE));
+    concoursPage = Math.min(concoursPage, totalPages);
+    const slice = filtered.slice((concoursPage - 1) * WORKSPACE_PER_PAGE, concoursPage * WORKSPACE_PER_PAGE);
+
+    concoursGrid.innerHTML = "";
+    if (!slice.length) {
+      concoursGrid.innerHTML = `<p class="inst-desc">Aucun concours ne correspond à cette recherche.</p>`;
+    } else {
+      slice.forEach((c) => concoursGrid.appendChild(buildConcoursImCard(c)));
+    }
+    const onConcPage = (pg) => {
+      concoursPage = pg;
+      renderConcours();
+      document.getElementById("view-concours")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    renderPager(document.getElementById("concours-pager"), concoursPage, totalPages, onConcPage);
+    renderPager(document.getElementById("concours-pager-bottom"), concoursPage, totalPages, onConcPage);
   }
 
   // ---------------------------------------------------------------------------
@@ -1703,8 +2167,10 @@
       });
 
       renderDomainChips();
-      applyPreset("terminale_d");
-      presetSelect.value = "terminale_d";
+      // Ne pré-remplit pas de série par défaut : l'utilisateur choisit lui-même sa série à l'étape 1
+      if (!lastProfile && !subjectsTbody.children.length) {
+        setSubjects([{ matiere: "", note: "", coef: "", groupe: "1er Groupe" }]);
+      }
     } catch {
       // Ignore
     }
@@ -1747,9 +2213,14 @@
       } else {
         syncDashboardState();
         syncWizardAuthState();
+        syncProfilePageState();
+        syncAdminDashboardState();
       }
       return;
     }
+
+    syncProfilePageState();
+    if (activeView === "admin") syncAdminDashboardState();
 
     // Utilisateur connecté : pré-remplit sa série si connue
     if (currentUser.bac_series && !lastProfile) {
@@ -1762,6 +2233,17 @@
       lastAnalysis = null;
       showApp("onboarding");
       setWizardStep(1);
+      return;
+    }
+
+    // Un compte administrateur arrive directement sur son Tableau de bord Admin
+    if (currentUser.role === "admin") {
+      const allowedAdminRoutes = new Set(["admin", "explorer", "concours", "profile"]);
+      if (eventType === "init" && allowedAdminRoutes.has(currentRoute)) {
+        showApp(currentRoute, { pushState: false });
+      } else {
+        showApp("admin");
+      }
       return;
     }
 
@@ -1820,7 +2302,7 @@
       if (!currentUser) {
         showLanding();
       } else {
-        showApp("dashboard");
+        showApp(currentUser.role === "admin" ? "admin" : "dashboard");
       }
       return;
     }
@@ -1917,11 +2399,648 @@
   });
 
   // Boutons Auth sur Landing, Gates et Bandeau Invité
-  ["lp-login-btn", "gate-login-btn", "wiz-gate-login-btn"].forEach((id) => {
+  ["lp-login-btn", "gate-login-btn", "wiz-gate-login-btn", "prof-gate-login-btn"].forEach((id) => {
     document.getElementById(id)?.addEventListener("click", () => window.ScoGuideApp?.openAuthModal("login"));
   });
-  ["lp-register-btn", "lp-cta-register", "lp-mode-register-btn", "lp-footer-register-btn", "lp-final-register-btn", "gate-register-btn", "wiz-gate-register-btn", "banner-register-btn"].forEach((id) => {
+  ["lp-register-btn", "lp-cta-register", "lp-mode-register-btn", "lp-footer-register-btn", "lp-final-register-btn", "gate-register-btn", "wiz-gate-register-btn", "prof-gate-register-btn", "banner-register-btn"].forEach((id) => {
     document.getElementById(id)?.addEventListener("click", () => window.ScoGuideApp?.openAuthModal("register"));
+  });
+
+  // Page dédiée Mon Profil : mise à jour identité, mot de passe et déconnexion
+  function showProfileAlert(el, msg, isSuccess = false) {
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden", "success");
+    if (isSuccess) el.classList.add("success");
+  }
+
+  document.getElementById("profile-page-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fb = document.getElementById("prof-page-feedback");
+    const btn = document.getElementById("prof-page-save-btn");
+    const fullName = (document.getElementById("prof-page-fullname")?.value || "").trim();
+    const bacSeries = (document.getElementById("prof-page-bac-input")?.value || "").trim();
+    if (fb) fb.classList.add("hidden");
+
+    if (fullName.length < 2) {
+      showProfileAlert(fb, "Le nom complet doit contenir au moins 2 caractères.");
+      return;
+    }
+
+    const prevHtml = btn?.innerHTML || "Enregistrer les modifications";
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Enregistrement…</span>`;
+    }
+    try {
+      const res = await fetch("/api/auth/me", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ full_name: fullName, bac_series: bacSeries }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showProfileAlert(fb, data.error || "Impossible de mettre à jour le profil.");
+        return;
+      }
+      currentUser = data.user;
+      window.ScoGuideApp?.updateCurrentUser(data.user);
+      syncProfilePageState();
+      showProfileAlert(fb, "Informations personnelles mises à jour.", true);
+      showToast("Profil mis à jour avec succès.", "success");
+    } catch {
+      showProfileAlert(fb, "Erreur réseau lors de la mise à jour.");
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
+    }
+  });
+
+  document.getElementById("profile-page-password-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fb = document.getElementById("prof-page-pw-feedback");
+    const btn = document.getElementById("prof-page-pw-btn");
+    const curEl = document.getElementById("prof-page-current-pw");
+    const newEl = document.getElementById("prof-page-new-pw");
+    const currentPassword = curEl?.value || "";
+    const newPassword = newEl?.value || "";
+    if (fb) fb.classList.add("hidden");
+
+    if (newPassword.length < 6) {
+      showProfileAlert(fb, "Le nouveau mot de passe doit contenir au moins 6 caractères.");
+      newEl?.focus();
+      return;
+    }
+
+    const prevHtml = btn?.innerHTML || "Mettre à jour le mot de passe";
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Mise à jour…</span>`;
+    }
+    try {
+      const res = await fetch("/api/auth/me", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showProfileAlert(fb, data.error || "Impossible de modifier le mot de passe.");
+        return;
+      }
+      if (curEl) curEl.value = "";
+      if (newEl) newEl.value = "";
+      showProfileAlert(fb, "Mot de passe modifié avec succès.", true);
+      showToast("Mot de passe mis à jour.", "success");
+    } catch {
+      showProfileAlert(fb, "Erreur réseau lors de la mise à jour du mot de passe.");
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
+    }
+  });
+
+  document.getElementById("prof-page-logout-btn")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const prevHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Déconnexion…</span>`;
+    try {
+      await window.ScoGuideApp?.logout();
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+    }
+  });
+
+  // ---------------------------------------------------------------------------
+  // Dedicated Admin Dashboard (/administration/) — Pilotage & État Utilisateurs
+  // ---------------------------------------------------------------------------
+  let admSearchTimer = null;
+  let admPage = 1;
+  let admPerPage = 10;
+  let admDetailConvs = [];
+  let admDetailConvPage = 1;
+  const ADM_DETAIL_CONV_PER_PAGE = 5;
+
+  function formatDateTimeFr(iso) {
+    if (!iso) return "Jamais connecté";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "—";
+    return d.toLocaleString("fr-FR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
+  function showAdminFeedback(msg, isSuccess = false) {
+    const el = document.getElementById("adm-feedback");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden", "success");
+    if (isSuccess) el.classList.add("success");
+  }
+
+  function hideAdminFeedback() {
+    const el = document.getElementById("adm-feedback");
+    if (!el) return;
+    el.textContent = "";
+    el.classList.add("hidden");
+  }
+
+  function syncAdminDashboardState() {
+    const gate = document.getElementById("admin-access-gate");
+    const panel = document.getElementById("admin-panel-ready");
+    if (!gate || !panel) return;
+
+    const isAdmin = Boolean(currentUser && currentUser.role === "admin");
+    gate.classList.toggle("hidden", isAdmin);
+    panel.classList.toggle("hidden", !isAdmin);
+
+    if (isAdmin) {
+      loadAdminOverview();
+    }
+  }
+
+  function openAdminUserForm(user = null) {
+    const card = document.getElementById("adm-user-form-card");
+    const titleEl = document.getElementById("adm-form-title");
+    const idEl = document.getElementById("adm-edit-id");
+    const nameEl = document.getElementById("adm-fullname");
+    const emailEl = document.getElementById("adm-email");
+    const pwEl = document.getElementById("adm-password");
+    const pwLbl = document.getElementById("adm-password-label");
+    const roleEl = document.getElementById("adm-role");
+    const bacEl = document.getElementById("adm-bac");
+    const activeEl = document.getElementById("adm-active");
+    if (!card) return;
+
+    hideAdminFeedback();
+    if (user) {
+      titleEl.textContent = `Modifier « ${user.full_name} »`;
+      idEl.value = user.id;
+      nameEl.value = user.full_name || "";
+      emailEl.value = user.email || "";
+      pwEl.value = "";
+      pwEl.required = false;
+      pwLbl.textContent = "Nouveau mot de passe (laisser vide pour conserver)";
+      roleEl.value = user.role || "user";
+      bacEl.value = user.bac_series || "";
+      activeEl.checked = Boolean(user.is_active);
+    } else {
+      titleEl.textContent = "Créer un nouvel utilisateur";
+      idEl.value = "";
+      nameEl.value = "";
+      emailEl.value = "";
+      pwEl.value = "";
+      pwEl.required = true;
+      pwLbl.textContent = "Mot de passe (6 car. min.)";
+      roleEl.value = "user";
+      bacEl.value = "";
+      activeEl.checked = true;
+    }
+    card.classList.remove("hidden");
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    nameEl?.focus();
+  }
+
+  async function inspectAdminUser(userId) {
+    const card = document.getElementById("adm-user-detail-card");
+    const titleEl = document.getElementById("adm-detail-title");
+    const subEl = document.getElementById("adm-detail-subtitle");
+    const bodyEl = document.getElementById("adm-detail-body");
+    if (!card || !bodyEl) return;
+
+    card.classList.remove("hidden");
+    titleEl.textContent = "Chargement du dossier utilisateur…";
+    subEl.textContent = "";
+    bodyEl.innerHTML = `<div class="sg-inline-loader"><span class="sg-btn-spinner" aria-hidden="true"></span><span>Récupération de l'état complet…</span></div>`;
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    try {
+      const res = await fetch(`/api/users/${encodeURIComponent(userId)}`);
+      const data = await res.json();
+      if (!res.ok) {
+        bodyEl.innerHTML = `<p class="inst-desc">${esc(data.error || "Impossible de charger ce compte.")}</p>`;
+        return;
+      }
+      const u = data.user || {};
+      const orient = data.orientation_profile || null;
+      const convs = data.conversations || [];
+      const kpis = orient?.analysis?.kpis || null;
+      const topCursus = (orient?.analysis?.recommended_cursus || []).slice(0, 3);
+
+      titleEl.textContent = `${u.full_name || "Utilisateur"} (${u.role === "admin" ? "Administrateur" : "Utilisateur simple"})`;
+      subEl.textContent = `${u.email || ""} · Inscrit le ${formatDateTimeFr(u.created_at)} · Dernière connexion : ${formatDateTimeFr(u.last_login_at)}`;
+
+      const bilanHtml = kpis
+        ? `
+          <div class="st-fiche-kpis">
+            <div>
+              <span class="st-fiche-kpi-lbl">Série / Niveau</span>
+              <span class="st-fiche-kpi-val">${esc(u.bilan_series || "—")}</span>
+            </div>
+            <div>
+              <span class="st-fiche-kpi-lbl">Moyenne calculée</span>
+              <span class="st-fiche-kpi-val mono">${esc(kpis.effective_avg)} / 20</span>
+            </div>
+            <div>
+              <span class="st-fiche-kpi-lbl">Ville &amp; Budget</span>
+              <span class="st-fiche-kpi-val">${esc(kpis.ville_cible)} · ${esc(formatFcfa(kpis.budget_max_fcfa))}</span>
+            </div>
+            <div>
+              <span class="st-fiche-kpi-lbl">Meilleure piste</span>
+              <span class="st-fiche-kpi-val mono">${esc(kpis.top_cursus_name)} (${esc(kpis.top_match_score)}%)</span>
+            </div>
+          </div>
+          ${topCursus.length ? `
+            <div class="st-fiche-panel">
+              <strong style="display:block;margin-bottom:8px;color:var(--st-primary);font-size:13.5px;">Top 3 filières recommandées</strong>
+              <ul class="xai-justifications" style="margin:0;">
+                ${topCursus.map((c) => `<li><strong>${esc(c.nom)}</strong> — ${esc(c.score)}% (${esc(c.recommended_entry)})</li>`).join("")}
+              </ul>
+            </div>
+          ` : ""}
+        `
+        : `<p class="inst-desc" style="margin-bottom:14px;">Cet utilisateur n'a pas encore complété son bilan d'orientation.</p>`;
+
+      admDetailConvs = convs;
+      admDetailConvPage = 1;
+      const convsHtml = convs.length
+        ? `
+          <div class="st-fiche-panel" style="margin-bottom:0;">
+            <div class="explorer-subhead-bar" style="margin-bottom:10px;">
+              <strong style="color:var(--st-primary);font-size:13.5px;">Discussions IA (${convs.length})</strong>
+              <div class="im-pagination" id="adm-detail-convs-pager"></div>
+            </div>
+            <ul class="xai-justifications" id="adm-detail-convs-list" style="margin:0;"></ul>
+          </div>
+        `
+        : `<p class="inst-desc" style="margin:0;">Aucune discussion enregistrée avec l'Assistant IA.</p>`;
+
+      bodyEl.innerHTML = bilanHtml + convsHtml;
+      renderAdminDetailConvs();
+    } catch {
+      bodyEl.innerHTML = `<p class="inst-desc">Erreur réseau lors du chargement des détails.</p>`;
+    }
+  }
+
+  function renderAdminDetailConvs() {
+    const listEl = document.getElementById("adm-detail-convs-list");
+    const pagerEl = document.getElementById("adm-detail-convs-pager");
+    if (!listEl) return;
+    const totalPages = Math.max(1, Math.ceil(admDetailConvs.length / ADM_DETAIL_CONV_PER_PAGE));
+    admDetailConvPage = Math.min(admDetailConvPage, totalPages);
+    const start = (admDetailConvPage - 1) * ADM_DETAIL_CONV_PER_PAGE;
+    const slice = admDetailConvs.slice(start, start + ADM_DETAIL_CONV_PER_PAGE);
+    listEl.innerHTML = slice
+      .map(
+        (c) =>
+          `<li><strong>${esc(c.title)}</strong> — ${esc(c.message_count || 0)} message(s) · ${esc(formatDateTimeFr(c.updated_at))}</li>`
+      )
+      .join("");
+    renderPager(pagerEl, admDetailConvPage, totalPages, (pg) => {
+      admDetailConvPage = pg;
+      renderAdminDetailConvs();
+    });
+  }
+
+  async function loadAdminOverview(resetPage = false) {
+    if (resetPage) admPage = 1;
+    const tbody = document.getElementById("adm-users-tbody");
+    const countEl = document.getElementById("adm-users-count");
+    const rangeEl = document.getElementById("adm-users-range");
+    const pagerTop = document.getElementById("adm-users-pager");
+    const pagerBot = document.getElementById("adm-users-pager-bottom");
+    if (!tbody || !currentUser || currentUser.role !== "admin") return;
+
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="6">
+          <div class="sg-inline-loader" style="border:none;margin:0;">
+            <span class="sg-btn-spinner" aria-hidden="true"></span>
+            <span>Chargement des utilisateurs et indicateurs…</span>
+          </div>
+        </td>
+      </tr>
+    `;
+
+    const params = new URLSearchParams();
+    const q = (document.getElementById("adm-search")?.value || "").trim();
+    const role = document.getElementById("adm-filter-role")?.value || "";
+    const status = document.getElementById("adm-filter-status")?.value || "";
+    const bilan = document.getElementById("adm-filter-bilan")?.value || "";
+    const perPageVal = Number(document.getElementById("adm-per-page")?.value || admPerPage) || 10;
+    admPerPage = perPageVal;
+    if (q) params.set("q", q);
+    if (role) params.set("role", role);
+    if (status) params.set("status", status);
+    if (bilan) params.set("bilan", bilan);
+    params.set("page", String(admPage));
+    params.set("per_page", String(admPerPage));
+
+    try {
+      const qs = params.toString() ? `?${params.toString()}` : "";
+      const res = await fetch(`/api/admin/overview${qs}`);
+      const data = await res.json();
+      if (!res.ok) {
+        showAdminFeedback(data.error || "Impossible de charger le tableau de bord administrateur.");
+        tbody.innerHTML = "";
+        return;
+      }
+
+      const s = data.stats || {};
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(txt);
+      };
+      setTxt("adm-kpi-total", s.total_users ?? 0);
+      setTxt("adm-kpi-roles", `${s.simple_user_count ?? 0} utilisateur(s) · ${s.admin_count ?? 0} admin(s)`);
+      setTxt("adm-kpi-active", `${s.active_users ?? 0} actif(s)`);
+      setTxt("adm-kpi-inactive", `${s.inactive_users ?? 0} désactivé(s)`);
+      setTxt("adm-kpi-bilans", `${s.completed_bilans ?? 0} / ${s.simple_user_count ?? s.total_users ?? 0}`);
+      setTxt("adm-kpi-bilan-rate", `${s.bilan_completion_rate ?? 0}% des élèves`);
+      setTxt("adm-kpi-convs", s.total_conversations ?? 0);
+      setTxt("adm-kpi-msgs", `${s.total_messages ?? 0} message(s) échangé(s)`);
+      setTxt("adm-kpi-recent", `+${s.new_users_7d ?? 0} inscrit(s)`);
+      setTxt("adm-kpi-active-7d", `${s.active_last_7d ?? 0} connecté(s) cette semaine`);
+      setTxt("adm-kpi-concours", s.total_concours ?? 0);
+      setTxt("adm-kpi-concours-sub", `${s.web_concours ?? 0} issu(s) de la veille web`);
+
+      // Vue générale du système : Santé & Référentiel
+      setTxt("adm-sys-univs", s.total_public_universities ?? 11);
+      setTxt("adm-sys-ipes", s.total_ipes ?? 413);
+      setTxt("adm-sys-llm", String(s.llm_provider || "offline").toUpperCase());
+      const activeRate = s.total_users ? Math.round(((s.active_users || 0) / s.total_users) * 100) : 0;
+      setTxt("adm-sys-active-rate", `${activeRate}% (${s.active_users ?? 0}/${s.total_users ?? 0})`);
+
+      // Tendances des filières recommandées
+      const topDomainsEl = document.getElementById("adm-top-domains-bars");
+      if (topDomainsEl) {
+        const topDomains = data.top_domains || [];
+        if (!topDomains.length) {
+          topDomainsEl.innerHTML = `<p class="inst-desc" style="margin:0;">Aucun bilan étudiant complété pour le moment.</p>`;
+        } else {
+          topDomainsEl.innerHTML = topDomains
+            .map(
+              (d) => `
+                <div class="group-bar-item">
+                  <div class="group-bar-top">
+                    <strong>${esc(d.label)}</strong>
+                    <span class="st-mono"><strong>${esc(d.count)}</strong> élève(s) (${esc(d.pct)}%)</span>
+                  </div>
+                  <div class="group-bar-track">
+                    <div class="group-bar-fill" style="width:${Math.max(8, Math.min(100, Number(d.pct) || 0))}%"></div>
+                  </div>
+                </div>
+              `
+            )
+            .join("");
+        }
+      }
+
+      const users = data.users || [];
+      const totalFiltered = Number(data.total ?? users.length);
+      const curPage = Number(data.page || 1);
+      const totalPages = Number(data.total_pages || 1);
+      const perPage = Number(data.per_page || admPerPage);
+      admPage = curPage;
+
+      if (countEl) countEl.textContent = String(totalFiltered);
+      if (rangeEl) {
+        if (totalFiltered === 0) {
+          rangeEl.textContent = "Aucun compte correspondant";
+        } else {
+          const fromIdx = (curPage - 1) * perPage + 1;
+          const toIdx = Math.min(totalFiltered, fromIdx + users.length - 1);
+          rangeEl.textContent = `Affichage ${fromIdx}–${toIdx} sur ${totalFiltered} compte(s)`;
+        }
+      }
+
+      const onAdminPage = (pg) => {
+        admPage = pg;
+        loadAdminOverview(false);
+        document.getElementById("adm-users-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      renderPager(pagerTop, curPage, totalPages, onAdminPage);
+      renderPager(pagerBot, curPage, totalPages, onAdminPage);
+
+      tbody.innerHTML = "";
+
+      if (!users.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="text-align:center;padding:28px;color:var(--st-on-surface-variant);">
+              Aucun utilisateur ne correspond à ces filtres.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      users.forEach((u) => {
+        const isSelf = currentUser && u.id === currentUser.id;
+        const nameParts = String(u.full_name || "U").trim().split(/\s+/).filter(Boolean);
+        const initials = nameParts.length > 1
+          ? (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase()
+          : String(u.full_name || "U").slice(0, 2).toUpperCase();
+
+        const bilanCell = u.bilan_completed
+          ? `
+            <span class="st-status-pill done"><span class="st-dot st-dot-sciences" aria-hidden="true"></span><span>Bilan complété</span></span>
+            <div class="st-adm-meta-line">${esc(u.bilan_series || "—")} · <strong>${esc(u.bilan_avg ?? "—")}/20</strong></div>
+            <div class="st-adm-meta-sub">${esc(u.bilan_top_cursus || "")}${u.bilan_top_score ? ` (${esc(u.bilan_top_score)}%)` : ""}</div>
+          `
+          : `
+            <span class="st-status-pill pending">Non démarré</span>
+            ${u.bac_series ? `<div class="st-adm-meta-sub">${esc(u.bac_series)}</div>` : ""}
+          `;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="st-adm-user-cell">
+              <span class="user-avatar-sm">${esc(initials)}</span>
+              <div>
+                <div class="st-adm-user-name">${esc(u.full_name)}${isSelf ? ` <span class="st-adm-self-tag">Vous</span>` : ""}</div>
+                <div class="st-adm-meta-sub">${esc(u.email)}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="st-adm-badges">
+              <span class="${u.role === "admin" ? "st-pill-mint" : "st-pill-neutral"}">${u.role === "admin" ? "Admin" : "Utilisateur"}</span>
+              <span class="st-status-pill ${u.is_active ? "active" : "inactive"}">${u.is_active ? "Actif" : "Désactivé"}</span>
+            </div>
+          </td>
+          <td>${bilanCell}</td>
+          <td>
+            <div class="st-adm-meta-line st-mono">${esc(u.conversation_count || 0)} discussion(s)</div>
+            <div class="st-adm-meta-sub st-mono">${esc(u.message_count || 0)} message(s)</div>
+          </td>
+          <td>
+            <div class="st-adm-meta-line">${esc(formatDateTimeFr(u.last_login_at))}</div>
+            <div class="st-adm-meta-sub">Inscrit : ${esc(formatDateTimeFr(u.created_at).split(" ")[0])}</div>
+          </td>
+          <td>
+            <div class="st-adm-row-actions">
+              <button type="button" class="st-adm-act-btn adm-inspect-btn" title="Voir l'état complet">État</button>
+              <button type="button" class="st-adm-act-btn adm-edit-btn" title="Modifier le compte">Modifier</button>
+              <button type="button" class="st-adm-act-btn adm-toggle-btn" title="${u.is_active ? "Désactiver ce compte" : "Réactiver ce compte"}">${u.is_active ? "Désactiver" : "Activer"}</button>
+              ${!isSelf ? `<button type="button" class="st-adm-act-btn danger adm-del-btn" title="Supprimer définitivement">Supprimer</button>` : ""}
+            </div>
+          </td>
+        `;
+
+        tr.querySelector(".adm-inspect-btn")?.addEventListener("click", () => inspectAdminUser(u.id));
+        tr.querySelector(".adm-edit-btn")?.addEventListener("click", () => openAdminUserForm(u));
+        tr.querySelector(".adm-toggle-btn")?.addEventListener("click", async (e) => {
+          const btn = e.currentTarget;
+          btn.disabled = true;
+          hideAdminFeedback();
+          try {
+            const r = await fetch(`/api/users/${encodeURIComponent(u.id)}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ is_active: !u.is_active }),
+            });
+            const d = await r.json();
+            if (!r.ok) {
+              showAdminFeedback(d.error || "Modification impossible.");
+              return;
+            }
+            showToast(u.is_active ? `Compte « ${u.full_name} » désactivé.` : `Compte « ${u.full_name} » réactivé.`, "success");
+            await loadAdminOverview();
+          } catch {
+            showAdminFeedback("Erreur réseau lors de la mise à jour du statut.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+        tr.querySelector(".adm-del-btn")?.addEventListener("click", async (e) => {
+          const ok = window.confirm(`Supprimer définitivement le compte de ${u.full_name} (${u.email}) ainsi que son bilan et ses discussions ?`);
+          if (!ok) return;
+          const btn = e.currentTarget;
+          btn.disabled = true;
+          hideAdminFeedback();
+          try {
+            const r = await fetch(`/api/users/${encodeURIComponent(u.id)}`, { method: "DELETE" });
+            const d = await r.json();
+            if (!r.ok) {
+              showAdminFeedback(d.error || "Suppression refusée.");
+              return;
+            }
+            showToast(`Compte « ${u.full_name} » supprimé.`, "success");
+            await loadAdminOverview();
+          } catch {
+            showAdminFeedback("Erreur réseau lors de la suppression.");
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        tbody.appendChild(tr);
+      });
+    } catch {
+      showAdminFeedback("Erreur réseau lors du chargement du tableau de bord admin.");
+    }
+  }
+
+  document.getElementById("adm-new-user-btn")?.addEventListener("click", () => openAdminUserForm(null));
+  document.getElementById("adm-form-cancel-btn")?.addEventListener("click", () => {
+    document.getElementById("adm-user-form-card")?.classList.add("hidden");
+  });
+  document.getElementById("adm-detail-close-btn")?.addEventListener("click", () => {
+    document.getElementById("adm-user-detail-card")?.classList.add("hidden");
+  });
+  document.getElementById("adm-refresh-btn")?.addEventListener("click", () => loadAdminOverview(false));
+  document.getElementById("adm-search")?.addEventListener("input", () => {
+    window.clearTimeout(admSearchTimer);
+    admSearchTimer = window.setTimeout(() => loadAdminOverview(true), 220);
+  });
+  ["adm-filter-role", "adm-filter-status", "adm-filter-bilan", "adm-per-page"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("change", () => loadAdminOverview(true));
+  });
+
+  document.getElementById("adm-user-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideAdminFeedback();
+    const editId = (document.getElementById("adm-edit-id")?.value || "").trim();
+    const submitBtn = document.getElementById("adm-form-submit-btn");
+    const payload = {
+      full_name: (document.getElementById("adm-fullname")?.value || "").trim(),
+      email: (document.getElementById("adm-email")?.value || "").trim(),
+      role: document.getElementById("adm-role")?.value || "user",
+      bac_series: (document.getElementById("adm-bac")?.value || "").trim(),
+      is_active: Boolean(document.getElementById("adm-active")?.checked),
+    };
+    const pw = document.getElementById("adm-password")?.value || "";
+    if (pw) payload.password = pw;
+
+    const prevHtml = submitBtn?.innerHTML || "Enregistrer";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Enregistrement…</span>`;
+    }
+    try {
+      const url = editId ? `/api/users/${encodeURIComponent(editId)}` : "/api/users";
+      const method = editId ? "PATCH" : "POST";
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showAdminFeedback(data.error || "Opération refusée.");
+        return;
+      }
+      document.getElementById("adm-user-form-card")?.classList.add("hidden");
+      showAdminFeedback(editId ? "Utilisateur mis à jour avec succès." : "Nouvel utilisateur créé avec succès.", true);
+      if (currentUser && data.user && data.user.id === currentUser.id) {
+        currentUser = data.user;
+        window.ScoGuideApp?.updateCurrentUser(data.user);
+      }
+      await loadAdminOverview();
+    } catch {
+      showAdminFeedback("Erreur réseau lors de l'enregistrement.");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = prevHtml;
+      }
+    }
+  });
+
+  document.getElementById("adm-sync-concours-btn")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    const prevHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="sg-btn-spinner" aria-hidden="true"></span><span>Synchronisation…</span>`;
+    hideAdminFeedback();
+    try {
+      const res = await fetch("/api/orientation/concours/sync", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        showAdminFeedback(`Concours synchronisés : ${data.total_db} en base (${data.web_upserted || 0} issu(s) du web).`, true);
+        showToast(`Concours synchronisés (${data.total_db} en base).`, "success");
+        await loadAdminOverview();
+      } else {
+        showAdminFeedback(data.error || "Impossible de synchroniser les concours.");
+      }
+    } catch {
+      showAdminFeedback("Erreur réseau pendant la synchronisation des concours.");
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+    }
   });
 
   sidebarBackLandingBtn?.addEventListener("click", showLanding);
@@ -1939,6 +3058,37 @@
   presetSelect?.addEventListener("change", () => {
     applyPreset(presetSelect.value);
     showParseFeedback(`Matières de « ${presetSelect.options[presetSelect.selectedIndex].text} » préparées pour l'étape 2.`);
+  });
+  seriesSelect?.addEventListener("change", () => {
+    const val = seriesSelect.value;
+    if (!val) return;
+    if (val === "__custom__") {
+      seriesInput.value = "";
+      seriesInput.focus();
+      return;
+    }
+    seriesInput.value = val;
+    const low = val.toLowerCase();
+    if (low.includes("gce")) {
+      systemInput.value = "anglophone";
+      if (low.includes("o-level")) levelInput.value = "college_bepc";
+      else levelInput.value = "terminale_bac";
+    } else if (low.includes("3ème") || low.includes("bepc")) {
+      systemInput.value = "francophone";
+      levelInput.value = "college_bepc";
+    } else if (low.includes("cap") || low.includes("minefop")) {
+      levelInput.value = "sans_bac_reorientation";
+    } else {
+      systemInput.value = "francophone";
+    }
+    syncChoiceCards();
+    setSubjects(subjectsForSeriesName(val));
+    hideParseFeedback();
+  });
+  document.querySelectorAll("[data-grade-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setGradeInputMode(btn.getAttribute("data-grade-mode") || "exact");
+    });
   });
   addSubjectBtn?.addEventListener("click", () => addSubjectRow());
   importBulletinBtn?.addEventListener("click", (e) => {
@@ -1967,19 +3117,27 @@
     const btn = e.target.closest("[data-inst-cat]");
     if (!btn) return;
     activeInstCategory = btn.getAttribute("data-inst-cat") || "all";
+    dashInstPage = 1;
     instCategoryPills.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
     renderRecommendedInstitutions();
   });
 
-  explorerRegionSelect?.addEventListener("change", loadExplorerData);
-  explorerCatSelect?.addEventListener("change", loadExplorerData);
-  explorerSearchInput?.addEventListener("input", renderExplorer);
+  explorerRegionSelect?.addEventListener("change", () => loadExplorerData(true));
+  explorerCatSelect?.addEventListener("change", () => loadExplorerData(true));
+  explorerSearchInput?.addEventListener("input", () => {
+    window.clearTimeout(explorerSearchTimer);
+    explorerSearchTimer = window.setTimeout(() => loadExplorerData(true), 220);
+  });
 
   concoursPills?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-conc-lvl]");
     if (!btn) return;
     concoursPills.querySelectorAll(".pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
     loadConcoursData(btn.getAttribute("data-conc-lvl") || "");
+  });
+  document.getElementById("concours-search-input")?.addEventListener("input", () => {
+    concoursPage = 1;
+    renderConcours();
   });
 
   // Filtres des pages publiques Annuaire & Concours (selects + pagination par 6)

@@ -1,0 +1,138 @@
+{% load scoguide_tags %}
+      <!-- ===================================================================
+           VUE 5 : PAGE DÉDIÉE MON PROFIL & COMPTE UTILISATEUR
+           =================================================================== -->
+      <section class="workspace-view hidden" id="view-profile" aria-label="Mon profil utilisateur">
+        <div class="dashboard-container">
+          <!-- État Invité -->
+          <div class="gate-card hidden" id="profile-page-guest-gate">
+            <img
+              src="{% asset_url 'scoguide-icon.png' %}"
+              alt="ScoGuide"
+              class="gate-icon"
+            />
+            <h2>Connectez-vous pour accéder à votre profil</h2>
+            <p>
+              Votre espace profil permet de gérer vos informations personnelles, votre série de Bac / GCE, votre mot de passe et votre session.
+            </p>
+            <div class="gate-actions">
+              <button type="button" class="st-btn-primary" id="prof-gate-login-btn">Se connecter</button>
+              <button type="button" class="st-btn-outline" id="prof-gate-register-btn">Créer un compte</button>
+            </div>
+          </div>
+
+          <!-- État Connecté -->
+          <div class="st-profile-stack hidden" id="profile-page-ready">
+            <!-- En-tête identité + Bouton Déconnexion très visible -->
+            <header class="dash-user-header st-profile-hero">
+              <div class="st-profile-identity">
+                <div class="st-profile-avatar-lg" id="prof-page-avatar" aria-hidden="true">U</div>
+                <div class="st-profile-identity-copy">
+                  <span class="app-page-kicker">Mon espace personnel</span>
+                  <div class="st-profile-name-row">
+                    <h2 class="dash-greeting" id="prof-page-name">Mon profil</h2>
+                    <span class="st-pill-neutral" id="prof-page-role">Utilisateur</span>
+                  </div>
+                  <p class="st-profile-email" id="prof-page-email"></p>
+                  <div class="dash-profile-pills" id="prof-page-pills"></div>
+                </div>
+              </div>
+
+              <div class="st-profile-hero-actions">
+                <button type="button" class="st-btn-outline" data-open-view="onboarding">
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">tune</span>
+                  <span>Mon bilan d'orientation</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Grille 2 colonnes : Informations personnelles + Sécurité & Session -->
+            <div class="st-profile-grid">
+              <!-- Carte 1 : Informations personnelles -->
+              <article class="st-card">
+                <div class="st-card-head-line">
+                  <div>
+                    <h3 class="st-profile-card-title">Informations personnelles</h3>
+                    <p class="st-profile-card-sub">Mettez à jour votre nom et votre niveau ou série d'études.</p>
+                  </div>
+                  <span class="material-symbols-outlined ms-24" style="color:var(--st-primary-container);" aria-hidden="true">badge</span>
+                </div>
+
+                <div id="prof-page-feedback" class="form-alert hidden" role="status"></div>
+
+                <form id="profile-page-form" class="stacked-form">
+                  <div class="form-field">
+                    <label for="prof-page-fullname">Nom complet</label>
+                    <input type="text" id="prof-page-fullname" required minlength="2" maxlength="100" placeholder="Ex. : Yvan Mbarga" />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="prof-page-email-input">Adresse e-mail</label>
+                    <input type="email" id="prof-page-email-input" disabled />
+                  </div>
+
+                  <div class="form-field" id="prof-page-bac-field">
+                    <label for="prof-page-bac-input">Série de Bac / GCE</label>
+                    <input type="text" id="prof-page-bac-input" placeholder="Ex. : Terminale C, Bac D, GCE A-Level" maxlength="40" />
+                  </div>
+
+                  <div class="st-profile-form-actions">
+                    <button type="submit" id="prof-page-save-btn" class="st-btn-primary">
+                      Enregistrer les modifications
+                    </button>
+                  </div>
+                </form>
+              </article>
+
+              <!-- Colonne droite : Mot de passe + Session / Déconnexion -->
+              <div class="st-profile-side-stack">
+                <article class="st-card">
+                  <div class="st-card-head-line">
+                    <div>
+                      <h3 class="st-profile-card-title">Sécurité &amp; mot de passe</h3>
+                      <p class="st-profile-card-sub">6 caractères minimum, sans caractère particulier obligatoire.</p>
+                    </div>
+                    <span class="material-symbols-outlined ms-24" style="color:var(--st-gold-ink);" aria-hidden="true">lock</span>
+                  </div>
+
+                  <div id="prof-page-pw-feedback" class="form-alert hidden" role="status"></div>
+
+                  <form id="profile-page-password-form" class="stacked-form">
+                    <div class="form-field">
+                      <label for="prof-page-current-pw">Mot de passe actuel</label>
+                      <input type="password" id="prof-page-current-pw" autocomplete="current-password" required placeholder="Votre mot de passe actuel" />
+                    </div>
+
+                    <div class="form-field">
+                      <label for="prof-page-new-pw">Nouveau mot de passe</label>
+                      <input type="password" id="prof-page-new-pw" autocomplete="new-password" required minlength="6" placeholder="6 caractères minimum" />
+                    </div>
+
+                    <div class="st-profile-form-actions">
+                      <button type="submit" id="prof-page-pw-btn" class="st-btn-outline">
+                        Mettre à jour le mot de passe
+                      </button>
+                    </div>
+                  </form>
+                </article>
+
+                <!-- Carte Déconnexion bien visible -->
+                <article class="st-card st-logout-card">
+                  <div class="st-logout-card-body">
+                    <div>
+                      <h3 class="st-profile-card-title">Session active</h3>
+                      <p class="st-profile-card-sub">
+                        Déconnectez-vous en toute sécurité de votre espace ScoGuide sur cet appareil.
+                      </p>
+                    </div>
+                    <button type="button" class="st-btn-danger st-btn-danger-lg" id="prof-page-logout-btn">
+                      <span class="material-symbols-outlined ms-20" aria-hidden="true">logout</span>
+                      <span>Se déconnecter de mon compte</span>
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

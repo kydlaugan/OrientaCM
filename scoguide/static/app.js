@@ -137,6 +137,7 @@
   const topbarLoginBtn = document.getElementById("topbar-login-btn");
   const topbarUsersBtn = document.getElementById("topbar-users-btn");
   const topbarAdminLink = document.getElementById("topbar-admin-link");
+  const navAdminBtn = document.getElementById("nav-admin-btn");
   const accountLoggedInEl = document.getElementById("account-logged-in");
   const accountAvatarEl = document.getElementById("account-avatar");
   const accountNameEl = document.getElementById("account-name");
@@ -783,11 +784,13 @@
     const active = getActiveFilters();
     const count = active.length;
 
-    filterCountEl.textContent = String(count);
-    filterCountEl.classList.toggle("hidden", count === 0);
+    if (filterCountEl) {
+      filterCountEl.textContent = String(count);
+      filterCountEl.classList.toggle("hidden", count === 0);
+    }
     sidebarFilterCountEl.textContent = String(count);
     sidebarFilterCountEl.classList.toggle("hidden", count === 0);
-    filterTriggerBtn.classList.toggle("has-filters", count > 0);
+    filterTriggerBtn?.classList.toggle("has-filters", count > 0);
     clearFiltersBtn.classList.toggle("hidden", count === 0);
 
     activeFiltersEl.innerHTML = "";
@@ -1014,6 +1017,7 @@
   function updateAccountUI() {
     if (currentUser) {
       const isAdmin = currentUser.role === "admin";
+      appShell.classList.toggle("admin-mode", isAdmin);
       historyGuestCard.classList.add("hidden");
       historyAuthWrap.classList.remove("hidden");
 
@@ -1028,11 +1032,13 @@
       openUsersBtn.classList.toggle("hidden", !isAdmin);
       topbarUsersBtn.classList.toggle("hidden", !isAdmin);
       topbarAdminLink?.classList.toggle("hidden", !isAdmin);
+      navAdminBtn?.classList.toggle("hidden", !isAdmin);
 
       const firstName = currentUser.full_name.trim().split(/\s+/)[0];
       welcomeTitleEl.textContent = `Bonjour ${firstName}, comment puis-je vous orienter ?`;
     } else {
       historyGuestCard.classList.remove("hidden");
+      appShell.classList.remove("admin-mode");
       historyAuthWrap.classList.add("hidden");
       conversationListEl.innerHTML = "";
       conversationsCache = [];
@@ -1044,6 +1050,7 @@
       openUsersBtn.classList.add("hidden");
       topbarUsersBtn.classList.add("hidden");
       topbarAdminLink?.classList.add("hidden");
+      navAdminBtn?.classList.add("hidden");
 
       welcomeTitleEl.textContent = "De quoi as-tu besoin pour avancer ?";
     }
@@ -2221,7 +2228,7 @@
   sidebarOpenBtn.addEventListener("click", toggleSidebar);
   sidebarCloseBtn.addEventListener("click", toggleSidebar);
   sidebarBackdrop.addEventListener("click", closeMobileSidebar);
-  filterTriggerBtn.addEventListener("click", openFiltersPanel);
+  filterTriggerBtn?.addEventListener("click", openFiltersPanel);
 
   window.addEventListener("resize", () => {
     if (isMobileViewport()) {
@@ -2381,7 +2388,13 @@
     if (e.target === authModalEl) closeAuthModal();
   });
 
-  openProfileBtn.addEventListener("click", openProfileModal);
+  openProfileBtn.addEventListener("click", () => {
+    if (typeof window.ScoGuideSwitchView === "function") {
+      window.ScoGuideSwitchView("profile");
+    } else {
+      openProfileModal();
+    }
+  });
   profileModalClose.addEventListener("click", closeProfileModal);
   profileModalEl.addEventListener("click", (e) => {
     if (e.target === profileModalEl) closeProfileModal();
@@ -2397,9 +2410,16 @@
     }, 220);
   });
 
-  // Admin Users
-  openUsersBtn.addEventListener("click", openUsersModal);
-  topbarUsersBtn.addEventListener("click", openUsersModal);
+  // Admin Dashboard (page dédiée /administration/)
+  function openAdminDashboard() {
+    if (typeof window.ScoGuideSwitchView === "function") {
+      window.ScoGuideSwitchView("admin");
+    } else {
+      openUsersModal();
+    }
+  }
+  openUsersBtn.addEventListener("click", openAdminDashboard);
+  topbarUsersBtn.addEventListener("click", openAdminDashboard);
   usersModalClose.addEventListener("click", closeUsersModal);
   usersModalEl.addEventListener("click", (e) => {
     if (e.target === usersModalEl) closeUsersModal();
@@ -2477,6 +2497,14 @@
     },
     getCurrentUser() {
       return currentUser;
+    },
+    updateCurrentUser(user) {
+      if (!user) return;
+      currentUser = user;
+      updateAccountUI();
+    },
+    async logout() {
+      await handleLogout();
     },
   };
 })();

@@ -21,22 +21,18 @@
             <span class="material-symbols-outlined ms-18" aria-hidden="true">edit_square</span>
           </button>
 
-          <div class="topbar-title-group" data-brand-home="true" role="button" tabindex="0" title="Retour à l'accueil ScoGuide">
+          <!-- Logo visible uniquement en mode Chat Invité (sans sidebar) -->
+          <div class="topbar-title-group topbar-guest-brand" data-brand-home="true" role="button" tabindex="0" title="Retour à l'accueil ScoGuide">
             <img
               src="{% asset_url 'scoguide-icon.png' %}"
               alt=""
               class="topbar-brand-icon"
             />
-            <h1 class="topbar-title">Sco<span class="brand-gold-dark">Guide</span></h1>
+            <span class="topbar-title">Sco<span class="brand-gold-dark">Guide</span></span>
           </div>
 
-          <nav class="topbar-tabs topbar-auth-tabs" aria-label="Navigation rapide">
-            <button type="button" class="topbar-tab active" data-view="dashboard">Tableau de bord</button>
-            <button type="button" class="topbar-tab" data-view="onboarding">Mon profil</button>
-            <button type="button" class="topbar-tab" data-view="chat">Assistant IA</button>
-            <button type="button" class="topbar-tab" data-view="explorer">Établissements</button>
-            <button type="button" class="topbar-tab" data-view="concours">Concours</button>
-          </nav>
+          <!-- Titre contextuel discret de la vue active (espace connecté) -->
+          <h1 class="topbar-view-heading" id="topbar-view-heading">Tableau de bord</h1>
 
           <nav class="topbar-guest-nav hidden" id="topbar-guest-nav" aria-label="Navigation publique">
             <button type="button" class="im-nav-link" data-public-page="landing">Accueil</button>
@@ -47,17 +43,6 @@
         </div>
 
         <div class="topbar-right">
-          <button
-            type="button"
-            class="filter-trigger-btn"
-            id="filter-trigger-btn"
-            aria-label="Ouvrir les filtres d'orientation"
-          >
-            <span class="material-symbols-outlined ms-16" aria-hidden="true">tune</span>
-            <span>Filtres</span>
-            <span class="filter-count hidden" id="filter-count">0</span>
-          </button>
-
           <button
             type="button"
             class="topbar-auth-btn"

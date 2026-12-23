@@ -25,7 +25,7 @@
        PORTAIL PUBLIC SCOGUIDE (Accueil, Annuaire Universités/IPES, Concours)
        Design cohérent Imobbis-inspired : Header fixe + Pages propres + Footer
        ======================================================================= -->
-  <div class="landing-screen{% if initial_route == 'chat' or initial_route == 'dashboard' or initial_route == 'onboarding' %} hidden{% endif %}" id="landing-screen">
+  <div class="landing-screen{% if initial_route == 'chat' or initial_route == 'dashboard' or initial_route == 'onboarding' or initial_route == 'profile' or initial_route == 'admin' %} hidden{% endif %}" id="landing-screen">
     {% include "partials/landing_header.html" %}
 
     <main class="lp-main" id="top">
@@ -61,6 +61,8 @@
       {% include "partials/workspace_chat.html" %}
       {% include "partials/workspace_explorer.html" %}
       {% include "partials/workspace_concours.html" %}
+      {% include "partials/workspace_profile.html" %}
+      {% include "partials/workspace_admin.html" %}
     </main>
   </div>
 

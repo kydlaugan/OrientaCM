@@ -20,6 +20,8 @@ ROUTE_TITLES: dict[str, str] = {
     "chat": "Assistant IA d'Orientation — ScoGuide",
     "explorer": "Universités d'État & IPES MINESUP — ScoGuide",
     "concours": "Grands Concours Nationaux — ScoGuide",
+    "profile": "Mon Profil & Compte — ScoGuide",
+    "admin": "Tableau de bord Administrateur — ScoGuide",
 }
 
 
@@ -72,6 +74,14 @@ def explorer_page(request: HttpRequest) -> HttpResponse:
 
 def concours_page(request: HttpRequest) -> HttpResponse:
     return _render_shell(request, "concours")
+
+
+def profile_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "profile")
+
+
+def admin_dashboard_page(request: HttpRequest) -> HttpResponse:
+    return _render_shell(request, "admin")
 
 
 def _can_view_api_docs(request: HttpRequest) -> bool:

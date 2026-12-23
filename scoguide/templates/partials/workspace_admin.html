@@ -1,0 +1,254 @@
+{% load scoguide_tags %}
+      <!-- ===================================================================
+           VUE 6 : TABLEAU DE BORD ADMINISTRATEUR PLATEFORME (/administration/)
+           =================================================================== -->
+      <section class="workspace-view hidden" id="view-admin" aria-label="Tableau de bord Administrateur">
+        <div class="dashboard-container">
+          <!-- Accès refusé pour invités ou comptes simples utilisateurs -->
+          <div class="gate-card hidden" id="admin-access-gate">
+            <img
+              src="{% asset_url 'scoguide-icon.png' %}"
+              alt="ScoGuide"
+              class="gate-icon"
+            />
+            <h2>Accès réservé aux administrateurs</h2>
+            <p>
+              Cet espace permet de piloter la plateforme ScoGuide et de suivre l'état de tous les comptes utilisateurs.
+              Connectez-vous avec un compte administrateur pour y accéder.
+            </p>
+            <div class="gate-actions">
+              <button type="button" class="st-btn-primary" data-open-view="dashboard">Retour à mon tableau de bord</button>
+              <button type="button" class="st-btn-outline" data-public-page="landing">Retour à l'accueil</button>
+            </div>
+          </div>
+
+          <!-- Espace Admin complet -->
+          <div class="st-admin-stack hidden" id="admin-panel-ready">
+            <!-- En-tête Administrateur -->
+            <header class="dash-user-header st-admin-header">
+              <div>
+                <span class="app-page-kicker">Administration globale • Plateforme ScoGuide</span>
+                <h2 class="dash-greeting">Pilotage des utilisateurs &amp; activité</h2>
+                <p class="st-profile-card-sub" style="margin-top:4px;">
+                  Suivez en temps réel l'état de chaque compte (statut, bilan d'orientation, discussions IA, dernière connexion) et gérez les accès.
+                </p>
+              </div>
+              <div class="st-admin-header-actions">
+                <button type="button" class="st-btn-gold" id="adm-new-user-btn">
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">person_add</span>
+                  <span>Nouvel utilisateur</span>
+                </button>
+                <button type="button" class="st-btn-outline" id="adm-sync-concours-btn">
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">sync</span>
+                  <span>Sync. Concours</span>
+                </button>
+                <a href="/admin/" target="_blank" rel="noopener noreferrer" class="st-btn-outline" style="text-decoration:none;">
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">open_in_new</span>
+                  <span>Django Admin</span>
+                </a>
+                <button type="button" class="st-btn-outline" id="adm-refresh-btn" title="Actualiser les données">
+                  <span class="material-symbols-outlined ms-18" aria-hidden="true">refresh</span>
+                  <span>Actualiser</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- 6 KPIs globaux de la plateforme -->
+            <div class="st-admin-kpi-grid" aria-live="polite">
+              <div class="kpi-card kpi-accent">
+                <span class="kpi-label">Total utilisateurs</span>
+                <strong class="kpi-value" id="adm-kpi-total">—</strong>
+                <span class="kpi-sub" id="adm-kpi-roles">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">État des comptes</span>
+                <strong class="kpi-value" id="adm-kpi-active">—</strong>
+                <span class="kpi-sub" id="adm-kpi-inactive">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Bilans complétés</span>
+                <strong class="kpi-value" id="adm-kpi-bilans">—</strong>
+                <span class="kpi-sub" id="adm-kpi-bilan-rate">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Discussions IA</span>
+                <strong class="kpi-value" id="adm-kpi-convs">—</strong>
+                <span class="kpi-sub" id="adm-kpi-msgs">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Activité (7 derniers jours)</span>
+                <strong class="kpi-value" id="adm-kpi-recent">—</strong>
+                <span class="kpi-sub" id="adm-kpi-active-7d">—</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Concours en base</span>
+                <strong class="kpi-value" id="adm-kpi-concours">—</strong>
+                <span class="kpi-sub" id="adm-kpi-concours-sub">Référentiel MINESUP + Web</span>
+              </div>
+            </div>
+
+            <!-- Vue générale du système (Filières demandées + Santé plateforme) -->
+            <div class="dash-two-col">
+              <article class="st-card">
+                <div class="st-card-head-line">
+                  <div>
+                    <h3 class="st-profile-card-title">Tendances d'orientation des élèves</h3>
+                    <p class="st-profile-card-sub">Répartition des filières les plus recommandées sur la plateforme.</p>
+                  </div>
+                  <span class="material-symbols-outlined ms-24" style="color:var(--st-primary-container);" aria-hidden="true">bar_chart</span>
+                </div>
+                <div class="group-bars" id="adm-top-domains-bars"></div>
+              </article>
+
+              <article class="st-card">
+                <div class="st-card-head-line">
+                  <div>
+                    <h3 class="st-profile-card-title">État général du système</h3>
+                    <p class="st-profile-card-sub">Référentiel académique, moteur IA et santé des comptes.</p>
+                  </div>
+                  <span class="material-symbols-outlined ms-24" style="color:var(--cat-sciences);" aria-hidden="true">monitoring</span>
+                </div>
+                <div class="st-fiche-grid-2" id="adm-system-health-grid">
+                  <div class="st-fiche-tile">
+                    <span>Universités d'État</span>
+                    <strong class="st-mono" id="adm-sys-univs">11</strong>
+                  </div>
+                  <div class="st-fiche-tile">
+                    <span>IPES agréés MINESUP</span>
+                    <strong class="st-mono" id="adm-sys-ipes">413</strong>
+                  </div>
+                  <div class="st-fiche-tile">
+                    <span>Moteur IA actif</span>
+                    <strong class="st-mono" id="adm-sys-llm">—</strong>
+                  </div>
+                  <div class="st-fiche-tile">
+                    <span>Taux de comptes actifs</span>
+                    <strong class="st-mono" id="adm-sys-active-rate">—</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Feedback global Admin -->
+            <div id="adm-feedback" class="form-alert hidden" role="status" aria-live="polite"></div>
+
+            <!-- Formulaire inline Création / Édition utilisateur -->
+            <article class="st-card hidden" id="adm-user-form-card">
+              <div class="st-card-head-line">
+                <div>
+                  <h3 class="st-profile-card-title" id="adm-form-title">Créer un utilisateur</h3>
+                  <p class="st-profile-card-sub">Les comptes créés avec le rôle Administrateur obtiennent aussi l'accès à Django Admin.</p>
+                </div>
+                <button type="button" class="st-btn-outline" id="adm-form-cancel-btn">Fermer</button>
+              </div>
+
+              <form id="adm-user-form" class="st-admin-form">
+                <input type="hidden" id="adm-edit-id" />
+                <div class="st-admin-form-grid">
+                  <div class="form-field">
+                    <label for="adm-fullname">Nom complet</label>
+                    <input type="text" id="adm-fullname" required minlength="2" maxlength="100" placeholder="Ex. : Paul Mbarga" />
+                  </div>
+                  <div class="form-field">
+                    <label for="adm-email">Adresse e-mail</label>
+                    <input type="email" id="adm-email" required placeholder="utilisateur@exemple.cm" />
+                  </div>
+                  <div class="form-field">
+                    <label for="adm-password" id="adm-password-label">Mot de passe (6 car. min.)</label>
+                    <input type="password" id="adm-password" minlength="6" placeholder="6 caractères minimum" />
+                  </div>
+                  <div class="form-field">
+                    <label for="adm-role">Rôle</label>
+                    <select id="adm-role">
+                      <option value="user">Utilisateur simple</option>
+                      <option value="admin">Administrateur</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="adm-bac">Série Bac / GCE (optionnel)</label>
+                    <input type="text" id="adm-bac" maxlength="40" placeholder="Ex. : Terminale C, Bac D…" />
+                  </div>
+                  <div class="form-field checkbox-field" style="justify-content:flex-end;padding-bottom:8px;">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="adm-active" checked />
+                      <span>Compte actif</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="st-profile-form-actions">
+                  <button type="submit" class="st-btn-primary" id="adm-form-submit-btn">Enregistrer l'utilisateur</button>
+                </div>
+              </form>
+            </article>
+
+            <!-- Panneau d'inspection détaillée d'un utilisateur (clic sur "État") -->
+            <article class="st-card hidden" id="adm-user-detail-card">
+              <div class="st-card-head-line">
+                <div>
+                  <h3 class="st-profile-card-title" id="adm-detail-title">État détaillé de l'utilisateur</h3>
+                  <p class="st-profile-card-sub" id="adm-detail-subtitle"></p>
+                </div>
+                <button type="button" class="st-btn-outline" id="adm-detail-close-btn">Fermer</button>
+              </div>
+              <div id="adm-detail-body"></div>
+            </article>
+
+            <!-- Annuaire complet des utilisateurs avec filtres d'état et pagination -->
+            <article class="st-card" id="adm-users-card">
+              <div class="st-admin-table-head">
+                <div>
+                  <h3 class="st-profile-card-title">Gestion de tous les utilisateurs</h3>
+                  <p class="st-profile-card-sub" id="adm-users-summary"><strong id="adm-users-count" class="st-mono">0</strong> compte(s) au total</p>
+                </div>
+
+                <div class="st-admin-filters" role="search" aria-label="Filtrer les utilisateurs">
+                  <input type="search" id="adm-search" class="st-input" placeholder="Rechercher nom, e-mail, série…" aria-label="Rechercher un utilisateur" />
+                  <select id="adm-filter-role" class="st-select" aria-label="Filtrer par rôle">
+                    <option value="">Tous les rôles</option>
+                    <option value="user">Utilisateurs simples</option>
+                    <option value="admin">Administrateurs</option>
+                  </select>
+                  <select id="adm-filter-status" class="st-select" aria-label="Filtrer par statut du compte">
+                    <option value="">Tous les statuts</option>
+                    <option value="active">Actifs uniquement</option>
+                    <option value="inactive">Désactivés uniquement</option>
+                  </select>
+                  <select id="adm-filter-bilan" class="st-select" aria-label="Filtrer par avancement du bilan">
+                    <option value="">Tous les bilans</option>
+                    <option value="done">Bilan complété</option>
+                    <option value="pending">Bilan non démarré</option>
+                  </select>
+                  <select id="adm-per-page" class="st-select" aria-label="Nombre de lignes par page">
+                    <option value="10" selected>10 / page</option>
+                    <option value="20">20 / page</option>
+                    <option value="50">50 / page</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="st-admin-pager-bar" id="adm-users-pager-top">
+                <span class="st-admin-range-text" id="adm-users-range">—</span>
+                <div class="im-pagination" id="adm-users-pager"></div>
+              </div>
+
+              <div class="st-admin-table-wrap">
+                <table class="st-admin-table">
+                  <thead>
+                    <tr>
+                      <th>Utilisateur</th>
+                      <th>Rôle &amp; Statut</th>
+                      <th>État du bilan</th>
+                      <th>Activité IA</th>
+                      <th>Dernière connexion</th>
+                      <th style="text-align:right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adm-users-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="im-pagination-bottom" id="adm-users-pager-bottom"></div>
+            </article>
+          </div>
+        </div>
+      </section>

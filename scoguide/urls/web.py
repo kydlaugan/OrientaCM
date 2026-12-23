@@ -18,6 +18,10 @@ urlpatterns = [
     path("universites", web_views.explorer_page),
     path("concours/", web_views.concours_page, name="concours"),
     path("concours", web_views.concours_page),
+    path("profil/", web_views.profile_page, name="profile"),
+    path("profil", web_views.profile_page),
+    path("administration/", web_views.admin_dashboard_page, name="admin_dashboard"),
+    path("administration", web_views.admin_dashboard_page),
     path("api/docs", web_views.swagger_ui, name="swagger_ui"),
     path("swagger", web_views.swagger_redirect, name="swagger_redirect"),
 ]

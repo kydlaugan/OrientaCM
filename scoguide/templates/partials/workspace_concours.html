@@ -10,14 +10,22 @@
                 <h3>Concours nationaux &amp; Grandes Écoles</h3>
                 <p>Retrouvez les séries acceptées, dates habituelles, frais de dossier et pièces clés par niveau.</p>
               </div>
-              <div class="filter-pills" id="concours-level-pills">
-                <button type="button" class="pill-btn active" data-conc-lvl="">Tous niveaux</button>
-                <button type="button" class="pill-btn" data-conc-lvl="bepc">BEPC / O-Level</button>
-                <button type="button" class="pill-btn" data-conc-lvl="bac">Bac / A-Level</button>
-                <button type="button" class="pill-btn" data-conc-lvl="licence">Licence / Master</button>
+              <div class="explorer-filters">
+                <input type="search" id="concours-search-input" class="st-input" placeholder="Rechercher ENSP, Médecine, ENS…" aria-label="Rechercher un concours" />
+                <div class="filter-pills" id="concours-level-pills">
+                  <button type="button" class="pill-btn active" data-conc-lvl="">Tous niveaux</button>
+                  <button type="button" class="pill-btn" data-conc-lvl="bepc">BEPC / O-Level</button>
+                  <button type="button" class="pill-btn" data-conc-lvl="bac">Bac / A-Level</button>
+                  <button type="button" class="pill-btn" data-conc-lvl="licence">Licence / Master</button>
+                </div>
               </div>
             </div>
+            <div class="explorer-subhead-bar">
+              <span class="st-admin-range-text"><strong id="concours-count" class="st-mono">0</strong> concours trouvé(s)</span>
+              <div class="im-pagination" id="concours-pager"></div>
+            </div>
             <div class="im-cards-grid" id="concours-grid"></div>
+            <div class="im-pagination-bottom" id="concours-pager-bottom"></div>
           </div>
         </div>
       </section>
